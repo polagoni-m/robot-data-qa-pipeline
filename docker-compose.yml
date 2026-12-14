@@ -10,6 +10,7 @@ x-runtime: &runtime
     - ${RDQA_VENV}:${RDQA_VENV}:ro
     - ${RDQA_REPO}:${RDQA_REPO}
     - ${HF_CACHE}:/hf-cache
+    - ${TORCH_CACHE}:/torch-cache
     - ${KITTI_ROOT}:/sources/kitti_raw:ro
     - ${LEROBOT_ROOT}:/sources/demos_v1:ro
   working_dir: ${RDQA_REPO}
@@ -17,6 +18,7 @@ x-runtime: &runtime
     PATH: ${RDQA_VENV}/bin:/usr/local/bin:/usr/bin:/bin
     HF_HOME: /hf-cache
     HF_HUB_OFFLINE: "1"
+    TORCH_HOME: /torch-cache
     RDQA_STORAGE: s3
     RDQA_S3_ENDPOINT: http://rdqa-minio:9000
     RDQA_S3_ACCESS_KEY: ${MINIO_ROOT_USER}
@@ -110,7 +112,8 @@ services:
       <<: *runtime-env
       PREFECT_HOME: /tmp/prefect
       RDQA_DATA_DIR: ${RDQA_REPO}/runs/compose/data
-      RDQA_RESULTS_DIR: ${RDQA_REPO}/runs/compose/results
+      RDQA_RESULTS_DIR: ${RDQA_REPO}/results/compose_reduced
+      RDQA_EXECUTOR: compose
       RDQA_DB_URL: postgresql+psycopg://rdqa:${POSTGRES_PASSWORD}@rdqa-postgres:5432/rdqa_compose
       RDQA_BUCKET: rdqa-compose
     depends_on:
