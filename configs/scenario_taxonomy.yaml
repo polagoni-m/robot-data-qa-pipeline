@@ -1,0 +1,86 @@
+# Driving-scenario taxonomy for KITTI raw drives (tags are computed by src/rdqa/avqa/tagger.py).
+# Inputs: the 3D tracklet labels (Velodyne/ego frame + OXTS world frame) and OXTS ego motion. No map,
+# no traffic-light state and no lane markings are available, so every right-of-way tag is a kinematic
+# PROXY (who moves where), not a legal right-of-way decision.
+version: 1
+frame_rate_hz: 10
+
+ego_geometry:
+  front_offset_m: 2.0        # approx. Velodyne -> front bumper distance used for gaps / TTC (assumption)
+  corridor_half_width_m: 1.8 # ego path corridor = one lane wide, centred on the ego path predicted as an arc
+                             # with curvature yaw_rate / speed
+
+class_groups:
+  vehicle: [Car, Van, Truck, Tram]
+  vru: [Pedestrian, Cyclist, "Person (sitting)"]
+  other: [Misc]
+
+# ---------------------------------------------------------------------------------------------
+# object-level attributes (one value per label row)
+object_attributes:
+  distance_bin:            # BEV range from the Velodyne origin, metres
+    edges: [0, 10, 20, 40, 60]
+    labels: ["0-10m", "10-20m", "20-40m", "40-60m", "60m+"]
+  occlusion_level:         # KITTI tracklet occlusion field
+    "-1": unknown
+    "0": fully_visible
+    "1": partly_occluded
+    "2": largely_occluded
+  truncation_level:        # KITTI tracklet truncation field
+    "0": in_image
+    "1": truncated
+    "2": out_of_image
+    "99": ignore_region
+  ttc_bin:                 # longitudinal time-to-collision, objects in the ego corridor ahead only
+    edges_s: [0, 1.5, 3.0, 5.0, 10.0]
+    labels: ["ttc<1.5s", "ttc1.5-3s", "ttc3-5s", "ttc5-10s", "ttc>=10s"]
+    not_closing: not_closing          # in corridor ahead but gap not shrinking
+    min_closing_speed_mps: 0.3
+
+# ---------------------------------------------------------------------------------------------
+# frame-level scenario tags (a frame may carry several)
+frame_tags:
+  ego_motion:
+    ego_stationary:   {speed_below_mps: 0.5}
+    ego_moving:       {speed_at_least_mps: 0.5}
+    ego_turning_left: {yaw_rate_above_radps: 0.10}
+    ego_turning_right: {yaw_rate_below_radps: -0.10}
+    ego_braking:      {forward_accel_below_mps2: -1.5}
+  lead_vehicle:
+    lead_vehicle_following:   # nearest vehicle ahead in the corridor, same direction, ego moving
+      max_range_m: 60
+      max_rel_heading_deg: 30
+      min_ego_speed_mps: 2.0
+    queued_behind_lead:       # same, but ego (nearly) stopped
+      max_ego_speed_mps: 0.5
+  cut_in:
+    cut_in:                   # vehicle enters the corridor from the side, moving laterally itself
+      max_range_m: 40
+      outside_lateral_m: 2.5  # |y| at least this ~1 s before entering
+      lookback_frames: 10
+      min_lateral_speed_mps: 0.3   # world-frame lateral speed toward the ego path (rules out ego lane changes)
+      max_rel_heading_deg: 45
+      tag_frames_after: 10    # event frame + next N frames are tagged
+  vru:
+    vru_present: {}                   # any pedestrian / cyclist / sitting person labelled
+    vru_near: {max_range_m: 15}
+    vru_in_path: {max_range_m: 30, max_lateral_m: 3.0}
+    vru_crossing: {max_range_m: 40, max_lateral_m: 10, min_lateral_speed_mps: 0.5}  # moving toward the ego path
+  right_of_way_proxies:
+    crossing_traffic:          # moving vehicle ahead, roughly perpendicular to the ego heading
+      min_speed_mps: 2.0
+      rel_heading_deg: [60, 120]
+      max_range_m: 50
+      max_lateral_m: 25
+    oncoming_traffic:
+      min_speed_mps: 2.0
+      min_rel_heading_deg: 150
+      max_range_m: 60
+    left_turn_across_oncoming: {}      # ego_turning_left AND oncoming_traffic (unprotected-left candidate)
+    ego_yielding_candidate: {}         # ego_stationary AND (crossing_traffic OR vru_crossing)
+  ttc:                                 # frame tag = bin of the minimum in-path TTC in that frame
+    use: object_attributes.ttc_bin
+  traffic_density:                     # vehicles within 40 m
+    max_range_m: 40
+    edges: [0, 1, 4, 10]
+    labels: ["density_none", "density_1-3", "density_4-9", "density_10+"]
