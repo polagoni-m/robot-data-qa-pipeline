@@ -47,3 +47,6 @@ ignore = ["B008", "B905", "E741"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/make_summary.py" = ["E501"]

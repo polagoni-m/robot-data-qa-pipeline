@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU torch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -e ".[ml,dev]"
+      - name: Lint
+        run: ruff check src tests scripts
+      - name: Unit tests
+        run: pytest -q
+
+  gate-smoke:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU torch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -e ".[ml,dev]"
+      - name: Gate smoke test (synthetic data, CPU) - fails the job if the candidate is not promoted
+        env:
+          YOLO_OFFLINE: "1"
+        run: python scripts/ci_gate_smoke.py --out results/ci/gate_smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-smoke
+          path: results/ci/gate_smoke.json
