@@ -1,0 +1,58 @@
+{
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": false
+  },
+  "device": "cpu",
+  "baseline": {
+    "map50": 0.5946,
+    "per_class": {
+      "car": {
+        "ap50": 0.6892,
+        "n_gt": 43,
+        "n_pred": 85
+      },
+      "pedestrian": {
+        "ap50": 0.5,
+        "n_gt": 2,
+        "n_pred": 6
+      },
+      "cyclist": {
+        "ap50": null,
+        "n_gt": 0,
+        "n_pred": 0
+      }
+    },
+    "frames": 16,
+    "mlflow_run_id": "b0d946ef81164bc4beb5ccb951cdb203"
+  },
+  "candidates": {
+    "auto": {
+      "map50": 0.3437,
+      "per_class": {
+        "car": {
+          "ap50": 0.6873,
+          "n_gt": 43,
+          "n_pred": 83
+        },
+        "pedestrian": {
+          "ap50": 0.0,
+          "n_gt": 2,
+          "n_pred": 96
+        },
+        "cyclist": {
+          "ap50": null,
+          "n_gt": 0,
+          "n_pred": 91
+        }
+      },
+      "frames": 16,
+      "train_seconds": 4.1,
+      "epochs": 2,
+      "weights": "/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.pt",
+      "mlflow_run_id": "fda3d1f1432d4c0fa76dd3cad65e6306"
+    }
+  }
+}

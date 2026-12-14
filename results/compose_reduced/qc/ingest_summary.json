@@ -1,0 +1,36 @@
+{
+  "kitti": {
+    "frames_per_split": {
+      "train_pool": 16,
+      "heldout": 16,
+      "eval": 16,
+      "newsite": 16
+    },
+    "qc_failures_on_source_frames": {},
+    "reference_boxes_evaluated": {
+      "eval/car": 43,
+      "eval/pedestrian": 2,
+      "heldout/car": 38,
+      "heldout/cyclist": 1,
+      "heldout/pedestrian": 2,
+      "newsite/car": 18,
+      "train_pool/car": 42,
+      "train_pool/cyclist": 2,
+      "train_pool/pedestrian": 1
+    },
+    "reference_file": "/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/reference/kitti_ref_boxes.json"
+  },
+  "lerobot": {
+    "dataset": "demos_v1",
+    "episodes": 40,
+    "frames": 2829,
+    "fps": 10.0,
+    "video_decode_failures": {
+      "videos/observation.images.wrist/chunk-000/file-000.mp4": [
+        14199
+      ]
+    },
+    "qc_failures_on_source_episodes": {},
+    "flagged": {}
+  }
+}

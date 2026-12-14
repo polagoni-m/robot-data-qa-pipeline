@@ -1,0 +1,13 @@
+kind,fault,check,injected,detected_by_expected_check,detected_by_any_check
+episode,drop_frames,dropped_frames,2,2.0,2
+episode,timestamp_gap,timestamp_gaps,2,2.0,2
+episode,timestamp_backwards,timestamp_monotonic,2,2.0,2
+episode,action_spike,action_range,2,2.0,2
+episode,nan_state,finite_values,2,2.0,2
+episode,none (clean copy),any,10,,0
+frame,truncated_file,decode,2,2.0,2
+frame,wrong_size,size,2,2.0,2
+frame,blur,blur,2,2.0,2
+frame,black_frame,exposure,2,2.0,2
+frame,duplicate_frame,duplicate,2,2.0,2
+frame,none (clean copy),any,6,,0

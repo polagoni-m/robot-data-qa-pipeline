@@ -1,0 +1,73 @@
+## dvc status
+Data and pipelines are up to date.
+
+## dvc dag
+                    +--------+                
+                    | ingest |*               
+                  **+--------+ ***            
+               ***        *       ***         
+            ***           *          ***      
+          **              *             ***   
++-----------+             *                ** 
+| autolabel |             *                 * 
++-----------+**           *                 * 
+      *        ****       *                 * 
+      *            ***    *                 * 
+      *               **  *                 * 
+      **            +---------+            ** 
+        ***         | quality |         ***   
+           ****     +---------+      ***      
+               ***        *       ***         
+                  ***     *    ***            
+                     **   *  **               
+                    +---------+               
+                    | dataset |               
+                    +---------+               
+                          *                   
+                          *                   
+                          *                   
+                     +-------+                
+                     | train |                
+                     +-------+                
+                     *        *               
+                   **          *              
+                  *             **            
+             +------+             *           
+             | gate |           **            
+             +------+          *              
+                     *        *               
+                      **    **                
+                        *  *                  
+                     +-------+                
+                     | drift |                
+                     +-------+                
+
+## dvc data status (tracked outputs)
+DVC committed changes:
+  (git commit the corresponding dvc files to update the repo)
+        added: data/autolabels/autolabels.json
+        added: data/datasets/kitti_auto/
+        added: data/datasets/kitti_eval/
+        added: data/datasets/kitti_reviewed/
+        added: data/models/candidate_auto.onnx
+        added: data/models/candidate_auto.pt
+        added: data/models/candidate_reviewed.pt
+        added: data/reference/kitti_ref_boxes.json
+(there are other changes not tracked by dvc, use "git status" to see)
+
+## remote round trip: remove local cache + dataset outputs, then dvc pull from s3://rdqa-dvc (MinIO)
+A       data/datasets/kitti_reviewed/
+663 files fetched and 1113 files added
+dataset tree hash before=3d5a9e97691497ce after=3d5a9e97691497ce match=yes
+
+## what a parameter change would rebuild (dvc repro --dry after keep_score 0.35 -> 0.40)
+Stage 'ingest' didn't change, skipping
+Running stage 'autolabel':
+Stage 'quality' didn't change, skipping
+Running stage 'dataset':
+Stage 'train' didn't change, skipping
+Stage 'gate' didn't change, skipping
+Stage 'drift' didn't change, skipping
+
+## dvc status after restoring params
+Data and pipelines are up to date.

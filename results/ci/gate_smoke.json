@@ -1,0 +1,39 @@
+{
+  "note": "synthetic CPU smoke test of the gate mechanics (not a KITTI result)",
+  "baseline_map50": 0.0,
+  "candidate_map50": 0.9821,
+  "train_seconds": 62.3,
+  "metric_gate": {
+    "metric_ok": true,
+    "delta": 0.9821,
+    "promote": true,
+    "reasons": [
+      "mAP50 0.9821 vs baseline 0.0000 (delta +0.9821, required >= +0.0200): pass"
+    ]
+  },
+  "parity": {
+    "images": 5,
+    "output_shape": [
+      1,
+      7,
+      3549
+    ],
+    "max_abs_diff": 0.001739501953125,
+    "max_rel_diff": 0.00013138364010956138,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "pass": true,
+    "cpu_ms_pytorch_median": 77.58,
+    "cpu_ms_onnxruntime_median": 31.64
+  },
+  "final": {
+    "metric_ok": true,
+    "delta": 0.9821,
+    "promote": true,
+    "reasons": [
+      "mAP50 0.9821 vs baseline 0.0000 (delta +0.9821, required >= +0.0200): pass",
+      "ONNX parity: pass"
+    ]
+  },
+  "decision": "PROMOTED"
+}

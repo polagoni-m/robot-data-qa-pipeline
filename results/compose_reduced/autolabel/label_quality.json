@@ -1,0 +1,630 @@
+{
+  "reference": "KITTI raw 3D tracklets projected to 2D boxes (stand-in for a hand-checked subset)",
+  "iou_threshold": 0.5,
+  "min_box_height_px": 25,
+  "audit_frames": 8,
+  "pool_frames": 16,
+  "audit": {
+    "per_class": {
+      "car": {
+        "ap50": 0.9139,
+        "n_ref": 20,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 19,
+            "fp": 14,
+            "fn": 1,
+            "n_gt": 20,
+            "precision": 0.5758,
+            "recall": 0.95,
+            "f1": 0.717
+          },
+          {
+            "threshold": 0.3,
+            "tp": 18,
+            "fp": 8,
+            "fn": 2,
+            "n_gt": 20,
+            "precision": 0.6923,
+            "recall": 0.9,
+            "f1": 0.7826
+          },
+          {
+            "threshold": 0.35,
+            "tp": 18,
+            "fp": 4,
+            "fn": 2,
+            "n_gt": 20,
+            "precision": 0.8182,
+            "recall": 0.9,
+            "f1": 0.8571
+          },
+          {
+            "threshold": 0.4,
+            "tp": 18,
+            "fp": 4,
+            "fn": 2,
+            "n_gt": 20,
+            "precision": 0.8182,
+            "recall": 0.9,
+            "f1": 0.8571
+          },
+          {
+            "threshold": 0.45,
+            "tp": 17,
+            "fp": 2,
+            "fn": 3,
+            "n_gt": 20,
+            "precision": 0.8947,
+            "recall": 0.85,
+            "f1": 0.8718
+          },
+          {
+            "threshold": 0.5,
+            "tp": 15,
+            "fp": 2,
+            "fn": 5,
+            "n_gt": 20,
+            "precision": 0.8824,
+            "recall": 0.75,
+            "f1": 0.8108
+          },
+          {
+            "threshold": 0.6,
+            "tp": 11,
+            "fp": 0,
+            "fn": 9,
+            "n_gt": 20,
+            "precision": 1.0,
+            "recall": 0.55,
+            "f1": 0.7097
+          }
+        ]
+      },
+      "pedestrian": {
+        "ap50": null,
+        "n_ref": 0,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 0,
+            "fp": 8,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "n_gt": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      },
+      "cyclist": {
+        "ap50": 0.0,
+        "n_ref": 1,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    "all_classes": [
+      {
+        "threshold": 0.25,
+        "tp": 19,
+        "fp": 23,
+        "fn": 2,
+        "n_gt": 21,
+        "precision": 0.4524,
+        "recall": 0.9048,
+        "f1": 0.6032
+      },
+      {
+        "threshold": 0.3,
+        "tp": 18,
+        "fp": 13,
+        "fn": 3,
+        "n_gt": 21,
+        "precision": 0.5806,
+        "recall": 0.8571,
+        "f1": 0.6923
+      },
+      {
+        "threshold": 0.35,
+        "tp": 18,
+        "fp": 8,
+        "fn": 3,
+        "n_gt": 21,
+        "precision": 0.6923,
+        "recall": 0.8571,
+        "f1": 0.766
+      },
+      {
+        "threshold": 0.4,
+        "tp": 18,
+        "fp": 6,
+        "fn": 3,
+        "n_gt": 21,
+        "precision": 0.75,
+        "recall": 0.8571,
+        "f1": 0.8
+      },
+      {
+        "threshold": 0.45,
+        "tp": 17,
+        "fp": 4,
+        "fn": 4,
+        "n_gt": 21,
+        "precision": 0.8095,
+        "recall": 0.8095,
+        "f1": 0.8095
+      },
+      {
+        "threshold": 0.5,
+        "tp": 15,
+        "fp": 3,
+        "fn": 6,
+        "n_gt": 21,
+        "precision": 0.8333,
+        "recall": 0.7143,
+        "f1": 0.7692
+      },
+      {
+        "threshold": 0.6,
+        "tp": 11,
+        "fp": 0,
+        "fn": 10,
+        "n_gt": 21,
+        "precision": 1.0,
+        "recall": 0.5238,
+        "f1": 0.6875
+      }
+    ]
+  },
+  "full_pool_for_comparison": {
+    "per_class": {
+      "car": {
+        "ap50": 0.8772,
+        "n_ref": 42,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 40,
+            "fp": 39,
+            "fn": 2,
+            "n_gt": 42,
+            "precision": 0.5063,
+            "recall": 0.9524,
+            "f1": 0.6612
+          },
+          {
+            "threshold": 0.3,
+            "tp": 39,
+            "fp": 25,
+            "fn": 3,
+            "n_gt": 42,
+            "precision": 0.6094,
+            "recall": 0.9286,
+            "f1": 0.7358
+          },
+          {
+            "threshold": 0.35,
+            "tp": 39,
+            "fp": 15,
+            "fn": 3,
+            "n_gt": 42,
+            "precision": 0.7222,
+            "recall": 0.9286,
+            "f1": 0.8125
+          },
+          {
+            "threshold": 0.4,
+            "tp": 37,
+            "fp": 14,
+            "fn": 5,
+            "n_gt": 42,
+            "precision": 0.7255,
+            "recall": 0.881,
+            "f1": 0.7957
+          },
+          {
+            "threshold": 0.45,
+            "tp": 35,
+            "fp": 7,
+            "fn": 7,
+            "n_gt": 42,
+            "precision": 0.8333,
+            "recall": 0.8333,
+            "f1": 0.8333
+          },
+          {
+            "threshold": 0.5,
+            "tp": 31,
+            "fp": 3,
+            "fn": 11,
+            "n_gt": 42,
+            "precision": 0.9118,
+            "recall": 0.7381,
+            "f1": 0.8158
+          },
+          {
+            "threshold": 0.6,
+            "tp": 20,
+            "fp": 1,
+            "fn": 22,
+            "n_gt": 42,
+            "precision": 0.9524,
+            "recall": 0.4762,
+            "f1": 0.6349
+          }
+        ]
+      },
+      "pedestrian": {
+        "ap50": 1.0,
+        "n_ref": 1,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 1,
+            "fp": 12,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.0769,
+            "recall": 1.0,
+            "f1": 0.1429
+          },
+          {
+            "threshold": 0.3,
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.1818
+          },
+          {
+            "threshold": 0.35,
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.1429,
+            "recall": 1.0,
+            "f1": 0.25
+          },
+          {
+            "threshold": 0.4,
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          {
+            "threshold": 0.45,
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          {
+            "threshold": 0.5,
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "n_gt": 1,
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          {
+            "threshold": 0.6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "n_gt": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      },
+      "cyclist": {
+        "ap50": 0.0,
+        "n_ref": 2,
+        "by_threshold": [
+          {
+            "threshold": 0.25,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "n_gt": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    "all_classes": [
+      {
+        "threshold": 0.25,
+        "tp": 41,
+        "fp": 53,
+        "fn": 4,
+        "n_gt": 45,
+        "precision": 0.4362,
+        "recall": 0.9111,
+        "f1": 0.5899
+      },
+      {
+        "threshold": 0.3,
+        "tp": 40,
+        "fp": 34,
+        "fn": 5,
+        "n_gt": 45,
+        "precision": 0.5405,
+        "recall": 0.8889,
+        "f1": 0.6723
+      },
+      {
+        "threshold": 0.35,
+        "tp": 40,
+        "fp": 21,
+        "fn": 5,
+        "n_gt": 45,
+        "precision": 0.6557,
+        "recall": 0.8889,
+        "f1": 0.7547
+      },
+      {
+        "threshold": 0.4,
+        "tp": 38,
+        "fp": 17,
+        "fn": 7,
+        "n_gt": 45,
+        "precision": 0.6909,
+        "recall": 0.8444,
+        "f1": 0.76
+      },
+      {
+        "threshold": 0.45,
+        "tp": 36,
+        "fp": 10,
+        "fn": 9,
+        "n_gt": 45,
+        "precision": 0.7826,
+        "recall": 0.8,
+        "f1": 0.7912
+      },
+      {
+        "threshold": 0.5,
+        "tp": 32,
+        "fp": 5,
+        "fn": 13,
+        "n_gt": 45,
+        "precision": 0.8649,
+        "recall": 0.7111,
+        "f1": 0.7805
+      },
+      {
+        "threshold": 0.6,
+        "tp": 20,
+        "fp": 1,
+        "fn": 25,
+        "n_gt": 45,
+        "precision": 0.9524,
+        "recall": 0.4444,
+        "f1": 0.6061
+      }
+    ]
+  },
+  "audit_frame_ids": [
+    "2011_09_26_drive_0009_sync/0000000270",
+    "2011_09_26_drive_0017_sync/0000000090",
+    "2011_09_26_drive_0023_sync/0000000066",
+    "2011_09_26_drive_0023_sync/0000000156",
+    "2011_09_26_drive_0023_sync/0000000336",
+    "2011_09_26_drive_0093_sync/0000000042",
+    "2011_09_26_drive_0093_sync/0000000132",
+    "2011_09_26_drive_0093_sync/0000000222"
+  ],
+  "selected_keep_score": {
+    "car": 0.45,
+    "pedestrian": 0.35,
+    "cyclist": 0.6
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "eval": {
+    "label_set": "eval",
+    "counts": {
+      "eval": 16
+    },
+    "manifest_sha256": "d4aa9a54655e5617bfbd4547514b9f28f0ec62d26bd466c9288a2fe7a185a5f3"
+  },
+  "auto": {
+    "label_set": "auto",
+    "counts": {
+      "train": 14,
+      "val": 2
+    },
+    "boxes": {
+      "train": 67,
+      "val": 2
+    },
+    "val_drive": "2011_09_26_drive_0017_sync",
+    "manifest_sha256": "39bd1fdc661e8a77dfbf51b4f9c3ec6d1cc5e666b4ae697a5a0cca93b31ec5ef"
+  }
+}

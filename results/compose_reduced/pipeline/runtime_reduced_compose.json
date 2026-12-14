@@ -1,0 +1,58 @@
+{
+  "profile": "reduced",
+  "device": "cpu",
+  "run_id": "572273a0268a",
+  "started_utc": "2026-12-14T08:31:45.080833+00:00",
+  "total_seconds": 391.6,
+  "stages": [
+    {
+      "stage": "ingest_qc",
+      "seconds": 38.66,
+      "status": "ok"
+    },
+    {
+      "stage": "autolabel",
+      "seconds": 334.34,
+      "status": "ok"
+    },
+    {
+      "stage": "quality_mining_review",
+      "seconds": 0.91,
+      "status": "ok"
+    },
+    {
+      "stage": "split_dataset",
+      "seconds": 0.43,
+      "status": "ok"
+    },
+    {
+      "stage": "train",
+      "seconds": 6.47,
+      "status": "ok"
+    },
+    {
+      "stage": "gate_export",
+      "seconds": 2.63,
+      "status": "ok"
+    },
+    {
+      "stage": "drift",
+      "seconds": 8.0,
+      "status": "ok"
+    }
+  ],
+  "gate": {
+    "decision": "REJECTED",
+    "reasons": [
+      "mAP50 0.3437 vs baseline 0.5946 (delta -0.2509, required >= +0.0200): fail",
+      "ONNX parity: pass"
+    ]
+  },
+  "executor": "compose",
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": false
+  }
+}

@@ -1,0 +1,218 @@
+ Container rdqa-minio Running 
+ Container rdqa-postgres Running 
+ Container rdqa-mlflow Running 
+ Container rdqa-prefect Running 
+ Container rdqa-postgres Waiting 
+ Container rdqa-minio Waiting 
+ Container rdqa-postgres Healthy 
+ Container rdqa-minio Healthy 
+ Container rdqa-pipeline-run-04cce020a675 Creating 
+ Container rdqa-pipeline-run-04cce020a675 Created 
+08:31:43.074 | INFO    | Flow run 'sapphire-chinchilla' - Beginning flow run 'sapphire-chinchilla' for flow 'rdqa-pipeline'
+08:31:43.079 | INFO    | Flow run 'sapphire-chinchilla' - View at http://rdqa-prefect:4200/runs/flow-run/17064a59-6e15-4c33-bc64-7ca3fb25867d
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/tmp/yolo/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+08:32:25.565 | INFO    | Task run 'ingest+qc-b53' - stage ingest_qc ok in 38.7s: {"kitti_frames": {"train_pool": 16, "heldout": 16, "eval": 16, "newsite": 16}, "episodes": 40, "faults": [["drop_frames", 2, 2], ["timestamp_gap", 2, 2], ["timestamp_backwards", 2, 2], ["action_spike", 2, 2], ["nan_state", 2, 2], ["none (clean copy)", 10, null], ["truncated_file", 2, 2], ["wrong_size", 2, 2], ["blur", 2, 2], ["black_frame", 2, 2], ["duplicate_frame", 2, 2], ["none (clean copy)", 6
+08:32:25.569 | INFO    | Task run 'ingest+qc-b53' - Finished in state Completed()
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  10%|█         | 102/978 [00:00<00:00, 1004.53it/s]Loading weights:  21%|██        | 203/978 [00:00<00:00, 797.39it/s] Loading weights:  31%|███       | 301/978 [00:00<00:00, 828.44it/s]Loading weights:  40%|███▉      | 390/978 [00:00<00:00, 848.65it/s]Loading weights:  51%|█████     | 496/978 [00:00<00:00, 916.16it/s]Loading weights:  60%|██████    | 589/978 [00:01<00:00, 433.68it/s]Loading weights:  67%|██████▋   | 658/978 [00:01<00:00, 418.90it/s]Loading weights:  73%|███████▎  | 717/978 [00:01<00:00, 389.07it/s]Loading weights: 100%|██████████| 978/978 [00:01<00:00, 700.31it/s]
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]Loading weights:  40%|████      | 126/314 [00:00<00:00, 1254.52it/s]Loading weights:  80%|████████  | 252/314 [00:00<00:00, 1045.65it/s]Loading weights: 100%|██████████| 314/314 [00:00<00:00, 1328.89it/s]
+/home/mayank/venvs/rdqa/lib/python3.12/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:95: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+08:38:21.163 | INFO    | Task run 'auto-label-e6c' - stage autolabel ok in 334.3s: {"frames": 16, "labels": 171, "device": "cpu", "model_load_s": 5.55, "label_time_s": 328.71, "s_per_frame": 20.544, "detector": "IDEA-Research/grounding-dino-tiny", "segmenter": "nielsr/slimsam-50-uniform"}
+08:38:21.168 | INFO    | Task run 'auto-label-e6c' - Finished in state Completed()
+08:38:22.090 | INFO    | Task run 'label-quality+mining+review-90a' - stage quality_mining_review ok in 0.9s: {"audit_at_keep_score": {"threshold": 0.35, "tp": 18, "fp": 8, "fn": 3, "n_gt": 21, "precision": 0.6923, "recall": 0.8571, "f1": 0.766}, "queued": 3, "review_actions": {"accept": 29, "fix": 0, "delete": 27, "add": 1}}
+08:38:22.093 | INFO    | Task run 'label-quality+mining+review-90a' - Finished in state Completed()
+08:38:22.532 | INFO    | Task run 'split+version-b05' - stage split_dataset ok in 0.4s: {"eval": {"label_set": "eval", "counts": {"eval": 16}, "manifest_sha256": "d4aa9a54655e5617bfbd4547514b9f28f0ec62d26bd466c9288a2fe7a185a5f3"}, "auto": {"label_set": "auto", "counts": {"train": 14, "val": 2}, "boxes": {"train": 67, "val": 2}, "val_drive": "2011_09_26_drive_0017_sync", "manifest_sha256": "39bd1fdc661e8a77dfbf51b4f9c3ec6d1cc5e666b4ae697a5a0cca93b31ec5ef"}}
+08:38:22.535 | INFO    | Task run 'split+version-b05' - Finished in state Completed()
+2026/12/14 08:38:23 INFO mlflow.tracking.fluent: Experiment with name 'rdqa-detector-reduced' does not exist. Creating a new experiment.
+2026/12/14 08:38:23 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+2026/12/14 08:38:23 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git branch is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+2026/12/14 08:38:23 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git repository URL is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+🏃 View run baseline-coco-zeroshot at: http://rdqa-mlflow:5000/#/experiments/2/runs/b0d946ef81164bc4beb5ccb951cdb203
+🧪 View experiment at: http://rdqa-mlflow:5000/#/experiments/2
+Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=4, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/data.yaml, degrees=0.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=2, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=320, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=None, mixup=0.0, mode=train, model=/hf-cache/hub/models--Ultralytics--YOLOv8/snapshots/27f858f2dc238503a66ce10248cf7ec71a3ded5d/yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=auto, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=0, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs, quantize=None, rect=False, resume=False, retina_masks=True, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs/auto, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=7, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, tile_overlap=0.2, time=None, tracker=ultralytics-tracker.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+[KDownloading https://ultralytics.com/assets/Arial.ttf to '/tmp/yolo/Ultralytics/Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 9.5MB/s 0.1s
+Overriding model.yaml nc=80 with nc=3
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]                 
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]                  
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]                 
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]                 
+ 22        [15, 18, 21]  1    751897  ultralytics.nn.modules.head.Detect           [3, 16, None, [64, 128, 256]] 
+Model summary: 129 layers, 3,011,433 parameters, 3,011,417 gradients, 8.2 GFLOPs
+
+Remapped 1/3 cls head rows from pretrained weights by class name
+Transferred 355/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 4735.7±1110.7 MB/s, size: 145.2 KB)
+[K[34m[1mtrain: [0mScanning /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/labels/train... 14 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 14/14 608.5it/s 0.0s
+[34m[1mtrain: [0mNew cache created: /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/labels/train.cache
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3236.2±1125.9 MB/s, size: 152.7 KB)
+[K[34m[1mval: [0mScanning /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/labels/val... 2 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 2/2 1.3Kit/s 0.0s
+[34m[1mval: [0mNew cache created: /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/labels/val.cache
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.001429, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Using 14 train, 2 val images for fraction=1.0 at imgsz=320
+Using 0 dataloader workers
+Logging results to [1m/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs/auto[0m
+Starting training for 2 epochs...
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+[K        1/2         0G       2.23      6.371      1.233         18        320: 0% ──────────── 0/4  0.4s[K        1/2         0G      2.212      5.961      1.243         23        320: 25% ━━━───────── 1/4 1.8it/s 0.6s<1.7s[K        1/2         0G       1.94      5.702      1.218         13        320: 50% ━━━━━━────── 2/4 3.1it/s 0.8s<0.6s[K        1/2         0G       1.81      5.629      1.187         12        320: 75% ━━━━━━━━━─── 3/4 3.9it/s 0.9s<0.3s[K        1/2         0G       1.81      5.629      1.187         12        320: 100% ━━━━━━━━━━━━ 4/4 4.2it/s 0.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 16.1it/s 0.1s
+                   all          2          2      0.988          1          1      0.851
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+[K        2/2         0G       2.09      7.153      1.242         17        320: 0% ──────────── 0/4  0.1s[K        2/2         0G      1.935      6.359      1.189         16        320: 25% ━━━───────── 1/4 1.9it/s 0.3s<1.6s[K        2/2         0G      1.776      5.804      1.151         19        320: 50% ━━━━━━────── 2/4 3.3it/s 0.5s<0.6s[K        2/2         0G      1.836      5.617      1.221         13        320: 100% ━━━━━━━━━━━━ 4/4 7.2it/s 0.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 27.6it/s 0.0s
+                   all          2          2      0.988          1          1      0.851
+
+2 epochs completed in 0.001 hours.
+Optimizer stripped from /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs/auto/weights/last.pt, 6.5MB
+Optimizer stripped from /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs/auto/weights/best.pt, 6.5MB
+
+Validating /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/train_runs/auto/weights/best.pt...
+Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
+Model summary (fused): 73 layers, 3,133,193 parameters, 0 gradients, 8.6 GFLOPs
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 22.5it/s 0.0s
+                   all          2          2      0.988          1          1      0.851
+Speed: 0.1ms preprocess, 14.4ms inference, 0.0ms loss, 4.6ms postprocess per image
+🏃 View run finetune-auto at: http://rdqa-mlflow:5000/#/experiments/2/runs/fda3d1f1432d4c0fa76dd3cad65e6306
+🧪 View experiment at: http://rdqa-mlflow:5000/#/experiments/2
+08:38:29.018 | INFO    | Task run 'train+track-e7d' - stage train ok in 6.5s: {"baseline_map50": 0.5946, "auto_map50": 0.3437}
+08:38:29.023 | INFO    | Task run 'train+track-e7d' - Finished in state Completed()
+Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
+Model summary (fused): 73 layers, 3,133,193 parameters, 0 gradients, 2.2 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.pt' with input shape (1, 3, 320, 320) BCHW and output shape(s) (1, 7, 2100) (6.2 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.99...
+[34m[1mONNX:[0m export success ✅ 0.7s, saved as '/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx' (12.1 MB)
+
+Export complete (0.8s)
+Results saved to [1m/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx[0m
+Predict:         yolo predict task=detect model=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx imgsz=320 
+Validate:        yolo val task=detect model=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx imgsz=320 data=/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/datasets/kitti_auto/data.yaml 
+Visualize:       https://netron.app
+Loading /home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+🏃 View run finetune-auto at: http://rdqa-mlflow:5000/#/experiments/2/runs/fda3d1f1432d4c0fa76dd3cad65e6306
+🧪 View experiment at: http://rdqa-mlflow:5000/#/experiments/2
+2026/12/14 08:38:31 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: rdqa-kitti-yolov8n-reduced, version 1
+08:38:31.663 | INFO    | Task run 'gate+export-e9c' - stage gate_export ok in 2.6s: {"decision": "REJECTED", "reasons": ["mAP50 0.3437 vs baseline 0.5946 (delta -0.2509, required >= +0.0200): fail", "ONNX parity: pass"]}
+08:38:31.665 | INFO    | Task run 'gate+export-e9c' - Finished in state Completed()
+08:38:39.682 | INFO    | Task run 'drift-376' - stage drift ok in 8.0s: {"false_alarm_psi": 1.0, "false_alarm_ks": 0.0}
+08:38:39.684 | INFO    | Task run 'drift-376' - Finished in state Completed()
+08:38:39.716 | INFO    | Flow run 'sapphire-chinchilla' - Finished in state Completed()
+{
+ "profile": "reduced",
+ "total_seconds": 391.6,
+ "stages": [
+  {
+   "stage": "ingest_qc",
+   "seconds": 38.66,
+   "status": "ok"
+  },
+  {
+   "stage": "autolabel",
+   "seconds": 334.34,
+   "status": "ok"
+  },
+  {
+   "stage": "quality_mining_review",
+   "seconds": 0.91,
+   "status": "ok"
+  },
+  {
+   "stage": "split_dataset",
+   "seconds": 0.43,
+   "status": "ok"
+  },
+  {
+   "stage": "train",
+   "seconds": 6.47,
+   "status": "ok"
+  },
+  {
+   "stage": "gate_export",
+   "seconds": 2.63,
+   "status": "ok"
+  },
+  {
+   "stage": "drift",
+   "seconds": 8.0,
+   "status": "ok"
+  }
+ ]
+}

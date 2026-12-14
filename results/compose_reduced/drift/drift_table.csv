@@ -1,0 +1,12 @@
+condition,split,shift,severity,frames,window,psi_alert_rate,ks_alert_rate,max_psi_full,max_psi_feature
+heldout/none/0,heldout,none,0,16,8,1.0,0.0,1.4941,saturation
+newsite/none/0,newsite,none,0,16,8,1.0,1.0,7.5523,saturation
+heldout/darken/1,heldout,darken,1,16,8,1.0,0.0,0.4791,emb_pc4
+heldout/darken/3,heldout,darken,3,16,8,1.0,0.08,2.2104,contrast
+heldout/darken/5,heldout,darken,5,16,8,1.0,0.52,5.4037,contrast
+heldout/fog/1,heldout,fog,1,16,8,1.0,0.0,3.71,saturation
+heldout/fog/3,heldout,fog,3,16,8,1.0,1.0,7.5523,saturation
+heldout/fog/5,heldout,fog,5,16,8,1.0,1.0,7.5523,saturation
+heldout/blur/1,heldout,blur,1,16,8,1.0,0.0,1.92,sharpness
+heldout/blur/3,heldout,blur,3,16,8,1.0,1.0,7.5523,sharpness
+heldout/blur/5,heldout,blur,5,16,8,1.0,1.0,7.5523,sharpness

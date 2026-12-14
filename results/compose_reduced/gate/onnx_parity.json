@@ -1,0 +1,18 @@
+{
+  "images": 10,
+  "output_shape": [
+    1,
+    7,
+    2100
+  ],
+  "max_abs_diff": 0.00115966796875,
+  "max_rel_diff": 0.00013706504250876606,
+  "atol": 0.001,
+  "rtol": 0.001,
+  "pass": true,
+  "cpu_ms_pytorch_median": 57.13,
+  "cpu_ms_onnxruntime_median": 28.75,
+  "map50_pytorch_cpu": 0.3437,
+  "map50_onnxruntime_cpu": 0.3537,
+  "map50_abs_diff": 0.01
+}

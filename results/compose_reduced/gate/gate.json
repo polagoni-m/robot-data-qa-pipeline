@@ -1,0 +1,51 @@
+{
+  "label_set": "auto",
+  "baseline_map50": 0.5946,
+  "candidate_map50": 0.3437,
+  "min_improvement": 0.02,
+  "metric_gate": {
+    "metric_ok": false,
+    "delta": -0.2509,
+    "promote": false,
+    "reasons": [
+      "mAP50 0.3437 vs baseline 0.5946 (delta -0.2509, required >= +0.0200): fail"
+    ]
+  },
+  "final": {
+    "metric_ok": false,
+    "delta": -0.2509,
+    "promote": false,
+    "reasons": [
+      "mAP50 0.3437 vs baseline 0.5946 (delta -0.2509, required >= +0.0200): fail",
+      "ONNX parity: pass"
+    ]
+  },
+  "onnx": "/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx",
+  "onnx_size_mb": 12.65,
+  "parity": {
+    "images": 10,
+    "output_shape": [
+      1,
+      7,
+      2100
+    ],
+    "max_abs_diff": 0.00115966796875,
+    "max_rel_diff": 0.00013706504250876606,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "pass": true,
+    "cpu_ms_pytorch_median": 57.13,
+    "cpu_ms_onnxruntime_median": 28.75,
+    "map50_pytorch_cpu": 0.3437,
+    "map50_onnxruntime_cpu": 0.3537,
+    "map50_abs_diff": 0.01
+  },
+  "registry": {
+    "model": "rdqa-kitti-yolov8n-reduced",
+    "version": "1",
+    "aliases": {
+      "rejected-latest": "1"
+    }
+  },
+  "decision": "REJECTED"
+}
