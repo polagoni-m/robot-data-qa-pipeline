@@ -1,0 +1,84 @@
+{
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "device": "cuda",
+  "baseline": {
+    "map50": 0.5561,
+    "per_class": {
+      "car": {
+        "ap50": 0.888,
+        "n_gt": 291,
+        "n_pred": 413
+      },
+      "pedestrian": {
+        "ap50": 0.1802,
+        "n_gt": 16,
+        "n_pred": 103
+      },
+      "cyclist": {
+        "ap50": 0.6,
+        "n_gt": 10,
+        "n_pred": 21
+      }
+    },
+    "frames": 119,
+    "mlflow_run_id": "5e5e9747fe6544468d90aa2ff268fc3a"
+  },
+  "candidates": {
+    "auto": {
+      "map50": 0.3383,
+      "per_class": {
+        "car": {
+          "ap50": 0.9106,
+          "n_gt": 291,
+          "n_pred": 356
+        },
+        "pedestrian": {
+          "ap50": 0.1042,
+          "n_gt": 16,
+          "n_pred": 30
+        },
+        "cyclist": {
+          "ap50": 0.0,
+          "n_gt": 10,
+          "n_pred": 0
+        }
+      },
+      "frames": 119,
+      "train_seconds": 250.7,
+      "epochs": 40,
+      "weights": "/home/mayank/ws/robot-data-qa-pipeline/data/models/candidate_auto.pt",
+      "mlflow_run_id": "87cdc96c6deb41519bac3ceb886ecf6e"
+    },
+    "reviewed": {
+      "map50": 0.4618,
+      "per_class": {
+        "car": {
+          "ap50": 0.9228,
+          "n_gt": 291,
+          "n_pred": 351
+        },
+        "pedestrian": {
+          "ap50": 0.1625,
+          "n_gt": 16,
+          "n_pred": 13
+        },
+        "cyclist": {
+          "ap50": 0.3,
+          "n_gt": 10,
+          "n_pred": 5
+        }
+      },
+      "frames": 119,
+      "train_seconds": 250.5,
+      "epochs": 40,
+      "weights": "/home/mayank/ws/robot-data-qa-pipeline/data/models/candidate_reviewed.pt",
+      "mlflow_run_id": "375670be6e394a75ac569e7c7960eb4a"
+    }
+  }
+}

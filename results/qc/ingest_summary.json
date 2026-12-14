@@ -19,7 +19,7 @@
       "train_pool/cyclist": 19,
       "train_pool/pedestrian": 15
     },
-    "reference_file": "data/reference/kitti_ref_boxes.json"
+    "reference_file": "/home/mayank/ws/robot-data-qa-pipeline/data/reference/kitti_ref_boxes.json"
   },
   "lerobot": {
     "dataset": "demos_v1",

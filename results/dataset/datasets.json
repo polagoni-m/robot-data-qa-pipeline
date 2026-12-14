@@ -1,0 +1,35 @@
+{
+  "eval": {
+    "label_set": "eval",
+    "counts": {
+      "eval": 119
+    },
+    "manifest_sha256": "f405b4369eabb0cf9f746a53edf149a4581a5784f854e8c88c6c00777d67e306"
+  },
+  "auto": {
+    "label_set": "auto",
+    "counts": {
+      "train": 227,
+      "val": 19
+    },
+    "boxes": {
+      "train": 1043,
+      "val": 13
+    },
+    "val_drive": "2011_09_26_drive_0017_sync",
+    "manifest_sha256": "83f86e76c806330902b81590bbb4dfc136e6b8d13737c70a918c4983fc45df90"
+  },
+  "reviewed": {
+    "label_set": "reviewed",
+    "counts": {
+      "train": 227,
+      "val": 19
+    },
+    "boxes": {
+      "train": 1209,
+      "val": 13
+    },
+    "val_drive": "2011_09_26_drive_0017_sync",
+    "manifest_sha256": "ad14d9ac01d65e64890b8223af64b3bfd332326ebf1a3018ac3cff34f2399eae"
+  }
+}

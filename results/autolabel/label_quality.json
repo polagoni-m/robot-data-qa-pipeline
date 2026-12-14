@@ -687,5 +687,10 @@
     "2011_09_26_drive_0093_sync/0000000378",
     "2011_09_26_drive_0093_sync/0000000396",
     "2011_09_26_drive_0093_sync/0000000408"
-  ]
+  ],
+  "selected_keep_score": {
+    "car": 0.45,
+    "pedestrian": 0.5,
+    "cyclist": 0.4
+  }
 }

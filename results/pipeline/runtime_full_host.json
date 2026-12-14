@@ -1,0 +1,64 @@
+{
+  "profile": "full",
+  "device": "cuda",
+  "run_id": "82fb480f9ccd",
+  "started_utc": "2026-12-14T08:38:54.913307+00:00",
+  "total_seconds": 779.7,
+  "stages": [
+    {
+      "stage": "ingest_qc",
+      "seconds": 65.99,
+      "status": "ok"
+    },
+    {
+      "stage": "autolabel",
+      "seconds": 134.62,
+      "status": "ok"
+    },
+    {
+      "stage": "quality_mining_review",
+      "seconds": 5.95,
+      "status": "ok"
+    },
+    {
+      "stage": "split_dataset",
+      "seconds": 6.47,
+      "status": "ok"
+    },
+    {
+      "stage": "train",
+      "seconds": 508.74,
+      "status": "ok"
+    },
+    {
+      "stage": "gate_export",
+      "seconds": 15.39,
+      "status": "ok"
+    },
+    {
+      "stage": "drift",
+      "seconds": 39.18,
+      "status": "ok"
+    },
+    {
+      "stage": "dvc_commit_push",
+      "seconds": 3.26,
+      "status": "ok"
+    }
+  ],
+  "gate": {
+    "decision": "REJECTED",
+    "reasons": [
+      "mAP50 0.3383 vs baseline 0.5561 (delta -0.2178, required >= +0.0200): fail",
+      "ONNX parity: pass"
+    ]
+  },
+  "executor": "host",
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

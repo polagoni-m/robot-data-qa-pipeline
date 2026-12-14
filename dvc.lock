@@ -1,0 +1,323 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m rdqa.cli ingest --fresh
+    deps:
+    - path: src/rdqa/faults.py
+      hash: md5
+      md5: d3a62635a128867ba94b4d64aa50a856
+      size: 2410
+    - path: src/rdqa/ingest.py
+      hash: md5
+      md5: fdadb0a58fdd005afbed86394ff4ec14
+      size: 15876
+    - path: src/rdqa/kitti.py
+      hash: md5
+      md5: 84bd600772ab3ba6c4dfb98b806adc9c
+      size: 7416
+    - path: src/rdqa/qc.py
+      hash: md5
+      md5: aba67c944cc1e9cc3e5eae6755dd8a09
+      size: 6020
+    params:
+      params.yaml:
+        kitti:
+          train_drives:
+          - 2011_09_26_drive_0009_sync
+          - 2011_09_26_drive_0017_sync
+          - 2011_09_26_drive_0023_sync
+          - 2011_09_26_drive_0093_sync
+          eval_drives:
+          - 2011_09_26_drive_0014_sync
+          - 2011_09_26_drive_0039_sync
+          newsite_drives:
+          - 2011_09_26_drive_0032_sync
+          train_stride: 3
+          heldout_stride: 5
+          eval_stride: 3
+          newsite_stride: 3
+          max_frames:
+          ref:
+            min_height_px: 25
+            max_occlusion: 1
+            max_truncation: 1
+        lerobot:
+          max_episodes:
+          fault_copies: 40
+          faults_per_type: 3
+        qc:
+          image:
+            min_laplacian_var: 50.0
+            min_mean: 15.0
+            max_mean: 240.0
+          frame_fault_copies: 40
+          faults_per_type: 3
+        seed: 7
+    outs:
+    - path: data/reference/kitti_ref_boxes.json
+      hash: md5
+      md5: ef9474115004c802717400d50cc4a958
+      size: 817910
+    - path: results/qc/fault_injection.json
+      hash: md5
+      md5: a69fb31fe56e36a7c6759b92278ab0ce
+      size: 17133
+    - path: results/qc/ingest_summary.json
+      hash: md5
+      md5: 6c8af7c0f07cc10253a61f9c56a4d2a2
+      size: 1015
+  autolabel:
+    cmd: python -m rdqa.cli autolabel
+    deps:
+    - path: data/reference/kitti_ref_boxes.json
+      hash: md5
+      md5: ef9474115004c802717400d50cc4a958
+      size: 817910
+    - path: src/rdqa/autolabel.py
+      hash: md5
+      md5: 2cbca0092c97be70a40bb471e453d2fa
+      size: 6290
+    params:
+      params.yaml:
+        autolabel:
+          detector: IDEA-Research/grounding-dino-tiny
+          segmenter: nielsr/slimsam-50-uniform
+          prompts:
+            car: car
+            pedestrian: pedestrian
+            cyclist: cyclist
+          box_threshold: 0.25
+          text_threshold: 0.25
+          nms_iou: 0.6
+          keep_score: 0.35
+          per_class_threshold: true
+          min_height_px: 12
+          use_sam: true
+          audit_fraction: 0.3
+    outs:
+    - path: data/autolabels/autolabels.json
+      hash: md5
+      md5: 38241265289691ce5e8f18a57c1d0de4
+      size: 945948
+  quality:
+    cmd: python -m rdqa.cli quality
+    deps:
+    - path: data/autolabels/autolabels.json
+      hash: md5
+      md5: 38241265289691ce5e8f18a57c1d0de4
+      size: 945948
+    - path: data/reference/kitti_ref_boxes.json
+      hash: md5
+      md5: ef9474115004c802717400d50cc4a958
+      size: 817910
+    - path: src/rdqa/labelquality.py
+      hash: md5
+      md5: bcd561994b44ac1591e0dc4cd26fa5fa
+      size: 3068
+    - path: src/rdqa/mining.py
+      hash: md5
+      md5: 3e960f90fbcef7a662d18f5157d72293
+      size: 5604
+    - path: src/rdqa/review/oracle.py
+      hash: md5
+      md5: 906397d8f24501f80bbb6092891077fe
+      size: 5046
+    params:
+      params.yaml:
+        mining:
+          uncertain_low: 0.25
+          uncertain_high: 0.45
+          min_mask_fill: 0.35
+          queue_fraction: 0.2
+        review_estimate:
+          frame_overhead_s: 5.0
+          draw_box_s: 10.0
+          verify_box_s: 2.0
+          fix_box_s: 5.0
+    outs:
+    - path: results/autolabel/label_quality.json
+      hash: md5
+      md5: d8bce49300dc14c6713988b6a5965de7
+      size: 16829
+    - path: results/autolabel/mining.json
+      hash: md5
+      md5: 4de6165ed5b9400af6c0a7d530f9f39e
+      size: 8878
+    - path: results/autolabel/review_simulation.json
+      hash: md5
+      md5: f0bafa9db06638d9e450ddde5af7775b
+      size: 1449
+  dataset:
+    cmd: python -m rdqa.cli dataset
+    deps:
+    - path: data/autolabels/autolabels.json
+      hash: md5
+      md5: 38241265289691ce5e8f18a57c1d0de4
+      size: 945948
+    - path: data/reference/kitti_ref_boxes.json
+      hash: md5
+      md5: ef9474115004c802717400d50cc4a958
+      size: 817910
+    - path: results/autolabel/review_simulation.json
+      hash: md5
+      md5: f0bafa9db06638d9e450ddde5af7775b
+      size: 1449
+    - path: src/rdqa/dataset.py
+      hash: md5
+      md5: 684ddc4d219dd5537194733f1d00438b
+      size: 6244
+    params:
+      params.yaml:
+        autolabel.keep_score: 0.35
+        dataset:
+          label_sets:
+          - auto
+          - reviewed
+          val_drive: 2011_09_26_drive_0017_sync
+    outs:
+    - path: data/datasets/kitti_auto
+      hash: md5
+      md5: e5fcde8d9e30b080268cce9c8f3fea77.dir
+      size: 39339515
+      nfiles: 496
+    - path: data/datasets/kitti_eval
+      hash: md5
+      md5: e17fc0284b125e96552fda0785fcdb47.dir
+      size: 16437117
+      nfiles: 121
+    - path: data/datasets/kitti_reviewed
+      hash: md5
+      md5: abb9e0d7be5df6df9d453709f304c187.dir
+      size: 39350141
+      nfiles: 496
+  train:
+    cmd: python -m rdqa.cli train
+    deps:
+    - path: data/datasets/kitti_auto
+      hash: md5
+      md5: e5fcde8d9e30b080268cce9c8f3fea77.dir
+      size: 39339515
+      nfiles: 496
+    - path: data/datasets/kitti_eval
+      hash: md5
+      md5: e17fc0284b125e96552fda0785fcdb47.dir
+      size: 16437117
+      nfiles: 121
+    - path: data/datasets/kitti_reviewed
+      hash: md5
+      md5: abb9e0d7be5df6df9d453709f304c187.dir
+      size: 39350141
+      nfiles: 496
+    - path: src/rdqa/evaluate.py
+      hash: md5
+      md5: c853b3e31128cb30b9b5941082598078
+      size: 921
+    - path: src/rdqa/metrics.py
+      hash: md5
+      md5: 87174b0eefcfe08d354e61ff7b3dba94
+      size: 6270
+    - path: src/rdqa/train.py
+      hash: md5
+      md5: aecad954136aaa9403ef0821f1c6808c
+      size: 5749
+    params:
+      params.yaml:
+        train:
+          model: yolov8n.pt
+          weights_repo: Ultralytics/YOLOv8
+          epochs: 40
+          imgsz: 960
+          batch: 8
+          workers: 2
+          patience: 0
+    outs:
+    - path: data/models/candidate_auto.pt
+      hash: md5
+      md5: 98e4acdc3a319aae781b851c81f93520
+      size: 6490602
+    - path: data/models/candidate_reviewed.pt
+      hash: md5
+      md5: c16d49a8518963d0f42a5223346d307e
+      size: 6490666
+    - path: results/train/train_summary.json
+      hash: md5
+      md5: e2480476f9a26b9e1f4f0d4d58b8ec5e
+      size: 1886
+  gate:
+    cmd: python -m rdqa.cli gate
+    deps:
+    - path: data/models/candidate_auto.pt
+      hash: md5
+      md5: 98e4acdc3a319aae781b851c81f93520
+      size: 6490602
+    - path: results/train/train_summary.json
+      hash: md5
+      md5: e2480476f9a26b9e1f4f0d4d58b8ec5e
+      size: 1886
+    - path: src/rdqa/gate.py
+      hash: md5
+      md5: 04f3250186f5bfc832eadb0e44b894db
+      size: 7524
+    params:
+      params.yaml:
+        gate:
+          metric: map50
+          min_improvement: 0.02
+          onnx_atol: 0.001
+          onnx_rtol: 0.001
+          conf: 0.05
+    outs:
+    - path: data/models/candidate_auto.onnx
+      hash: md5
+      md5: 681ea97b6565044d1a4d9a88652015da
+      size: 12985243
+    - path: results/gate/gate.json
+      hash: md5
+      md5: aa9e6afa5874084301c55d08dc4eeb38
+      size: 1199
+    - path: results/gate/onnx_parity.json
+      hash: md5
+      md5: d60b5729b05af61ec74c7b84aac8cc2a
+      size: 362
+  drift:
+    cmd: python -m rdqa.cli drift
+    deps:
+    - path: data/models/candidate_auto.pt
+      hash: md5
+      md5: 98e4acdc3a319aae781b851c81f93520
+      size: 6490602
+    - path: results/gate/gate.json
+      hash: md5
+      md5: aa9e6afa5874084301c55d08dc4eeb38
+      size: 1199
+    - path: src/rdqa/drift.py
+      hash: md5
+      md5: 423737eb29166143df5e1b5e11832074
+      size: 8888
+    params:
+      params.yaml:
+        drift:
+          window: 50
+          n_windows: 200
+          psi_bins: 5
+          psi_threshold: 0.25
+          ks_alpha: 0.01
+          shifts:
+          - darken
+          - fog
+          - blur
+          severities:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+    outs:
+    - path: results/drift/drift_report.json
+      hash: md5
+      md5: 24e1b65726b4494e132e3d426a645034
+      size: 10206
+    - path: results/drift/drift_table.csv
+      hash: md5
+      md5: 7d3edaf93fafe22db979b254c0f77829
+      size: 1167
