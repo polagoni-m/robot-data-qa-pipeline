@@ -1,0 +1,31 @@
+{
+  "note": "ESTIMATE from assumed per-action times; not measured. The assisted result is not error-free: auto-labels outside the review queue are not checked (pool F1 after review 0.8309).",
+  "assumed_seconds": {
+    "frame_overhead_s": 5.0,
+    "draw_box_s": 10.0,
+    "verify_box_s": 2.0,
+    "fix_box_s": 5.0
+  },
+  "frames": 246,
+  "queued_frames": 49,
+  "by_box_count": {
+    "pool_boxes_after_review (as reported)": {
+      "boxes": 1662,
+      "manual_hours_estimate": 4.958,
+      "assisted_hours_estimate": 0.542,
+      "saved_hours_estimate": 4.416
+    },
+    "all_reference_boxes (incl. ignore regions)": {
+      "boxes": 1780,
+      "manual_hours_estimate": 5.286,
+      "assisted_hours_estimate": 0.542,
+      "saved_hours_estimate": 4.744
+    },
+    "non_ignored_reference_boxes": {
+      "boxes": 725,
+      "manual_hours_estimate": 2.356,
+      "assisted_hours_estimate": 0.542,
+      "saved_hours_estimate": 1.813
+    }
+  }
+}

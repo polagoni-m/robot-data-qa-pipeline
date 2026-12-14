@@ -113,7 +113,8 @@ Audit subset: 74 of the 246 auto-labelled frames (30%, seeded), IoU ≥ 0.5, box
 Cars are labelled well; pedestrians get many false positives and cyclists are mostly missed. The
 pedestrian and cyclist rows rest on 3 and 9 reference boxes, so they are very uncertain. Per-class keep
 thresholds were then chosen by best F1 on the audit subset: car 0.45, pedestrian 0.50, cyclist 0.40.
-Auto-labelling speed: 0.53 s per frame (Grounding DINO tiny + SlimSAM, RTX 4050), 246 frames in 129 s.
+Auto-labelling speed: 0.53 s per frame (Grounding DINO tiny + SlimSAM, RTX 4050), 246 frames in 129 s
+(`results/pipeline/flow_full_stage_summaries.log`).
 
 ### Hard-sample mining and review (`results/autolabel/mining.json`, `review_simulation.json`)
 Priority = uncertain-score boxes + boxes whose SAM mask fills < 35% of the box + disagreements with
@@ -135,6 +136,11 @@ went from P/R/F1 0.533 / 0.896 / 0.669 to 1.000 / 0.993 / 0.996; the whole pool 
 `manual = frames × 5 s + boxes × 10 s` vs
 `assisted = queued frames × 5 s + (accepts + deletes) × 2 s + fixes × 5 s + adds × 10 s`.
 The per-action times are assumptions written in `params.yaml` (`review_estimate`); no one was timed.
+The box count behind the manual figure (1,662) is the pool's labels after review, which still include
+auto-label false positives outside the queue, and the assisted pool is not error-free (F1 0.831). Counting
+only the 725 non-ignored reference boxes gives 1.8 h; counting all 1,780 reference boxes (ignore regions
+included) gives 4.7 h (`results/autolabel/hours_estimate_sensitivity.json`,
+`scripts/hours_estimate_sensitivity.py`).
 
 The review web app (`uvicorn rdqa.review.app:app`, port 18080 in Compose) lists the queue, draws the
 boxes on the frame and lets a reviewer accept, fix (edit coordinates), delete, or add a box by
@@ -172,7 +178,9 @@ scored 0.372 (auto) and 0.349 (reviewed) (`results/ablation/train_summary_global
 ### Drift monitor (`results/drift/drift_report.json`, `drift_table.csv`)
 Features per frame: brightness, contrast, saturation, log Laplacian variance, 4 PCA components of an
 ImageNet ResNet-18 embedding, and the candidate detector's mean top-5 confidence. Reference = the 246
-train-pool frames. Each condition: 200 random windows of 50 frames. Alert if any feature's PSI
+train-pool frames. Each condition: 200 random windows of 50 frames, drawn from
+the same 99 held-out (or 65 new-drive) frames, so windows overlap and the rates are not from 200
+independent samples. Alert if any feature's PSI
 (5 quantile bins) > 0.25, or (second rule) any KS p-value < 0.01 / 9.
 
 | monitored data | PSI alert rate | KS alert rate |
