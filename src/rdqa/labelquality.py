@@ -53,5 +53,18 @@ def run(settings, params: dict) -> dict:
         "full_pool_for_comparison": score(preds, refs_pool, params["classes"]),
         "audit_frame_ids": audit,
     }
+    res["selected_keep_score"] = select_thresholds(res["audit"], params["autolabel"]["keep_score"])
     write_json(settings.results_dir / "autolabel" / "label_quality.json", res)
+    write_json(settings.data_dir / "autolabels" / "class_thresholds.json", res["selected_keep_score"])
     return res
+
+
+def select_thresholds(audit: dict, default: float) -> dict[str, float]:
+    """Per-class keep threshold = the audit threshold with the best F1 (ties -> higher threshold).
+
+    Chosen on the audit subset of the auto-labelled pool only (never on the eval split)."""
+    out = {}
+    for c, v in audit["per_class"].items():
+        rows = [r for r in v["by_threshold"] if r["n_gt"] > 0]
+        out[c] = max(rows, key=lambda r: (r["f1"], r["threshold"]))["threshold"] if rows else default
+    return out

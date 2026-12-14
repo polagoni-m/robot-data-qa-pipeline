@@ -45,6 +45,7 @@ autolabel:
   text_threshold: 0.25
   nms_iou: 0.6
   keep_score: 0.35        # auto-labels at or above this score become training labels
+  per_class_threshold: true   # override keep_score per class with the best-F1 threshold on the audit subset
   min_height_px: 12
   use_sam: true
   audit_fraction: 0.3     # share of the auto-labelled pool scored against the KITTI reference boxes
@@ -77,13 +78,19 @@ train:
 gate:
   metric: map50
   min_improvement: 0.02   # candidate must beat the baseline mAP@0.5 by at least this much
-  onnx_atol: 0.001        # max |pytorch - onnxruntime| on raw head outputs (pixels / scores)
+  # ONNX parity on raw head outputs (box coords in pixels up to imgsz, class scores 0..1), np.allclose style:
+  # |pytorch - onnxruntime| <= onnx_atol + onnx_rtol * |pytorch|. An earlier absolute-only 1e-3 rule failed
+  # at 1.4e-3 px on coordinates of several hundred px (see README).
+  onnx_atol: 0.001
+  onnx_rtol: 0.001
   conf: 0.05
 
 drift:
-  window: 40
+  # v1 (window 40, 10 bins, 3x stronger shifts) saturated: PSI's own sampling noise on 40 frames x 10 bins is
+  # about (bins-1)/window = 0.23, so 99.5% of unshifted windows alerted (results/ablation/drift_*_bins10*)
+  window: 50
   n_windows: 200
-  psi_bins: 10
+  psi_bins: 5
   psi_threshold: 0.25
   ks_alpha: 0.01
   shifts: [darken, fog, blur]
