@@ -228,10 +228,12 @@ and `data/datasets` were deleted and restored with `dvc pull`; the dataset tree 
 `autolabel` and `dataset` as the stages to rebuild.
 
 ### CI
-`.github/workflows/ci.yml` runs ruff, pytest and a CPU gate smoke test
+`.github/workflows/ci.yml` runs ruff, pytest (with a `postgres:16-alpine` service container for the SQL
+label checks) and a CPU gate smoke test
 (`scripts/ci_gate_smoke.py`: synthetic boxes, YOLOv8n fine-tune on CPU, same gate + ONNX parity code).
 The workflow has **not** been run on a hosted runner; `scripts/ci_local.sh` runs the same steps locally
-(log: `results/ci/ci_local.log`): ruff clean, 55 tests passed, gate smoke PROMOTED
+(log: `results/ci/ci_local.log`): ruff clean, 74 tests passed (including the label-QA SQL tests against
+PostgreSQL), gate smoke PROMOTED
 (synthetic eval: baseline 0.000 vs candidate 0.982 mAP@0.5, `results/ci/gate_smoke.json`; this
 says nothing about KITTI).
 
@@ -250,6 +252,92 @@ Not executed (see Limitations). `k8s/pipeline-job.yaml` describes the same reduc
 (`backoffLimit: 0`, resource limits, hostPath mounts provided by `k8s/kind-config.yaml`), and
 `scripts/kind_run.sh` creates the cluster, loads the runtime image, connects the node to the Compose
 network, applies the Job and saves its logs and duration to `results/kind_reduced/`.
+
+## AV label QA extension: scenario tags, 3D-label checks in SQL, dataset balance (KITTI tracklets)
+
+An offline analysis of the **3D tracked labels** that ship with the same 7 KITTI raw drives: 15,391
+label rows (one per object per frame), 448 tracks, 2,567 frames at 10 Hz. Ego motion comes from the
+drives' OXTS packets. Run with `python scripts/av_label_qa.py`; every number below is copied from
+[`results/av_label_qa/REPORT.md`](results/av_label_qa/REPORT.md) and the files it names.
+
+- **Taxonomy + tagger:** [`configs/scenario_taxonomy.yaml`](configs/scenario_taxonomy.yaml),
+  [`docs/scenario_taxonomy.md`](docs/scenario_taxonomy.md) (tag definitions and how TTC is computed),
+  `src/rdqa/avqa/tagger.py`.
+- **Annotation guideline:** [`docs/annotation_guideline.md`](docs/annotation_guideline.md): classes,
+  cuboid fitting, occlusion/truncation, consistency rules across frames, edge cases, and which SQL check
+  tests which rule.
+- **Label checks:** `src/rdqa/avqa/sql/*.sql`, run on PostgreSQL 16 (`postgres:16-alpine`, the image of
+  the Compose `postgres` service, started as a separate container for this run). Window functions over
+  `PARTITION BY drive, track_id ORDER BY frame` with `LAG`/`LEAD`.
+- **Error injector:** `src/rdqa/avqa/inject.py`, seeded, one error per track, 30 errors per type per
+  seed, 5 seeds.
+
+### Label checks vs injected errors (`results/av_label_qa/check_scores.csv`)
+Pooled over seeds 0-4. A flag counts as correct only on the exact (drive, track, frame) row the error
+was put in; "false flags on clean" is the same check on the unmodified KITTI labels (15,391 rows).
+
+| check | target error | injected rows | precision | recall | recall range over seeds | false flags on clean |
+|---|---|---|---|---|---|---|
+| class_flicker | class changed on 1 frame | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
+| size_jump | l/w/h × (1 ± 5-50%) on 1-3 frames | 294 | 1.000 | 0.918 | 0.831-0.984 | 0 |
+| track_gap | 1-3 frames deleted | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
+| id_switch | track split into a new ID | 150 | 0.987 | 1.000 | 1.000-1.000 | 0 |
+| teleport_speed | 1 frame moved 0.3-8 m | 150 | 0.929 | 0.433 | 0.367-0.533 | 1 |
+| position_spike | 1 frame moved 0.3-8 m | 150 | 0.964 | 0.880 | 0.800-0.933 | 1 |
+| heading_flip | yaw turned 90-180° on 1 frame | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
+| duplicate_track | 3-8 frames copied 5-100 cm away | 769 | 0.998 | 0.750 | 0.673-0.800 | 0 |
+
+Misses are the small errors, by design of the injector (`recall_by_magnitude.csv`, any check): size
+changes below 10% 0 of 21, position offsets below 0.5 m 0 of 5 and 0.5-1 m 1 of 14, duplicates
+0.75-1.0 m away 27 of 198; every position offset of 1 m or more and every size change of 20% or more
+was flagged. The speed rule alone finds 43% of the position errors and the interpolation (spike) rule
+88%. The heading threshold could go down to 30° without a single flag on the clean labels
+(`heading_threshold_sweep.csv`). The checks take 11-62 ms each on the 15,391 clean rows.
+
+The KITTI labels themselves are very smooth (one size and one class per tracklet), so the discrete
+checks find nothing on them. The motion checks do find things worth a look (`clean_label_flags.csv`):
+three **Pedestrian** tracks in drive 0093 move at a median 11.6-11.8 m/s and two **Person (sitting)**
+tracks at 4.0 and 5.8 m/s (`class_speed_implausible`), which fits a wrong class or a track placed on the
+wrong object; they were not checked against the images. One more finding is upstream of the labels: the
+GPS position of drive 0093 jumps (implied speed 89.6 m/s at frame 153 against 8.1 m/s from the OXTS
+velocity, `oxts_gps_jumps.json`), so the world frame is built by integrating the OXTS velocities; with the
+GPS position every object in those frames would look like it teleported.
+
+### Scenario tags (`results/av_label_qa/scenario_tag_distribution.csv`)
+| tag | frames | share of 2,567 | events | drives (of 7) |
+|---|---|---|---|---|
+| lead_vehicle_following | 867 | 33.8% | 55 | 6 |
+| oncoming_traffic | 622 | 24.2% | 14 | 5 |
+| vru_present | 524 | 20.4% | 15 | 5 |
+| crossing_traffic | 252 | 9.8% | 9 | 5 |
+| vru_in_path | 132 | 5.1% | 7 | 3 |
+| vru_crossing | 110 | 4.3% | 8 | 3 |
+| ego_yielding_candidate | 60 | 2.3% | 2 | 2 |
+| cut_in | 24 | 0.9% | 2 | 1 |
+| left_turn_across_oncoming | 22 | 0.9% | 2 | 2 |
+| ttc<1.5s | 10 | 0.4% | 3 | 2 |
+
+Right-of-way tags are motion proxies (no map or signal state). TTC is the constant-velocity time to close
+the gap to the nearest in-path object (the path predicted as an arc from the yaw rate); the derivation is
+in `docs/scenario_taxonomy.md`. The cut-in tag fired for 3 vehicles, all in drive 0093.
+
+### Dataset balance (`results/av_label_qa/balance.json`, `REPORT.md`, plots in `results/av_label_qa/plots/`)
+| distribution (all 7 drives) | n | majority share | imbalance ratio (max/min) | normalized entropy | effective categories |
+|---|---|---|---|---|---|
+| class, label rows (8 classes) | 15,391 | 0.839 (Car) | 253.06 | 0.327 | 1.97 |
+| class, tracks | 448 | 0.846 | 379.0 | 0.329 | 1.98 |
+| distance bin (5) | 15,391 | 0.380 | 8.09 | 0.882 | 4.14 |
+| occlusion level (4) | 15,391 | 0.424 | 32.15 | 0.784 | 2.97 |
+| TTC bin, in-path rows (6) | 1,561 | 0.296 | 46.2 | 0.870 | 4.75 |
+| scenario tags (14) | 3,374 tag-frames | 0.257 | 39.41 | 0.839 | 9.15 |
+
+Cars are 84% of the label rows; there are 15 pedestrian, 8 cyclist and 2 sitting-person tracks in total.
+42% of the rows are largely occluded. Comparing the P12 detector splits (`scenario_tags_by_split.csv`,
+Jensen-Shannon divergence base 2, train pool vs eval): the class mix is close (0.022), the scenario mix is
+not (tags 0.152, TTC bins 0.335). The train pool has no `not_closing` frames and 0.8% `ttc>=10s` frames,
+the eval drives 26.9% and 11.8%: the eval set is mostly following traffic at speed, the train pool urban
+streets with parked cars. Lead-vehicle following is 19.1% of train-pool frames and 52.9% of eval frames.
+The eval set has no cut-in frames.
 
 ## How to run
 
@@ -282,6 +370,12 @@ dvc pull             # fetch versioned datasets and models from MinIO
 # review app: http://localhost:18080 ; MLflow: http://localhost:15000 ; MinIO console: http://localhost:19001
 bash scripts/ci_local.sh          # lint + tests + gate smoke, as in .github/workflows/ci.yml
 python scripts/make_summary.py    # regenerate results/SUMMARY.md
+
+# AV label QA (needs the OXTS packets of the drives and a PostgreSQL server)
+docker run -d --name rdqa-avqa-pg -p 15434:5432 -e POSTGRES_USER=rdqa -e POSTGRES_PASSWORD=rdqa \
+       -e POSTGRES_DB=rdqa_avqa postgres:16-alpine
+export RDQA_KITTI_OXTS_ROOT=~/data/av/kitti_raw_e2 RDQA_AVQA_DB_URL=postgresql://rdqa:rdqa@localhost:15434/rdqa_avqa
+python scripts/av_label_qa.py     # writes results/av_label_qa/
 ```
 
 Kubernetes (kind): `k8s/kind-config.yaml`, `k8s/pipeline-job.yaml` and `scripts/kind_run.sh` run the
@@ -308,15 +402,24 @@ reduced pipeline as a Job against the Compose services. See Limitations: this wa
 - Synthetic drift (darken/fog/blur) is a simple controlled shift; held-out frames are temporally close to
   the reference frames.
 - The robot episodes are MuJoCo simulation data.
+- **AV label QA**: the injected errors are synthetic and isolated (one per track); real label errors can
+  be correlated or span whole tracks, so the precision/recall above measure the checks on known error
+  shapes, not the error rate of KITTI. The flags on the clean KITTI labels were not reviewed against the
+  images. Scenario tags are kinematic proxies from tracklets + OXTS (no map, no signals), checked on
+  synthetic scenes only; tracklets cover the front camera view, so objects beside and behind the ego are
+  mostly missing. 7 drives from one day and city: the balance numbers describe this sample, not driving
+  in general.
 
 ## Repository layout
 ```
 src/rdqa/            pipeline code (stages, QC, auto-label, metrics, review app, flow)
-tests/               pytest unit tests (QC, metrics, drift, gate, review API, manifests)
+src/rdqa/avqa/       AV label QA: 3D labels + ego poses, scenario tagger, SQL checks, error injector, balance
+configs/, docs/      scenario taxonomy (YAML), taxonomy notes, 3D annotation guideline
+tests/               pytest unit tests (QC, metrics, drift, gate, review API, manifests, label QA)
 docker/, docker-compose.yml, k8s/   stack and Job definitions
 dvc.yaml, dvc.lock, params.yaml     pipeline definition, lineage, parameters
 results/             every number quoted above
-scripts/             CI-local, Compose/kind runners, DVC demo, summary generator
+scripts/             CI-local, Compose/kind runners, DVC demo, summary generator, av_label_qa.py
 ```
 
 ## License
