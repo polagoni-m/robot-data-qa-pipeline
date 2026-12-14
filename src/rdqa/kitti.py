@@ -19,7 +19,8 @@ IMG_W, IMG_H = 1242, 375
 
 # KITTI tracklet type -> evaluated class; everything else becomes an "ignore" region
 CLASS_MAP = {"Car": "car", "Pedestrian": "pedestrian", "Cyclist": "cyclist"}
-# types that look like an evaluated class (a detection on them is neither TP nor FP)
+# types that look like an evaluated class (a detection of that class on them is neither TP nor FP);
+# Misc maps to None and so is ignored for no class
 NEAR_CLASS = {"Van": "car", "Truck": "car", "Tram": "car", "Person (sitting)": "pedestrian", "Misc": None}
 
 
@@ -154,7 +155,9 @@ def reference_boxes(
     """2D reference boxes for one raw frame index.
 
     Evaluated classes (car/pedestrian/cyclist) that are too small, too occluded or too truncated are
-    kept as ignore regions, as are look-alike types (van, truck, tram, sitting person, misc).
+    kept as ignore regions, as are look-alike types (van, truck, tram -> car; sitting person ->
+    pedestrian). Misc boxes get class None, so they suppress no class: a detection on a Misc
+    object counts as a false positive (as in the KITTI devkit, where only DontCare is ignored).
     """
     out: list[RefBox] = []
     for t in tracklets:
