@@ -1,0 +1,90 @@
+seed: 7
+classes: [car, pedestrian, cyclist]
+
+kitti:
+  # drive-level split: no drive contributes frames to more than one of train_pool / eval / newsite
+  train_drives:
+    - 2011_09_26_drive_0009_sync
+    - 2011_09_26_drive_0017_sync
+    - 2011_09_26_drive_0023_sync
+    - 2011_09_26_drive_0093_sync
+  eval_drives:
+    - 2011_09_26_drive_0014_sync
+    - 2011_09_26_drive_0039_sync
+  newsite_drives:
+    - 2011_09_26_drive_0032_sync
+  # the raw image folders already hold every 2nd camera frame; strides apply to that list
+  train_stride: 3      # train_pool = images 0, 3, 6, ... of each train drive
+  heldout_stride: 5    # heldout = every 5th train-drive image that is NOT in train_pool (same drives, unseen frames)
+  eval_stride: 3
+  newsite_stride: 3
+  max_frames: null     # cap per split (reduced runs set this)
+  ref:
+    min_height_px: 25
+    max_occlusion: 1
+    max_truncation: 1
+
+lerobot:
+  max_episodes: null   # null = all episodes in the source dataset
+  fault_copies: 40     # episodes copied into the fault-injection set
+  faults_per_type: 3
+
+qc:
+  image:
+    min_laplacian_var: 50.0
+    min_mean: 15.0
+    max_mean: 240.0
+  frame_fault_copies: 40
+  faults_per_type: 3
+
+autolabel:
+  detector: IDEA-Research/grounding-dino-tiny
+  segmenter: nielsr/slimsam-50-uniform   # SAM ViT-B pruned to 50% (SlimSAM), 112 MB
+  prompts: {car: car, pedestrian: pedestrian, cyclist: cyclist}
+  box_threshold: 0.25
+  text_threshold: 0.25
+  nms_iou: 0.6
+  keep_score: 0.35        # auto-labels at or above this score become training labels
+  min_height_px: 12
+  use_sam: true
+  audit_fraction: 0.3     # share of the auto-labelled pool scored against the KITTI reference boxes
+
+mining:
+  uncertain_low: 0.25
+  uncertain_high: 0.45
+  min_mask_fill: 0.35     # SAM mask area / box area below this -> box probably loose or wrong
+  queue_fraction: 0.2     # share of the pool sent to review
+
+dataset:
+  label_sets: [auto, reviewed]   # auto = auto-labels only (the gated candidate); reviewed = after queue review
+  val_drive: 2011_09_26_drive_0017_sync   # training-time validation (auto-labelled) drive
+
+review_estimate:          # ASSUMED times for the hours-saved estimate (not measured)
+  frame_overhead_s: 5.0   # open a frame, look at it
+  draw_box_s: 10.0        # draw one box from scratch
+  verify_box_s: 2.0       # accept or delete an existing box
+  fix_box_s: 5.0          # drag an existing box to the right extent
+
+train:
+  model: yolov8n.pt
+  weights_repo: Ultralytics/YOLOv8
+  epochs: 40
+  imgsz: 960
+  batch: 8
+  workers: 2
+  patience: 0
+
+gate:
+  metric: map50
+  min_improvement: 0.02   # candidate must beat the baseline mAP@0.5 by at least this much
+  onnx_atol: 0.001        # max |pytorch - onnxruntime| on raw head outputs (pixels / scores)
+  conf: 0.05
+
+drift:
+  window: 40
+  n_windows: 200
+  psi_bins: 10
+  psi_threshold: 0.25
+  ks_alpha: 0.01
+  shifts: [darken, fog, blur]
+  severities: [1, 2, 3, 4, 5]

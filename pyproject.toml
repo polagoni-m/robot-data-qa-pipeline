@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdqa"
+version = "0.1.0"
+description = "Robot and driving data QA pipeline: ingest, quality checks, auto-labelling, review, versioned splits, gated training, ONNX export and drift monitoring."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "pillow",
+  "opencv-python-headless",
+  "scipy",
+  "pyyaml",
+  "sqlalchemy>=2",
+  "psycopg[binary]",
+  "boto3",
+  "fastapi",
+  "uvicorn",
+  "httpx",
+]
+
+[project.optional-dependencies]
+ml = ["torch", "torchvision", "transformers", "ultralytics", "onnx", "onnxruntime", "onnxslim", "av"]
+ops = ["prefect>=3", "mlflow", "dvc[s3]"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rdqa = ["review/static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "B905", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

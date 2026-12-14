@@ -1,0 +1,43 @@
+{
+  "kitti": {
+    "frames_per_split": {
+      "train_pool": 246,
+      "heldout": 99,
+      "eval": 119,
+      "newsite": 65
+    },
+    "qc_failures_on_source_frames": {},
+    "reference_boxes_evaluated": {
+      "eval/car": 291,
+      "eval/cyclist": 10,
+      "eval/pedestrian": 16,
+      "heldout/car": 268,
+      "heldout/cyclist": 8,
+      "heldout/pedestrian": 5,
+      "newsite/car": 76,
+      "train_pool/car": 691,
+      "train_pool/cyclist": 19,
+      "train_pool/pedestrian": 15
+    },
+    "reference_file": "data/reference/kitti_ref_boxes.json"
+  },
+  "lerobot": {
+    "dataset": "demos_v1",
+    "episodes": 767,
+    "frames": 56737,
+    "fps": 10.0,
+    "video_decode_failures": {
+      "videos/observation.images.wrist/chunk-000/file-000.mp4": [
+        14199
+      ]
+    },
+    "qc_failures_on_source_episodes": {
+      "video_decode": 1
+    },
+    "flagged": {
+      "video_decode": [
+        "episode 196: observation.images.wrist:14199"
+      ]
+    }
+  }
+}

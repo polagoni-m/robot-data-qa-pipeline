@@ -1,0 +1,128 @@
+name: rdqa
+
+x-runtime: &runtime
+  image: rdqa-runtime:local
+  build:
+    context: .
+    dockerfile: docker/runtime.Dockerfile
+  networks: [rdqa-net]
+  volumes:
+    - ${RDQA_VENV}:${RDQA_VENV}:ro
+    - ${RDQA_REPO}:${RDQA_REPO}
+    - ${HF_CACHE}:/hf-cache
+    - ${KITTI_ROOT}:/sources/kitti_raw:ro
+    - ${LEROBOT_ROOT}:/sources/demos_v1:ro
+  working_dir: ${RDQA_REPO}
+  environment: &runtime-env
+    PATH: ${RDQA_VENV}/bin:/usr/local/bin:/usr/bin:/bin
+    HF_HOME: /hf-cache
+    HF_HUB_OFFLINE: "1"
+    RDQA_STORAGE: s3
+    RDQA_S3_ENDPOINT: http://rdqa-minio:9000
+    RDQA_S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+    RDQA_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+    AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+    AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+    MLFLOW_S3_ENDPOINT_URL: http://rdqa-minio:9000
+    RDQA_DB_URL: postgresql+psycopg://rdqa:${POSTGRES_PASSWORD}@rdqa-postgres:5432/rdqa
+    MLFLOW_TRACKING_URI: http://rdqa-mlflow:5000
+    PREFECT_API_URL: http://rdqa-prefect:4200/api
+    RDQA_KITTI_ROOT: /sources/kitti_raw
+    RDQA_LEROBOT_ROOT: /sources/demos_v1
+
+services:
+  minio:
+    # MinIO server. Upstream community images were withdrawn; this is the maintained community build.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: rdqa-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports: ["19000:9000", "19001:9001"]
+    volumes: [rdqa-minio-data:/data]
+    networks: [rdqa-net]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: rdqa-postgres
+    environment:
+      POSTGRES_USER: rdqa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: rdqa
+    ports: ["15433:5432"]
+    volumes:
+      - rdqa-pg-data:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [rdqa-net]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rdqa"]
+      interval: 5s
+      retries: 20
+
+  mlflow:
+    <<: *runtime
+    container_name: rdqa-mlflow
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql+psycopg://rdqa:${POSTGRES_PASSWORD}@rdqa-postgres:5432/mlflow
+      --artifacts-destination s3://rdqa-mlflow
+      --allowed-hosts "*"
+    ports: ["15000:5000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_healthy}
+
+  prefect:
+    <<: *runtime
+    container_name: rdqa-prefect
+    command: prefect server start --host 0.0.0.0 --port 4200
+    environment:
+      <<: *runtime-env
+      PREFECT_API_URL: http://localhost:14200/api
+      PREFECT_UI_API_URL: http://localhost:14200/api
+      PREFECT_API_DATABASE_CONNECTION_URL: postgresql+asyncpg://rdqa:${POSTGRES_PASSWORD}@rdqa-postgres:5432/prefect
+      PREFECT_HOME: /tmp/prefect
+    ports: ["14200:4200"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  review:
+    <<: *runtime
+    container_name: rdqa-review
+    command: uvicorn rdqa.review.app:app --host 0.0.0.0 --port 8080
+    ports: ["18080:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_healthy}
+
+  # one-shot pipeline run inside the stack (CPU, reduced profile): `docker compose --profile run up pipeline`
+  pipeline:
+    <<: *runtime
+    container_name: rdqa-pipeline
+    profiles: ["run"]
+    command: python -m rdqa.flows.pipeline --profile reduced --device cpu
+    environment:
+      <<: *runtime-env
+      PREFECT_HOME: /tmp/prefect
+      RDQA_DATA_DIR: ${RDQA_REPO}/runs/compose/data
+      RDQA_RESULTS_DIR: ${RDQA_REPO}/runs/compose/results
+      RDQA_DB_URL: postgresql+psycopg://rdqa:${POSTGRES_PASSWORD}@rdqa-postgres:5432/rdqa_compose
+      RDQA_BUCKET: rdqa-compose
+    depends_on:
+      prefect: {condition: service_started}
+      mlflow: {condition: service_started}
+
+networks:
+  rdqa-net:
+    name: rdqa-net
+
+volumes:
+  rdqa-minio-data:
+    name: rdqa-minio-data
+  rdqa-pg-data:
+    name: rdqa-pg-data

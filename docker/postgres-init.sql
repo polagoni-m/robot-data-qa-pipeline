@@ -1,0 +1,4 @@
+CREATE DATABASE mlflow;
+CREATE DATABASE prefect;
+CREATE DATABASE rdqa_compose;
+CREATE DATABASE rdqa_kind;
