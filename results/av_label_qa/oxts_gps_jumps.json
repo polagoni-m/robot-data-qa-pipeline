@@ -1,0 +1,65 @@
+[
+ {
+  "drive": "2011_09_26_drive_0009_sync",
+  "frames": 447,
+  "max_speed_from_gps_mps": 11.38,
+  "at_frame": 80,
+  "max_oxts_speed_mps": 11.39,
+  "max_speed_dead_reckoning_mps": 11.39,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0014_sync",
+  "frames": 314,
+  "max_speed_from_gps_mps": 15.63,
+  "at_frame": 260,
+  "max_oxts_speed_mps": 15.6,
+  "max_speed_dead_reckoning_mps": 15.59,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0017_sync",
+  "frames": 114,
+  "max_speed_from_gps_mps": 0.04,
+  "at_frame": 86,
+  "max_oxts_speed_mps": 0.01,
+  "max_speed_dead_reckoning_mps": 0.01,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0023_sync",
+  "frames": 474,
+  "max_speed_from_gps_mps": 9.82,
+  "at_frame": 200,
+  "max_oxts_speed_mps": 9.75,
+  "max_speed_dead_reckoning_mps": 9.74,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0032_sync",
+  "frames": 390,
+  "max_speed_from_gps_mps": 17.08,
+  "at_frame": 87,
+  "max_oxts_speed_mps": 17.02,
+  "max_speed_dead_reckoning_mps": 17.02,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0039_sync",
+  "frames": 395,
+  "max_speed_from_gps_mps": 9.16,
+  "at_frame": 195,
+  "max_oxts_speed_mps": 9.19,
+  "max_speed_dead_reckoning_mps": 9.19,
+  "frames_gps_speed_gt_1.5x_oxts": 0
+ },
+ {
+  "drive": "2011_09_26_drive_0093_sync",
+  "frames": 433,
+  "max_speed_from_gps_mps": 89.58,
+  "at_frame": 153,
+  "max_oxts_speed_mps": 14.75,
+  "max_speed_dead_reckoning_mps": 14.95,
+  "frames_gps_speed_gt_1.5x_oxts": 151
+ }
+]

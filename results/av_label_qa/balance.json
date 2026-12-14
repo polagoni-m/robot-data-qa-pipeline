@@ -1,0 +1,576 @@
+{
+ "class_rows": {
+  "all_frames": {
+   "counts": {
+    "Car": 12906,
+    "Van": 1259,
+    "Truck": 210,
+    "Tram": 51,
+    "Pedestrian": 437,
+    "Cyclist": 241,
+    "Person (sitting)": 61,
+    "Misc": 226
+   },
+   "metrics": {
+    "n": 15391,
+    "k": 8,
+    "imbalance_ratio": 253.06,
+    "majority_share": 0.8385,
+    "normalized_entropy": 0.327,
+    "effective_categories": 1.97,
+    "gini_impurity": 0.2887,
+    "empty_categories": []
+   }
+  },
+  "p12_eval": {
+   "counts": {
+    "Car": 393,
+    "Van": 47,
+    "Truck": 13,
+    "Tram": 8,
+    "Pedestrian": 25,
+    "Cyclist": 14,
+    "Person (sitting)": 0,
+    "Misc": 5
+   },
+   "metrics": {
+    "n": 505,
+    "k": 8,
+    "imbalance_ratio": 78.6,
+    "majority_share": 0.7782,
+    "normalized_entropy": 0.4183,
+    "effective_categories": 2.39,
+    "gini_impurity": 0.3815,
+    "empty_categories": [
+     "Person (sitting)"
+    ]
+   }
+  },
+  "p12_heldout": {
+   "counts": {
+    "Car": 621,
+    "Van": 45,
+    "Truck": 7,
+    "Tram": 0,
+    "Pedestrian": 17,
+    "Cyclist": 11,
+    "Person (sitting)": 4,
+    "Misc": 12
+   },
+   "metrics": {
+    "n": 717,
+    "k": 8,
+    "imbalance_ratio": 155.25,
+    "majority_share": 0.8661,
+    "normalized_entropy": 0.2855,
+    "effective_categories": 1.81,
+    "gini_impurity": 0.2447,
+    "empty_categories": [
+     "Tram"
+    ]
+   }
+  },
+  "p12_newsite": {
+   "counts": {
+    "Car": 175,
+    "Van": 49,
+    "Truck": 5,
+    "Tram": 0,
+    "Pedestrian": 0,
+    "Cyclist": 0,
+    "Person (sitting)": 0,
+    "Misc": 1
+   },
+   "metrics": {
+    "n": 230,
+    "k": 8,
+    "imbalance_ratio": 175.0,
+    "majority_share": 0.7609,
+    "normalized_entropy": 0.3098,
+    "effective_categories": 1.9,
+    "gini_impurity": 0.3752,
+    "empty_categories": [
+     "Tram",
+     "Pedestrian",
+     "Cyclist",
+     "Person (sitting)"
+    ]
+   }
+  },
+  "p12_train_pool": {
+   "counts": {
+    "Car": 1584,
+    "Van": 115,
+    "Truck": 17,
+    "Tram": 0,
+    "Pedestrian": 47,
+    "Cyclist": 26,
+    "Person (sitting)": 9,
+    "Misc": 33
+   },
+   "metrics": {
+    "n": 1831,
+    "k": 8,
+    "imbalance_ratio": 176.0,
+    "majority_share": 0.8651,
+    "normalized_entropy": 0.2864,
+    "effective_categories": 1.81,
+    "gini_impurity": 0.2464,
+    "empty_categories": [
+     "Tram"
+    ]
+   }
+  }
+ },
+ "class_tracks": {
+  "all_frames": {
+   "counts": {
+    "Car": 379,
+    "Van": 23,
+    "Truck": 7,
+    "Tram": 1,
+    "Pedestrian": 15,
+    "Cyclist": 8,
+    "Person (sitting)": 2,
+    "Misc": 13
+   },
+   "metrics": {
+    "n": 448,
+    "k": 8,
+    "imbalance_ratio": 379.0,
+    "majority_share": 0.846,
+    "normalized_entropy": 0.3294,
+    "effective_categories": 1.98,
+    "gini_impurity": 0.2791,
+    "empty_categories": []
+   }
+  },
+  "p12_eval": {
+   "counts": {
+    "Car": 60,
+    "Van": 8,
+    "Truck": 2,
+    "Tram": 1,
+    "Pedestrian": 7,
+    "Cyclist": 5,
+    "Person (sitting)": 0,
+    "Misc": 1
+   },
+   "metrics": {
+    "n": 84,
+    "k": 8,
+    "imbalance_ratio": 60.0,
+    "majority_share": 0.7143,
+    "normalized_entropy": 0.4971,
+    "effective_categories": 2.81,
+    "gini_impurity": 0.4694,
+    "empty_categories": [
+     "Person (sitting)"
+    ]
+   }
+  },
+  "p12_heldout": {
+   "counts": {
+    "Car": 282,
+    "Van": 10,
+    "Truck": 3,
+    "Tram": 0,
+    "Pedestrian": 8,
+    "Cyclist": 3,
+    "Person (sitting)": 2,
+    "Misc": 10
+   },
+   "metrics": {
+    "n": 318,
+    "k": 8,
+    "imbalance_ratio": 141.0,
+    "majority_share": 0.8868,
+    "normalized_entropy": 0.2581,
+    "effective_categories": 1.71,
+    "gini_impurity": 0.2108,
+    "empty_categories": [
+     "Tram"
+    ]
+   }
+  },
+  "p12_newsite": {
+   "counts": {
+    "Car": 21,
+    "Van": 4,
+    "Truck": 2,
+    "Tram": 0,
+    "Pedestrian": 0,
+    "Cyclist": 0,
+    "Person (sitting)": 0,
+    "Misc": 1
+   },
+   "metrics": {
+    "n": 28,
+    "k": 8,
+    "imbalance_ratio": 21.0,
+    "majority_share": 0.75,
+    "normalized_entropy": 0.3853,
+    "effective_categories": 2.23,
+    "gini_impurity": 0.4107,
+    "empty_categories": [
+     "Tram",
+     "Pedestrian",
+     "Cyclist",
+     "Person (sitting)"
+    ]
+   }
+  },
+  "p12_train_pool": {
+   "counts": {
+    "Car": 295,
+    "Van": 11,
+    "Truck": 3,
+    "Tram": 0,
+    "Pedestrian": 8,
+    "Cyclist": 3,
+    "Person (sitting)": 2,
+    "Misc": 10
+   },
+   "metrics": {
+    "n": 332,
+    "k": 8,
+    "imbalance_ratio": 147.5,
+    "majority_share": 0.8886,
+    "normalized_entropy": 0.2544,
+    "effective_categories": 1.7,
+    "gini_impurity": 0.2077,
+    "empty_categories": [
+     "Tram"
+    ]
+   }
+  }
+ },
+ "distance": {
+  "all_frames": {
+   "counts": {
+    "0-10m": 1987,
+    "10-20m": 4531,
+    "20-40m": 5844,
+    "40-60m": 2307,
+    "60m+": 722
+   },
+   "metrics": {
+    "n": 15391,
+    "k": 5,
+    "imbalance_ratio": 8.09,
+    "majority_share": 0.3797,
+    "normalized_entropy": 0.8823,
+    "effective_categories": 4.14,
+    "gini_impurity": 0.7278,
+    "empty_categories": []
+   }
+  },
+  "p12_eval": {
+   "counts": {
+    "0-10m": 68,
+    "10-20m": 126,
+    "20-40m": 185,
+    "40-60m": 113,
+    "60m+": 13
+   },
+   "metrics": {
+    "n": 505,
+    "k": 5,
+    "imbalance_ratio": 14.23,
+    "majority_share": 0.3663,
+    "normalized_entropy": 0.8782,
+    "effective_categories": 4.11,
+    "gini_impurity": 0.7347,
+    "empty_categories": []
+   }
+  },
+  "p12_heldout": {
+   "counts": {
+    "0-10m": 97,
+    "10-20m": 253,
+    "20-40m": 277,
+    "40-60m": 69,
+    "60m+": 21
+   },
+   "metrics": {
+    "n": 717,
+    "k": 5,
+    "imbalance_ratio": 13.19,
+    "majority_share": 0.3863,
+    "normalized_entropy": 0.829,
+    "effective_categories": 3.8,
+    "gini_impurity": 0.6978,
+    "empty_categories": []
+   }
+  },
+  "p12_newsite": {
+   "counts": {
+    "0-10m": 4,
+    "10-20m": 18,
+    "20-40m": 70,
+    "40-60m": 80,
+    "60m+": 58
+   },
+   "metrics": {
+    "n": 230,
+    "k": 5,
+    "imbalance_ratio": 20.0,
+    "majority_share": 0.3478,
+    "normalized_entropy": 0.8367,
+    "effective_categories": 3.84,
+    "gini_impurity": 0.7164,
+    "empty_categories": []
+   }
+  },
+  "p12_train_pool": {
+   "counts": {
+    "0-10m": 252,
+    "10-20m": 613,
+    "20-40m": 724,
+    "40-60m": 193,
+    "60m+": 49
+   },
+   "metrics": {
+    "n": 1831,
+    "k": 5,
+    "imbalance_ratio": 14.78,
+    "majority_share": 0.3954,
+    "normalized_entropy": 0.8327,
+    "effective_categories": 3.82,
+    "gini_impurity": 0.7008,
+    "empty_categories": []
+   }
+  }
+ },
+ "occlusion": {
+  "all_frames": {
+   "counts": {
+    "unknown": 203,
+    "fully_visible": 6085,
+    "partly_occluded": 2576,
+    "largely_occluded": 6527
+   },
+   "metrics": {
+    "n": 15391,
+    "k": 4,
+    "imbalance_ratio": 32.15,
+    "majority_share": 0.4241,
+    "normalized_entropy": 0.7841,
+    "effective_categories": 2.97,
+    "gini_impurity": 0.6357,
+    "empty_categories": []
+   }
+  },
+  "p12_eval": {
+   "counts": {
+    "unknown": 0,
+    "fully_visible": 256,
+    "partly_occluded": 142,
+    "largely_occluded": 107
+   },
+   "metrics": {
+    "n": 505,
+    "k": 4,
+    "imbalance_ratio": 2.39,
+    "majority_share": 0.5069,
+    "normalized_entropy": 0.7429,
+    "effective_categories": 2.8,
+    "gini_impurity": 0.6191,
+    "empty_categories": [
+     "unknown"
+    ]
+   }
+  },
+  "p12_heldout": {
+   "counts": {
+    "unknown": 5,
+    "fully_visible": 234,
+    "partly_occluded": 110,
+    "largely_occluded": 368
+   },
+   "metrics": {
+    "n": 717,
+    "k": 4,
+    "imbalance_ratio": 73.6,
+    "majority_share": 0.5132,
+    "normalized_entropy": 0.743,
+    "effective_categories": 2.8,
+    "gini_impurity": 0.6065,
+    "empty_categories": []
+   }
+  },
+  "p12_newsite": {
+   "counts": {
+    "unknown": 22,
+    "fully_visible": 146,
+    "partly_occluded": 6,
+    "largely_occluded": 56
+   },
+   "metrics": {
+    "n": 230,
+    "k": 4,
+    "imbalance_ratio": 24.33,
+    "majority_share": 0.6348,
+    "normalized_entropy": 0.6868,
+    "effective_categories": 2.59,
+    "gini_impurity": 0.5279,
+    "empty_categories": []
+   }
+  },
+  "p12_train_pool": {
+   "counts": {
+    "unknown": 14,
+    "fully_visible": 611,
+    "partly_occluded": 289,
+    "largely_occluded": 917
+   },
+   "metrics": {
+    "n": 1831,
+    "k": 4,
+    "imbalance_ratio": 65.5,
+    "majority_share": 0.5008,
+    "normalized_entropy": 0.7511,
+    "effective_categories": 2.83,
+    "gini_impurity": 0.6129,
+    "empty_categories": []
+   }
+  }
+ },
+ "ttc": {
+  "all_frames": {
+   "counts": {
+    "ttc<1.5s": 10,
+    "ttc1.5-3s": 151,
+    "ttc3-5s": 403,
+    "ttc5-10s": 343,
+    "ttc>=10s": 192,
+    "not_closing": 462
+   },
+   "metrics": {
+    "n": 1561,
+    "k": 6,
+    "imbalance_ratio": 46.2,
+    "majority_share": 0.296,
+    "normalized_entropy": 0.8701,
+    "effective_categories": 4.75,
+    "gini_impurity": 0.7729,
+    "empty_categories": []
+   }
+  },
+  "p12_eval": {
+   "counts": {
+    "ttc<1.5s": 1,
+    "ttc1.5-3s": 13,
+    "ttc3-5s": 18,
+    "ttc5-10s": 8,
+    "ttc>=10s": 14,
+    "not_closing": 32
+   },
+   "metrics": {
+    "n": 86,
+    "k": 6,
+    "imbalance_ratio": 32.0,
+    "majority_share": 0.3721,
+    "normalized_entropy": 0.8645,
+    "effective_categories": 4.71,
+    "gini_impurity": 0.7596,
+    "empty_categories": []
+   }
+  },
+  "p12_heldout": {
+   "counts": {
+    "ttc<1.5s": 0,
+    "ttc1.5-3s": 7,
+    "ttc3-5s": 19,
+    "ttc5-10s": 12,
+    "ttc>=10s": 0,
+    "not_closing": 0
+   },
+   "metrics": {
+    "n": 38,
+    "k": 6,
+    "imbalance_ratio": 2.71,
+    "majority_share": 0.5,
+    "normalized_entropy": 0.5705,
+    "effective_categories": 2.78,
+    "gini_impurity": 0.6163,
+    "empty_categories": [
+     "ttc<1.5s",
+     "ttc>=10s",
+     "not_closing"
+    ]
+   }
+  },
+  "p12_newsite": {
+   "counts": {
+    "ttc<1.5s": 0,
+    "ttc1.5-3s": 0,
+    "ttc3-5s": 0,
+    "ttc5-10s": 13,
+    "ttc>=10s": 16,
+    "not_closing": 43
+   },
+   "metrics": {
+    "n": 72,
+    "k": 6,
+    "imbalance_ratio": 3.31,
+    "majority_share": 0.5972,
+    "normalized_entropy": 0.5308,
+    "effective_categories": 2.59,
+    "gini_impurity": 0.5613,
+    "empty_categories": [
+     "ttc<1.5s",
+     "ttc1.5-3s",
+     "ttc3-5s"
+    ]
+   }
+  },
+  "p12_train_pool": {
+   "counts": {
+    "ttc<1.5s": 1,
+    "ttc1.5-3s": 11,
+    "ttc3-5s": 50,
+    "ttc5-10s": 33,
+    "ttc>=10s": 2,
+    "not_closing": 0
+   },
+   "metrics": {
+    "n": 97,
+    "k": 6,
+    "imbalance_ratio": 50.0,
+    "majority_share": 0.5155,
+    "normalized_entropy": 0.6041,
+    "effective_categories": 2.95,
+    "gini_impurity": 0.6052,
+    "empty_categories": [
+     "not_closing"
+    ]
+   }
+  }
+ },
+ "tags": {
+  "all_frames": {
+   "n": 3374,
+   "k": 14,
+   "imbalance_ratio": 39.41,
+   "majority_share": 0.257,
+   "normalized_entropy": 0.839,
+   "effective_categories": 9.15,
+   "gini_impurity": 0.8565,
+   "empty_categories": []
+  }
+ },
+ "js_divergence_train_pool_vs_eval": {
+  "class_rows": 0.0223,
+  "distance": 0.0206,
+  "occlusion": 0.073,
+  "ttc": 0.3354,
+  "scenario_tags": 0.1523
+ },
+ "p12_split_frames": {
+  "eval": 119,
+  "heldout": 99,
+  "newsite": 65,
+  "train_pool": 246
+ }
+}

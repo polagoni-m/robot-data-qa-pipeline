@@ -1,0 +1,17 @@
+error_type,unit,magnitude_bin,injected_rows,flagged_any,recall_any
+size_jump,relative size change,0-0.1,21,0,0.0
+size_jump,relative size change,0.1-0.2,88,85,0.966
+size_jump,relative size change,0.2-0.3,40,40,1.0
+size_jump,relative size change,0.3-0.5,145,145,1.0
+teleport,offset m,0-0.5,5,0,0.0
+teleport,offset m,0.5-1,14,1,0.071
+teleport,offset m,1-2,21,21,1.0
+teleport,offset m,2-4,39,39,1.0
+teleport,offset m,4-8,71,71,1.0
+heading_flip,heading error deg,90-120,54,54,1.0
+heading_flip,heading error deg,120-150,48,48,1.0
+heading_flip,heading error deg,150-180,48,48,1.0
+duplicate,offset m,0-0.25,167,167,1.0
+duplicate,offset m,0.25-0.5,243,237,0.975
+duplicate,offset m,0.5-0.75,161,146,0.907
+duplicate,offset m,0.75-1,198,27,0.136

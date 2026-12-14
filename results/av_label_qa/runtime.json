@@ -1,0 +1,61 @@
+{
+ "load_labels_s": 0.55,
+ "tagging_s": 0.62,
+ "load_clean_into_postgres_s": 0.43,
+ "checks_ms_corrupted_seed0": {
+  "class_flicker": 43.1,
+  "size_jump": 23.2,
+  "track_gap": 10.7,
+  "id_switch": 47.6,
+  "teleport_speed": 31.6,
+  "position_spike": 38.0,
+  "heading_flip": 12.2,
+  "duplicate_track": 53.9,
+  "class_speed_implausible": 19.2
+ },
+ "checks_ms_corrupted_seed1": {
+  "class_flicker": 29.2,
+  "size_jump": 34.7,
+  "track_gap": 11.6,
+  "id_switch": 40.8,
+  "teleport_speed": 27.8,
+  "position_spike": 44.4,
+  "heading_flip": 17.2,
+  "duplicate_track": 85.3,
+  "class_speed_implausible": 30.4
+ },
+ "checks_ms_corrupted_seed2": {
+  "class_flicker": 35.4,
+  "size_jump": 28.3,
+  "track_gap": 13.7,
+  "id_switch": 57.9,
+  "teleport_speed": 39.1,
+  "position_spike": 45.7,
+  "heading_flip": 17.8,
+  "duplicate_track": 71.6,
+  "class_speed_implausible": 33.7
+ },
+ "checks_ms_corrupted_seed3": {
+  "class_flicker": 35.3,
+  "size_jump": 33.7,
+  "track_gap": 14.2,
+  "id_switch": 55.1,
+  "teleport_speed": 29.0,
+  "position_spike": 42.6,
+  "heading_flip": 19.4,
+  "duplicate_track": 80.9,
+  "class_speed_implausible": 28.2
+ },
+ "checks_ms_corrupted_seed4": {
+  "class_flicker": 28.2,
+  "size_jump": 32.0,
+  "track_gap": 15.3,
+  "id_switch": 50.3,
+  "teleport_speed": 63.3,
+  "position_spike": 58.2,
+  "heading_flip": 29.6,
+  "duplicate_track": 76.1,
+  "class_speed_implausible": 48.6
+ },
+ "total_s": 8.45
+}

@@ -95,3 +95,13 @@ drift:
   ks_alpha: 0.01
   shifts: [darken, fog, blur]
   severities: [1, 2, 3, 4, 5]
+
+av_label_qa:
+  # all 7 KITTI raw drives (train + eval + newsite); OXTS packets are read from RDQA_KITTI_OXTS_ROOT
+  drives: [2011_09_26_drive_0009_sync, 2011_09_26_drive_0014_sync, 2011_09_26_drive_0017_sync,
+           2011_09_26_drive_0023_sync, 2011_09_26_drive_0032_sync, 2011_09_26_drive_0039_sync,
+           2011_09_26_drive_0093_sync]
+  taxonomy: configs/scenario_taxonomy.yaml
+  errors_per_type: 30       # injected errors per type and seed (each in its own track)
+  seeds: [0, 1, 2, 3, 4]
+  heading_sweep_deg: [30, 45, 60, 90, 120, 150]

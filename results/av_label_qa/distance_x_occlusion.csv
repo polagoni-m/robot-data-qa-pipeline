@@ -1,0 +1,6 @@
+distance_bin,unknown,fully_visible,partly_occluded,largely_occluded
+0-10m,17,1459,381,130
+10-20m,54,1565,752,2160
+20-40m,51,1700,960,3133
+40-60m,47,1007,382,871
+60m+,34,354,101,233

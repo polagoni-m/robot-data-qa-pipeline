@@ -1,0 +1,279 @@
+{
+ "postgres_server_version": "16.16",
+ "label_rows_clean": 15391,
+ "errors_per_type_per_seed": 30,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "check_params": {
+  "switch_max_gap": 3,
+  "switch_dist_m": 2.0,
+  "heading_thr_rad": 1.5708,
+  "dup_min_m": 0.4,
+  "dup_frac": 0.5
+ },
+ "class_limits": {
+  "Car": [
+   40.0,
+   1.0,
+   0.1
+  ],
+  "Van": [
+   40.0,
+   1.0,
+   0.1
+  ],
+  "Truck": [
+   35.0,
+   1.0,
+   0.1
+  ],
+  "Tram": [
+   25.0,
+   1.0,
+   0.1
+  ],
+  "Misc": [
+   40.0,
+   1.0,
+   0.1
+  ],
+  "Cyclist": [
+   15.0,
+   0.6,
+   0.15
+  ],
+  "Pedestrian": [
+   7.0,
+   0.5,
+   0.15
+  ],
+  "Person (sitting)": [
+   3.0,
+   0.5,
+   0.15
+  ]
+ },
+ "clean_flags": {
+  "class_flicker": 0,
+  "size_jump": 0,
+  "track_gap": 0,
+  "id_switch": 0,
+  "teleport_speed": 1,
+  "position_spike": 1,
+  "heading_flip": 0,
+  "duplicate_track": 0,
+  "class_speed_implausible": 5
+ },
+ "clean_check_ms": {
+  "class_flicker": 25.2,
+  "size_jump": 23.6,
+  "track_gap": 10.7,
+  "id_switch": 61.9,
+  "teleport_speed": 34.6,
+  "position_spike": 32.0,
+  "heading_flip": 19.0,
+  "duplicate_track": 48.3,
+  "class_speed_implausible": 18.6
+ },
+ "scores_pooled": [
+  {
+   "check": "class_flicker",
+   "target_error": "class_flip",
+   "injected_rows": 150,
+   "flagged_rows": 150,
+   "tp": 150,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "precision_range_over_seeds": "1.000-1.000",
+   "recall_range_over_seeds": "1.000-1.000",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  },
+  {
+   "check": "size_jump",
+   "target_error": "size_jump",
+   "injected_rows": 294,
+   "flagged_rows": 270,
+   "tp": 270,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.918,
+   "precision_range_over_seeds": "1.000-1.000",
+   "recall_range_over_seeds": "0.831-0.984",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  },
+  {
+   "check": "track_gap",
+   "target_error": "track_gap",
+   "injected_rows": 150,
+   "flagged_rows": 150,
+   "tp": 150,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "precision_range_over_seeds": "1.000-1.000",
+   "recall_range_over_seeds": "1.000-1.000",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  },
+  {
+   "check": "id_switch",
+   "target_error": "id_switch",
+   "injected_rows": 150,
+   "flagged_rows": 152,
+   "tp": 150,
+   "fp": 2,
+   "precision": 0.987,
+   "recall": 1.0,
+   "precision_range_over_seeds": "0.938-1.000",
+   "recall_range_over_seeds": "1.000-1.000",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  },
+  {
+   "check": "teleport_speed",
+   "target_error": "teleport",
+   "injected_rows": 150,
+   "flagged_rows": 70,
+   "tp": 65,
+   "fp": 5,
+   "precision": 0.929,
+   "recall": 0.433,
+   "precision_range_over_seeds": "0.917-0.941",
+   "recall_range_over_seeds": "0.367-0.533",
+   "false_flags_on_clean": 1,
+   "clean_flags_per_1k_rows": 0.065
+  },
+  {
+   "check": "position_spike",
+   "target_error": "teleport",
+   "injected_rows": 150,
+   "flagged_rows": 137,
+   "tp": 132,
+   "fp": 5,
+   "precision": 0.964,
+   "recall": 0.88,
+   "precision_range_over_seeds": "0.960-0.966",
+   "recall_range_over_seeds": "0.800-0.933",
+   "false_flags_on_clean": 1,
+   "clean_flags_per_1k_rows": 0.065
+  },
+  {
+   "check": "heading_flip",
+   "target_error": "heading_flip",
+   "injected_rows": 150,
+   "flagged_rows": 150,
+   "tp": 150,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "precision_range_over_seeds": "1.000-1.000",
+   "recall_range_over_seeds": "1.000-1.000",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  },
+  {
+   "check": "duplicate_track",
+   "target_error": "duplicate",
+   "injected_rows": 769,
+   "flagged_rows": 578,
+   "tp": 577,
+   "fp": 1,
+   "precision": 0.998,
+   "recall": 0.75,
+   "precision_range_over_seeds": "0.991-1.000",
+   "recall_range_over_seeds": "0.673-0.800",
+   "false_flags_on_clean": 0,
+   "clean_flags_per_1k_rows": 0.0
+  }
+ ],
+ "coverage_any_check": [
+  {
+   "error_type": "class_flip",
+   "injected_rows": 150,
+   "flagged_by_any_check": 150,
+   "recall_any": 1.0
+  },
+  {
+   "error_type": "duplicate",
+   "injected_rows": 769,
+   "flagged_by_any_check": 577,
+   "recall_any": 0.75
+  },
+  {
+   "error_type": "heading_flip",
+   "injected_rows": 150,
+   "flagged_by_any_check": 150,
+   "recall_any": 1.0
+  },
+  {
+   "error_type": "id_switch",
+   "injected_rows": 150,
+   "flagged_by_any_check": 150,
+   "recall_any": 1.0
+  },
+  {
+   "error_type": "size_jump",
+   "injected_rows": 294,
+   "flagged_by_any_check": 270,
+   "recall_any": 0.918
+  },
+  {
+   "error_type": "teleport",
+   "injected_rows": 150,
+   "flagged_by_any_check": 132,
+   "recall_any": 0.88
+  },
+  {
+   "error_type": "track_gap",
+   "injected_rows": 150,
+   "flagged_by_any_check": 150,
+   "recall_any": 1.0
+  }
+ ],
+ "heading_threshold_sweep": [
+  {
+   "threshold_deg": 30,
+   "recall": 1.0,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  },
+  {
+   "threshold_deg": 45,
+   "recall": 1.0,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  },
+  {
+   "threshold_deg": 60,
+   "recall": 1.0,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  },
+  {
+   "threshold_deg": 90,
+   "recall": 1.0,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  },
+  {
+   "threshold_deg": 120,
+   "recall": 0.633,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  },
+  {
+   "threshold_deg": 150,
+   "recall": 0.32,
+   "precision": 1.0,
+   "flags_on_clean": 0
+  }
+ ]
+}
