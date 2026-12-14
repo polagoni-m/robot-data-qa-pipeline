@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Label review queue</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; display: flex; height: 100vh; }
+  #queue { width: 300px; overflow-y: auto; border-right: 1px solid #ccc; }
+  #queue div { padding: 6px 10px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 13px; }
+  #queue div.sel { background: #dbeafe; }
+  #main { flex: 1; padding: 10px; overflow: auto; }
+  #wrap { position: relative; display: inline-block; }
+  canvas { position: absolute; left: 0; top: 0; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  td, th { border: 1px solid #ddd; padding: 3px 6px; }
+  .deleted { text-decoration: line-through; color: #999; }
+  .hint { color: #555; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="queue"></div>
+<div id="main">
+  <div><b id="title">select a frame</b> <span class="hint">drag on the image to add a box (class from the menu); edit numbers to fix a box</span></div>
+  <div>reviewer <input id="reviewer" value="reviewer1" size="10">
+    new-box class <select id="newcls"></select>
+    <button id="submit">submit review</button> <span id="msg"></span></div>
+  <div id="wrap"><img id="img"><canvas id="cv"></canvas></div>
+  <table id="tbl"><thead><tr><th>id</th><th>class</th><th>x1</th><th>y1</th><th>x2</th><th>y2</th><th>score</th><th>mask fill</th><th>decision</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+const COLORS = {car: "#22c55e", pedestrian: "#f97316", cyclist: "#3b82f6"};
+let current = null, rows = [], added = [], drag = null, classes = [];
+
+async function j(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error(await r.text()); return r.json(); }
+
+async function loadQueue() {
+  const q = await j("/api/queue");
+  const el = document.getElementById("queue");
+  el.innerHTML = "";
+  q.forEach(it => {
+    const d = document.createElement("div");
+    d.textContent = `${it.uid}  p=${it.priority}  (unc ${it.reasons.uncertain}, loose ${it.reasons.loose}, disagree ${it.reasons.disagree})`;
+    d.onclick = () => { [...el.children].forEach(c => c.classList.remove("sel")); d.classList.add("sel"); openFrame(it.asset_id); };
+    el.appendChild(d);
+  });
+}
+
+async function openFrame(id) {
+  const f = await j(`/api/frames/${id}`);
+  current = f; added = [];
+  rows = f.labels.map(l => ({...l, decision: "accept", fix: [...l.box]}));
+  document.getElementById("title").textContent = f.uid;
+  const img = document.getElementById("img");
+  img.onload = () => { const cv = document.getElementById("cv"); cv.width = img.width; cv.height = img.height; draw(); };
+  img.src = `/api/frames/${id}/image`;
+  renderTable();
+}
+
+function draw() {
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const all = rows.filter(r => r.decision !== "delete").map(r => ({cls: r.cls, box: r.fix}))
+    .concat(added.map(a => ({cls: a.cls, box: a.box, dashed: true})));
+  all.forEach(b => {
+    ctx.strokeStyle = COLORS[b.cls] || "red"; ctx.lineWidth = 2; ctx.setLineDash(b.dashed ? [5, 3] : []);
+    ctx.strokeRect(b.box[0], b.box[1], b.box[2] - b.box[0], b.box[3] - b.box[1]);
+  });
+  if (drag && drag.cur) { ctx.setLineDash([2, 2]); ctx.strokeStyle = "red";
+    ctx.strokeRect(drag.x, drag.y, drag.cur[0] - drag.x, drag.cur[1] - drag.y); }
+}
+
+function renderTable() {
+  const tb = document.querySelector("#tbl tbody");
+  tb.innerHTML = "";
+  rows.forEach((r, i) => {
+    const tr = document.createElement("tr");
+    if (r.decision === "delete") tr.className = "deleted";
+    const coords = r.fix.map((v, k) => `<td><input size="5" value="${v}" data-i="${i}" data-k="${k}"></td>`).join("");
+    tr.innerHTML = `<td>${r.id}</td><td>${r.cls}</td>${coords}<td>${r.score === null ? "" : r.score.toFixed(2)}</td>`
+      + `<td>${r.mask_fill === null ? "" : r.mask_fill}</td>`
+      + `<td><select data-i="${i}"><option>accept</option><option>fix</option><option>delete</option></select></td>`;
+    tr.querySelector("select").value = r.decision;
+    tb.appendChild(tr);
+  });
+  added.forEach(a => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>new</td><td>${a.cls}</td>${a.box.map(v => `<td>${v.toFixed(0)}</td>`).join("")}<td></td><td></td><td>add</td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("select").forEach(s => s.onchange = e => { rows[+e.target.dataset.i].decision = e.target.value; renderTable(); draw(); });
+  tb.querySelectorAll("input").forEach(s => s.onchange = e => {
+    const r = rows[+e.target.dataset.i]; r.fix[+e.target.dataset.k] = parseFloat(e.target.value); r.decision = "fix"; renderTable(); draw(); });
+}
+
+const cv = document.getElementById("cv");
+cv.onmousedown = e => { drag = {x: e.offsetX, y: e.offsetY}; };
+cv.onmousemove = e => { if (drag) { drag.cur = [e.offsetX, e.offsetY]; draw(); } };
+cv.onmouseup = e => {
+  if (!drag) return;
+  const b = [Math.min(drag.x, e.offsetX), Math.min(drag.y, e.offsetY), Math.max(drag.x, e.offsetX), Math.max(drag.y, e.offsetY)];
+  drag = null;
+  if (b[2] - b[0] > 4 && b[3] - b[1] > 4) added.push({cls: document.getElementById("newcls").value, box: b});
+  renderTable(); draw();
+};
+
+document.getElementById("submit").onclick = async () => {
+  if (!current) return;
+  const actions = rows.map(r => r.decision === "fix" ? {action: "fix", label_id: r.id, box: r.fix}
+                                                      : {action: r.decision, label_id: r.id})
+    .concat(added.map(a => ({action: "add", cls: a.cls, box: a.box})));
+  try {
+    const res = await j(`/api/frames/${current.asset_id}/review`, {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({reviewer: document.getElementById("reviewer").value, actions})});
+    document.getElementById("msg").textContent = "saved " + JSON.stringify(res.applied);
+    loadQueue();
+  } catch (err) { document.getElementById("msg").textContent = "error: " + err.message; }
+};
+
+(async () => {
+  classes = await j("/api/classes");
+  document.getElementById("newcls").innerHTML = classes.map(c => `<option>${c}</option>`).join("");
+  loadQueue();
+})();
+</script>
+</body>
+</html>

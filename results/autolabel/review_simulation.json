@@ -1,0 +1,63 @@
+{
+  "reviewer": "scripted oracle using KITTI reference boxes (simulation, not a person)",
+  "queued_frames_reviewed": 49,
+  "actions": {
+    "accept": 372,
+    "fix": 1,
+    "delete": 434,
+    "add": 9
+  },
+  "queued_frames_before": {
+    "threshold": 0.0,
+    "tp": 121,
+    "fp": 106,
+    "fn": 14,
+    "n_gt": 135,
+    "precision": 0.533,
+    "recall": 0.8963,
+    "f1": 0.6685
+  },
+  "queued_frames_after": {
+    "threshold": 0.0,
+    "tp": 134,
+    "fp": 0,
+    "fn": 1,
+    "n_gt": 135,
+    "precision": 1.0,
+    "recall": 0.9926,
+    "f1": 0.9963
+  },
+  "pool_before": {
+    "threshold": 0.0,
+    "tp": 670,
+    "fp": 342,
+    "fn": 55,
+    "n_gt": 725,
+    "precision": 0.6621,
+    "recall": 0.9241,
+    "f1": 0.7714
+  },
+  "pool_after": {
+    "threshold": 0.0,
+    "tp": 683,
+    "fp": 236,
+    "fn": 42,
+    "n_gt": 725,
+    "precision": 0.7432,
+    "recall": 0.9421,
+    "f1": 0.8309
+  },
+  "hours_saved_ESTIMATE": {
+    "assumed_seconds": {
+      "frame_overhead_s": 5.0,
+      "draw_box_s": 10.0,
+      "verify_box_s": 2.0,
+      "fix_box_s": 5.0
+    },
+    "formula": "manual = frames*frame_overhead + boxes*draw_box; assisted = queued*frame_overhead + (accept+delete)*verify_box + fix*fix_box + add*draw_box",
+    "manual_hours_estimate": 4.958,
+    "assisted_hours_estimate": 0.542,
+    "saved_hours_estimate": 4.416,
+    "note": "assumed per-action times, not measured; auto-label review outside the queue is assumed skipped"
+  }
+}
