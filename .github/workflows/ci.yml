@@ -8,6 +8,18 @@ on:
 jobs:
   lint-test:
     runs-on: ubuntu-24.04
+    services:
+      postgres:  # same image as the Compose stack; used by the SQL label-QA tests
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: rdqa
+          POSTGRES_PASSWORD: rdqa
+          POSTGRES_DB: rdqa_avqa
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rdqa" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      RDQA_AVQA_DB_URL: postgresql://rdqa:rdqa@localhost:5432/rdqa_avqa
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
