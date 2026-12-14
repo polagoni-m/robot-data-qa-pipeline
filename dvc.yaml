@@ -1,0 +1,113 @@
+stages:
+  ingest:
+    cmd: python -m rdqa.cli ingest --fresh
+    deps:
+      - src/rdqa/ingest.py
+      - src/rdqa/qc.py
+      - src/rdqa/faults.py
+      - src/rdqa/kitti.py
+    params:
+      - seed
+      - kitti
+      - lerobot
+      - qc
+    outs:
+      - data/reference/kitti_ref_boxes.json
+    metrics:
+      - results/qc/ingest_summary.json:
+          cache: false
+      - results/qc/fault_injection.json:
+          cache: false
+
+  autolabel:
+    cmd: python -m rdqa.cli autolabel
+    deps:
+      - data/reference/kitti_ref_boxes.json
+      - src/rdqa/autolabel.py
+    params:
+      - autolabel
+    outs:
+      - data/autolabels/autolabels.json
+
+  quality:
+    cmd: python -m rdqa.cli quality
+    deps:
+      - data/autolabels/autolabels.json
+      - data/reference/kitti_ref_boxes.json
+      - src/rdqa/labelquality.py
+      - src/rdqa/mining.py
+      - src/rdqa/review/oracle.py
+    params:
+      - mining
+      - review_estimate
+    metrics:
+      - results/autolabel/label_quality.json:
+          cache: false
+      - results/autolabel/mining.json:
+          cache: false
+      - results/autolabel/review_simulation.json:
+          cache: false
+
+  dataset:
+    cmd: python -m rdqa.cli dataset
+    deps:
+      - data/autolabels/autolabels.json
+      - data/reference/kitti_ref_boxes.json
+      - results/autolabel/review_simulation.json
+      - src/rdqa/dataset.py
+    params:
+      - dataset
+      - autolabel.keep_score
+    outs:
+      - data/datasets/kitti_eval
+      - data/datasets/kitti_auto
+      - data/datasets/kitti_reviewed
+
+  train:
+    cmd: python -m rdqa.cli train
+    deps:
+      - data/datasets/kitti_eval
+      - data/datasets/kitti_auto
+      - data/datasets/kitti_reviewed
+      - src/rdqa/train.py
+      - src/rdqa/evaluate.py
+      - src/rdqa/metrics.py
+    params:
+      - train
+    outs:
+      - data/models/candidate_auto.pt
+      - data/models/candidate_reviewed.pt
+    metrics:
+      - results/train/train_summary.json:
+          cache: false
+
+  gate:
+    cmd: python -m rdqa.cli gate
+    deps:
+      - data/models/candidate_auto.pt
+      - results/train/train_summary.json
+      - src/rdqa/gate.py
+    params:
+      - gate
+    outs:
+      - data/models/candidate_auto.onnx
+    metrics:
+      - results/gate/gate.json:
+          cache: false
+      - results/gate/onnx_parity.json:
+          cache: false
+
+  drift:
+    cmd: python -m rdqa.cli drift
+    deps:
+      - data/models/candidate_auto.pt
+      - results/gate/gate.json
+      - src/rdqa/drift.py
+    params:
+      - drift
+    metrics:
+      - results/drift/drift_report.json:
+          cache: false
+    plots:
+      - results/drift/drift_table.csv:
+          cache: false

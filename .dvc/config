@@ -1,0 +1,6 @@
+[core]
+    autostage = false
+    remote = minio
+['remote "minio"']
+    url = s3://rdqa-dvc
+    endpointurl = http://localhost:19000
