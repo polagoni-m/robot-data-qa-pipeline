@@ -19,13 +19,13 @@ spec:
         - name: pipeline
           image: rdqa-runtime:local
           imagePullPolicy: Never
-          workingDir: /home/mayank/ws/robot-data-qa-pipeline
+          workingDir: __RDQA_REPO__
           command: ["python", "-m", "rdqa.flows.pipeline", "--profile", "reduced", "--device", "cpu"]
           resources:
             requests: {cpu: "2", memory: 3Gi}
             limits: {cpu: "4", memory: 6Gi}
           env:
-            - {name: PATH, value: /home/mayank/venvs/rdqa/bin:/usr/bin:/bin}
+            - {name: PATH, value: __RDQA_VENV__/bin:/usr/bin:/bin}
             - {name: HF_HOME, value: /hf-cache}
             - {name: HF_HUB_OFFLINE, value: "1"}
             - {name: TORCH_HOME, value: /torch-cache}
@@ -44,18 +44,18 @@ spec:
             - {name: RDQA_BUCKET, value: rdqa-kind}
             - {name: RDQA_KITTI_ROOT, value: /sources/kitti_raw}
             - {name: RDQA_LEROBOT_ROOT, value: /sources/demos_v1}
-            - {name: RDQA_DATA_DIR, value: /home/mayank/ws/robot-data-qa-pipeline/runs/kind/data}
-            - {name: RDQA_RESULTS_DIR, value: /home/mayank/ws/robot-data-qa-pipeline/results/kind_reduced}
+            - {name: RDQA_DATA_DIR, value: __RDQA_REPO__/runs/kind/data}
+            - {name: RDQA_RESULTS_DIR, value: __RDQA_REPO__/results/kind_reduced}
           volumeMounts:
-            - {name: venv, mountPath: /home/mayank/venvs/rdqa, readOnly: true}
-            - {name: repo, mountPath: /home/mayank/ws/robot-data-qa-pipeline}
+            - {name: venv, mountPath: __RDQA_VENV__, readOnly: true}
+            - {name: repo, mountPath: __RDQA_REPO__}
             - {name: hf, mountPath: /hf-cache}
             - {name: torch, mountPath: /torch-cache}
             - {name: kitti, mountPath: /sources/kitti_raw, readOnly: true}
             - {name: lerobot, mountPath: /sources/demos_v1, readOnly: true}
       volumes:
-        - {name: venv, hostPath: {path: /home/mayank/venvs/rdqa}}
-        - {name: repo, hostPath: {path: /home/mayank/ws/robot-data-qa-pipeline}}
+        - {name: venv, hostPath: {path: __RDQA_VENV__}}
+        - {name: repo, hostPath: {path: __RDQA_REPO__}}
         - {name: hf, hostPath: {path: /hf-cache}}
         - {name: torch, hostPath: {path: /torch-cache}}
         - {name: kitti, hostPath: {path: /sources/kitti_raw}}
