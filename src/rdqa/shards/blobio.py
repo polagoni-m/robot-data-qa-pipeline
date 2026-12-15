@@ -90,7 +90,7 @@ class S3Blobs:
     def __init__(self, uri: str):
         self.bucket, self.prefix = split_s3(uri)
         self.location = uri.rstrip("/")
-        self._c = None
+        self._c, self._pid = None, None
 
     def __getstate__(self):
         d = dict(self.__dict__)
@@ -99,8 +99,10 @@ class S3Blobs:
 
     @property
     def c(self):
-        if self._c is None:
-            self._c = s3_client()
+        # one client per process: DataLoader workers are forked, and a client inherited from the parent
+        # would share its pooled HTTP connections with it (interleaved responses, corrupt reads)
+        if self._c is None or self._pid != os.getpid():
+            self._c, self._pid = s3_client(), os.getpid()
         return self._c
 
     def key(self, rel: str) -> str:

@@ -126,3 +126,13 @@ def test_split_filter_and_per_file_baseline(tmp_path):
     x = ds[0]
     ref = next(iter(ShardIterable(v["wds"])))
     assert x["__key__"] == ref["__key__"] and np.array_equal(x["image.png"], ref["image.png"])
+
+
+def test_s3_client_is_per_process():
+    from rdqa.shards.blobio import S3Blobs
+
+    b = S3Blobs("s3://bucket/prefix")
+    c1 = b.c
+    assert b.c is c1
+    b._pid = -1  # as seen from a forked DataLoader worker
+    assert b.c is not c1
