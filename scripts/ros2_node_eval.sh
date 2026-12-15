@@ -12,7 +12,7 @@ set +u
 source /opt/ros/jazzy/setup.bash
 source install_ros/setup.bash
 rm -f runs/ros2/node_stats.json
-install_ros/lib/rdqa_vfm_detector/detector_node --ros-args -p model_path:="$ONNX" -p score_threshold:=0.05 \
+install_ros/rdqa_vfm_detector/lib/rdqa_vfm_detector/detector_node --ros-args -p model_path:="$ONNX" -p score_threshold:=0.05 \
   -p intra_op_threads:="$THREADS" -p stats_path:="$PWD/runs/ros2/node_stats.json" &
 NODE=$!
 python3 scripts/ros2_node_client.py --frames-file runs/ros2/eval_frames.txt \
