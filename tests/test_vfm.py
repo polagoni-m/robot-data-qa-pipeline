@@ -332,3 +332,23 @@ def test_gate_decide_reports_metric_name():
     assert d["promote"] and d["reasons"][0].startswith("mask mIoU 0.7500")
     assert not decide(0.556, 0.40, 0.02, parity_ok=True)["promote"]
     assert not decide(0.5, 0.6, 0.02, parity_ok=False)["promote"]
+
+
+def test_batcher_survives_a_bad_batch():
+    """Errors (here: mismatched shapes that cannot be stacked) go to the waiting requests; the batcher keeps running."""
+    import asyncio
+
+    from rdqa.vfm.serve import DynamicBatcher
+
+    async def main():
+        b = DynamicBatcher(lambda x: (x, x), max_batch=2, max_wait_ms=50)
+        await b.start()
+        bad = await asyncio.gather(b.submit(np.zeros((1, 2, 2), np.uint8)), b.submit(np.zeros((1, 3, 3), np.uint8)),
+                                   return_exceptions=True)
+        good = await asyncio.wait_for(b.submit(np.zeros((1, 2, 2), np.uint8)), 5)
+        await b.stop()
+        return bad, good
+
+    bad, good = asyncio.run(main())
+    assert all(isinstance(e, ValueError) for e in bad)
+    assert good[0].shape == (1, 2, 2)

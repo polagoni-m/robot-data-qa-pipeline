@@ -70,6 +70,15 @@ private:
       RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 5000, "unsupported encoding %s", msg.encoding.c_str());
       return;
     }
+    const size_t min_step = 3 * static_cast<size_t>(msg.width);
+    if (msg.width == 0 || msg.height == 0 || msg.step < min_step ||
+      msg.data.size() < static_cast<size_t>(msg.step) * msg.height)
+    {
+      RCLCPP_WARN_THROTTLE(
+        get_logger(), *get_clock(), 5000, "malformed image %ux%u step %u with %zu bytes, dropped", msg.width,
+        msg.height, msg.step, msg.data.size());
+      return;
+    }
     const float scale = preprocess(
       msg.data.data(), static_cast<int>(msg.height), static_cast<int>(msg.width), static_cast<int>(msg.step), bgr,
       det_->input_h(), det_->input_w(), input_.data());

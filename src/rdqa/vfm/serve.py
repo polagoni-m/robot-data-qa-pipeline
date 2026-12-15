@@ -89,9 +89,9 @@ class DynamicBatcher:
                     batch.append(await asyncio.wait_for(self.queue.get(), remaining))
                 except TimeoutError:
                     break
-            xs = np.stack([b[0] for b in batch]).astype(np.float32) / 255.0
             t0 = time.perf_counter()
             try:
+                xs = np.stack([b[0] for b in batch]).astype(np.float32) / 255.0
                 heat, boxes = await loop.run_in_executor(self.pool, self.fn, xs)
             except Exception as e:  # deliver the error to every waiting request
                 for _, fut, _ in batch:
