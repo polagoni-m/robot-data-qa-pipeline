@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "model": "nielsr/slimsam-50-uniform zero-shot decoder (P12's segmenter)",
+    "mean_iou": 0.8024
+  },
+  "candidate": {
+    "model": "same encoder, fine-tuned mask decoder",
+    "mean_iou": 0.8274
+  },
+  "metric": "mean mask IoU on the test frames, tight box prompts",
+  "min_improvement": 0.02,
+  "other_prompt": {
+    "cuboid": {
+      "zero_shot": 0.7748,
+      "fine_tuned": 0.8108
+    }
+  },
+  "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/slimsam-decoder-ft.onnx",
+  "onnx_size_mb": 16.65,
+  "parity": {
+    "mask_logits_max_abs": 0.00075531005859375,
+    "iou_pred_max_abs": 6.496906280517578e-06,
+    "binary_mask_pixel_disagreement": 0.0,
+    "pass": true,
+    "samples": 8,
+    "atol": 0.001,
+    "rtol": 0.001
+  },
+  "final": {
+    "metric_ok": true,
+    "delta": 0.025,
+    "promote": true,
+    "reasons": [
+      "mask mIoU (tight box prompt) 0.8274 vs baseline 0.8024 (delta +0.0250, required >= +0.0200): pass",
+      "ONNX parity: pass"
+    ]
+  },
+  "decision": "PROMOTED",
+  "registry": {
+    "model": "rdqa-slimsam-decoder-kitti",
+    "version": 1,
+    "aliases": {
+      "champion": 1
+    }
+  }
+}

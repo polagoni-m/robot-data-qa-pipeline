@@ -1,0 +1,50 @@
+{
+  "dinov2b-probe-auto": {
+    "test_map50": 0.2695,
+    "per_class": {
+      "car": {
+        "ap50": 0.6917,
+        "n_gt": 291,
+        "n_pred": 1963
+      },
+      "pedestrian": {
+        "ap50": 0.0167,
+        "n_gt": 16,
+        "n_pred": 426
+      },
+      "cyclist": {
+        "ap50": 0.1,
+        "n_gt": 10,
+        "n_pred": 1
+      }
+    },
+    "val_map50_best": 0.978,
+    "best_epoch": 27,
+    "trainable_params": 5383,
+    "train_seconds": 20.7
+  },
+  "dinov2b-lora-auto": {
+    "test_map50": 0.3103,
+    "per_class": {
+      "car": {
+        "ap50": 0.6528,
+        "n_gt": 291,
+        "n_pred": 337
+      },
+      "pedestrian": {
+        "ap50": 0.078,
+        "n_gt": 16,
+        "n_pred": 68
+      },
+      "cyclist": {
+        "ap50": 0.2,
+        "n_gt": 10,
+        "n_pred": 2
+      }
+    },
+    "val_map50_best": 1.0,
+    "best_epoch": 10,
+    "trainable_params": 300295,
+    "train_seconds": 1197.1
+  }
+}

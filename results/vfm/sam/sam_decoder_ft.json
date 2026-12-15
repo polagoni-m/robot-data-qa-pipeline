@@ -1,0 +1,307 @@
+{
+  "model": "nielsr/slimsam-50-uniform",
+  "trained": "mask_decoder only (image encoder and prompt encoder frozen)",
+  "params": {
+    "trainable": 4058340,
+    "total": 27962032
+  },
+  "reference": "convex hull of LiDAR returns inside each annotated 3D box, projected to camera 2, minus nearer objects (src/rdqa/vfm/refmask.py)",
+  "frames": {
+    "train": 49,
+    "val": 19,
+    "test": 119
+  },
+  "drives": {
+    "train": [
+      "2011_09_26_drive_0009_sync",
+      "2011_09_26_drive_0023_sync",
+      "2011_09_26_drive_0093_sync"
+    ],
+    "val": [
+      "2011_09_26_drive_0017_sync"
+    ],
+    "test": [
+      "2011_09_26_drive_0014_sync",
+      "2011_09_26_drive_0039_sync"
+    ]
+  },
+  "reference_masks": {
+    "train": {
+      "frames": 49,
+      "objects": 129,
+      "per_class": {
+        "car": 123,
+        "cyclist": 4,
+        "pedestrian": 2
+      },
+      "lidar_points_median": 348,
+      "mask_area_over_tight_box_mean": 0.804,
+      "mask_area_over_cuboid_box_mean": 0.589
+    },
+    "val": {
+      "frames": 19,
+      "objects": 13,
+      "per_class": {
+        "car": 13
+      },
+      "lidar_points_median": 652,
+      "mask_area_over_tight_box_mean": 0.806,
+      "mask_area_over_cuboid_box_mean": 0.591
+    },
+    "test": {
+      "frames": 119,
+      "objects": 248,
+      "per_class": {
+        "car": 226,
+        "cyclist": 10,
+        "pedestrian": 12
+      },
+      "lidar_points_median": 212,
+      "mask_area_over_tight_box_mean": 0.798,
+      "mask_area_over_cuboid_box_mean": 0.581
+    }
+  },
+  "primary_prompt": "tight",
+  "embed_seconds": 36.6,
+  "train_seconds": 36.1,
+  "best_epoch": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.2134,
+      "val_mean_iou": 0.9095
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1688,
+      "val_mean_iou": 0.8944
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1495,
+      "val_mean_iou": 0.8979
+    },
+    {
+      "epoch": 4,
+      "loss": 0.1519,
+      "val_mean_iou": 0.911
+    },
+    {
+      "epoch": 5,
+      "loss": 0.143,
+      "val_mean_iou": 0.9141
+    },
+    {
+      "epoch": 6,
+      "loss": 0.1254,
+      "val_mean_iou": 0.8864
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1257,
+      "val_mean_iou": 0.9001
+    },
+    {
+      "epoch": 8,
+      "loss": 0.1174,
+      "val_mean_iou": 0.9101
+    },
+    {
+      "epoch": 9,
+      "loss": 0.1289,
+      "val_mean_iou": 0.8884
+    },
+    {
+      "epoch": 10,
+      "loss": 0.1216,
+      "val_mean_iou": 0.9084
+    },
+    {
+      "epoch": 11,
+      "loss": 0.1137,
+      "val_mean_iou": 0.8963
+    },
+    {
+      "epoch": 12,
+      "loss": 0.1031,
+      "val_mean_iou": 0.9104
+    },
+    {
+      "epoch": 13,
+      "loss": 0.1013,
+      "val_mean_iou": 0.899
+    },
+    {
+      "epoch": 14,
+      "loss": 0.0955,
+      "val_mean_iou": 0.9112
+    },
+    {
+      "epoch": 15,
+      "loss": 0.1022,
+      "val_mean_iou": 0.9047
+    },
+    {
+      "epoch": 16,
+      "loss": 0.0872,
+      "val_mean_iou": 0.8862
+    }
+  ],
+  "zero_shot": {
+    "val": {
+      "tight": {
+        "objects": 13,
+        "mean_iou": 0.8877,
+        "median_iou": 0.8943,
+        "share_iou_ge_0.5": 1.0,
+        "share_iou_ge_0.75": 1.0,
+        "per_class": {
+          "car": {
+            "objects": 13,
+            "mean_iou": 0.8877
+          }
+        }
+      },
+      "cuboid": {
+        "objects": 13,
+        "mean_iou": 0.8808,
+        "median_iou": 0.8998,
+        "share_iou_ge_0.5": 1.0,
+        "share_iou_ge_0.75": 0.9231,
+        "per_class": {
+          "car": {
+            "objects": 13,
+            "mean_iou": 0.8808
+          }
+        }
+      }
+    },
+    "test": {
+      "tight": {
+        "objects": 248,
+        "mean_iou": 0.8024,
+        "median_iou": 0.8408,
+        "share_iou_ge_0.5": 0.9597,
+        "share_iou_ge_0.75": 0.754,
+        "per_class": {
+          "car": {
+            "objects": 226,
+            "mean_iou": 0.8249
+          },
+          "cyclist": {
+            "objects": 10,
+            "mean_iou": 0.5972
+          },
+          "pedestrian": {
+            "objects": 12,
+            "mean_iou": 0.5487
+          }
+        }
+      },
+      "cuboid": {
+        "objects": 248,
+        "mean_iou": 0.7748,
+        "median_iou": 0.8209,
+        "share_iou_ge_0.5": 0.9315,
+        "share_iou_ge_0.75": 0.6694,
+        "per_class": {
+          "car": {
+            "objects": 226,
+            "mean_iou": 0.7954
+          },
+          "cyclist": {
+            "objects": 10,
+            "mean_iou": 0.5956
+          },
+          "pedestrian": {
+            "objects": 12,
+            "mean_iou": 0.5356
+          }
+        }
+      }
+    }
+  },
+  "fine_tuned": {
+    "val": {
+      "tight": {
+        "objects": 13,
+        "mean_iou": 0.9141,
+        "median_iou": 0.9402,
+        "share_iou_ge_0.5": 1.0,
+        "share_iou_ge_0.75": 1.0,
+        "per_class": {
+          "car": {
+            "objects": 13,
+            "mean_iou": 0.9141
+          }
+        }
+      },
+      "cuboid": {
+        "objects": 13,
+        "mean_iou": 0.8905,
+        "median_iou": 0.9271,
+        "share_iou_ge_0.5": 1.0,
+        "share_iou_ge_0.75": 0.9231,
+        "per_class": {
+          "car": {
+            "objects": 13,
+            "mean_iou": 0.8905
+          }
+        }
+      }
+    },
+    "test": {
+      "tight": {
+        "objects": 248,
+        "mean_iou": 0.8274,
+        "median_iou": 0.8628,
+        "share_iou_ge_0.5": 0.9839,
+        "share_iou_ge_0.75": 0.8105,
+        "per_class": {
+          "car": {
+            "objects": 226,
+            "mean_iou": 0.8459
+          },
+          "cyclist": {
+            "objects": 10,
+            "mean_iou": 0.6845
+          },
+          "pedestrian": {
+            "objects": 12,
+            "mean_iou": 0.598
+          }
+        }
+      },
+      "cuboid": {
+        "objects": 248,
+        "mean_iou": 0.8108,
+        "median_iou": 0.8489,
+        "share_iou_ge_0.5": 0.9758,
+        "share_iou_ge_0.75": 0.7823,
+        "per_class": {
+          "car": {
+            "objects": 226,
+            "mean_iou": 0.8313
+          },
+          "cyclist": {
+            "objects": 10,
+            "mean_iou": 0.6775
+          },
+          "pedestrian": {
+            "objects": 12,
+            "mean_iou": 0.5356
+          }
+        }
+      }
+    }
+  },
+  "weights": "/home/mayank/ws/rdqa-f1/data/models/vfm/slimsam-decoder-ft.pt",
+  "mlflow_run_id": "e744899d3dab4afdaf2a99911f0428ac",
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

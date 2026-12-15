@@ -1,0 +1,335 @@
+{
+  "baseline": {
+    "model": "YOLOv8n COCO, zero-shot class mapping (P12 gate baseline)",
+    "map50_recorded": 0.5561,
+    "per_class_recorded": {
+      "car": {
+        "ap50": 0.888,
+        "n_gt": 291,
+        "n_pred": 413
+      },
+      "pedestrian": {
+        "ap50": 0.1802,
+        "n_gt": 16,
+        "n_pred": 103
+      },
+      "cyclist": {
+        "ap50": 0.6,
+        "n_gt": 10,
+        "n_pred": 21
+      }
+    },
+    "map50_recomputed": 0.5561
+  },
+  "min_improvement": 0.02,
+  "candidates": {
+    "dinov2-probe-auto": {
+      "method": "probe",
+      "label_set": "auto",
+      "candidate_map50": 0.2124,
+      "per_class": {
+        "car": {
+          "ap50": 0.5798,
+          "n_gt": 291,
+          "n_pred": 1836
+        },
+        "pedestrian": {
+          "ap50": 0.0573,
+          "n_gt": 16,
+          "n_pred": 360
+        },
+        "cyclist": {
+          "ap50": 0.0,
+          "n_gt": 10,
+          "n_pred": 8
+        }
+      },
+      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-probe-auto.onnx",
+      "onnx_size_mb": 88.49,
+      "parity_batch1": {
+        "heat_max_abs": 4.947185516357422e-06,
+        "boxes_max_abs": 0.01806640625,
+        "boxes_max_rel": 0.08685211092233658,
+        "pass": true,
+        "det_count_pytorch": 202,
+        "det_count_onnx": 202,
+        "det_box_max_abs": 0.00390625,
+        "det_score_max_abs": 4.947185516357422e-06,
+        "images": 10,
+        "batch": 1,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 727.98,
+        "cpu_ms_per_image_onnxruntime_median": 716.29,
+        "same_detection_count": true
+      },
+      "parity_batch4": {
+        "heat_max_abs": 4.5746564865112305e-06,
+        "boxes_max_abs": 0.0179443359375,
+        "boxes_max_rel": 0.0901743546128273,
+        "pass": true,
+        "det_count_pytorch": 173,
+        "det_count_onnx": 173,
+        "det_box_max_abs": 0.00390625,
+        "det_score_max_abs": 3.993511199951172e-06,
+        "images": 8,
+        "batch": 4,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 738.31,
+        "cpu_ms_per_image_onnxruntime_median": 717.53,
+        "same_detection_count": true
+      },
+      "decision": "REJECTED",
+      "final": {
+        "metric_ok": false,
+        "delta": -0.3437,
+        "promote": false,
+        "reasons": [
+          "mAP50 0.2124 vs baseline 0.5561 (delta -0.3437, required >= +0.0200): fail",
+          "ONNX parity: pass"
+        ]
+      },
+      "registry": {
+        "model": "rdqa-kitti-dinov2s-det",
+        "version": 1,
+        "aliases": {
+          "rejected-latest": 1
+        }
+      }
+    },
+    "dinov2-lora-auto": {
+      "method": "lora",
+      "label_set": "auto",
+      "candidate_map50": 0.2553,
+      "per_class": {
+        "car": {
+          "ap50": 0.668,
+          "n_gt": 291,
+          "n_pred": 432
+        },
+        "pedestrian": {
+          "ap50": 0.0645,
+          "n_gt": 16,
+          "n_pred": 87
+        },
+        "cyclist": {
+          "ap50": 0.0333,
+          "n_gt": 10,
+          "n_pred": 3
+        }
+      },
+      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-lora-auto.onnx",
+      "onnx_size_mb": 88.49,
+      "parity_batch1": {
+        "heat_max_abs": 1.023709774017334e-05,
+        "boxes_max_abs": 0.0032958984375,
+        "boxes_max_rel": 0.009939408861100674,
+        "pass": true,
+        "det_count_pytorch": 55,
+        "det_count_onnx": 55,
+        "det_box_max_abs": 0.000274658203125,
+        "det_score_max_abs": 8.106231689453125e-06,
+        "images": 10,
+        "batch": 1,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 759.0,
+        "cpu_ms_per_image_onnxruntime_median": 768.3,
+        "same_detection_count": true
+      },
+      "parity_batch4": {
+        "heat_max_abs": 9.924173355102539e-06,
+        "boxes_max_abs": 0.0032958984375,
+        "boxes_max_rel": 0.014983577653765678,
+        "pass": true,
+        "det_count_pytorch": 43,
+        "det_count_onnx": 43,
+        "det_box_max_abs": 0.000274658203125,
+        "det_score_max_abs": 6.735324859619141e-06,
+        "images": 8,
+        "batch": 4,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 720.83,
+        "cpu_ms_per_image_onnxruntime_median": 599.74,
+        "same_detection_count": true
+      },
+      "decision": "REJECTED",
+      "final": {
+        "metric_ok": false,
+        "delta": -0.3008,
+        "promote": false,
+        "reasons": [
+          "mAP50 0.2553 vs baseline 0.5561 (delta -0.3008, required >= +0.0200): fail",
+          "ONNX parity: pass"
+        ]
+      },
+      "registry": {
+        "model": "rdqa-kitti-dinov2s-det",
+        "version": 2,
+        "aliases": {
+          "rejected-latest": 2
+        }
+      }
+    },
+    "dinov2b-probe-auto": {
+      "method": "probe",
+      "label_set": "auto",
+      "candidate_map50": 0.2695,
+      "per_class": {
+        "car": {
+          "ap50": 0.6917,
+          "n_gt": 291,
+          "n_pred": 1963
+        },
+        "pedestrian": {
+          "ap50": 0.0167,
+          "n_gt": 16,
+          "n_pred": 426
+        },
+        "cyclist": {
+          "ap50": 0.1,
+          "n_gt": 10,
+          "n_pred": 1
+        }
+      },
+      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2b-probe-auto.onnx",
+      "onnx_size_mb": 346.6,
+      "parity_batch1": {
+        "heat_max_abs": 2.86102294921875e-05,
+        "boxes_max_abs": 0.095947265625,
+        "boxes_max_rel": 0.03319259732961655,
+        "pass": false,
+        "det_count_pytorch": 224,
+        "det_count_onnx": 224,
+        "det_box_max_abs": 0.00244140625,
+        "det_score_max_abs": 2.86102294921875e-05,
+        "images": 10,
+        "batch": 1,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 3202.78,
+        "cpu_ms_per_image_onnxruntime_median": 2780.36,
+        "same_detection_count": true
+      },
+      "parity_batch4": {
+        "heat_max_abs": 2.9087066650390625e-05,
+        "boxes_max_abs": 0.095977783203125,
+        "boxes_max_rel": 0.03319259732961655,
+        "pass": false,
+        "det_count_pytorch": 177,
+        "det_count_onnx": 177,
+        "det_box_max_abs": 0.002471923828125,
+        "det_score_max_abs": 2.9087066650390625e-05,
+        "images": 8,
+        "batch": 4,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 1951.95,
+        "cpu_ms_per_image_onnxruntime_median": 1935.76,
+        "same_detection_count": true
+      },
+      "decision": "REJECTED",
+      "final": {
+        "metric_ok": false,
+        "delta": -0.2866,
+        "promote": false,
+        "reasons": [
+          "mAP50 0.2695 vs baseline 0.5561 (delta -0.2866, required >= +0.0200): fail",
+          "ONNX parity: fail"
+        ]
+      },
+      "registry": {
+        "model": "rdqa-kitti-dinov2s-det",
+        "version": 3,
+        "aliases": {
+          "rejected-latest": 3
+        }
+      }
+    },
+    "dinov2b-lora-auto": {
+      "method": "lora",
+      "label_set": "auto",
+      "candidate_map50": 0.3103,
+      "per_class": {
+        "car": {
+          "ap50": 0.6528,
+          "n_gt": 291,
+          "n_pred": 337
+        },
+        "pedestrian": {
+          "ap50": 0.078,
+          "n_gt": 16,
+          "n_pred": 68
+        },
+        "cyclist": {
+          "ap50": 0.2,
+          "n_gt": 10,
+          "n_pred": 2
+        }
+      },
+      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2b-lora-auto.onnx",
+      "onnx_size_mb": 346.6,
+      "parity_batch1": {
+        "heat_max_abs": 3.594160079956055e-05,
+        "boxes_max_abs": 0.0150604248046875,
+        "boxes_max_rel": 0.013340477831661701,
+        "pass": false,
+        "det_count_pytorch": 43,
+        "det_count_onnx": 43,
+        "det_box_max_abs": 0.0007171630859375,
+        "det_score_max_abs": 2.8431415557861328e-05,
+        "images": 10,
+        "batch": 1,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 2027.86,
+        "cpu_ms_per_image_onnxruntime_median": 1723.05,
+        "same_detection_count": true
+      },
+      "parity_batch4": {
+        "heat_max_abs": 3.695487976074219e-05,
+        "boxes_max_abs": 0.01507568359375,
+        "boxes_max_rel": 0.011141837574541569,
+        "pass": false,
+        "det_count_pytorch": 34,
+        "det_count_onnx": 34,
+        "det_box_max_abs": 0.0007781982421875,
+        "det_score_max_abs": 2.8252601623535156e-05,
+        "images": 8,
+        "batch": 4,
+        "atol": 0.001,
+        "rtol": 0.001,
+        "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+        "cpu_ms_per_image_pytorch_median": 2101.66,
+        "cpu_ms_per_image_onnxruntime_median": 1840.28,
+        "same_detection_count": true
+      },
+      "decision": "REJECTED",
+      "final": {
+        "metric_ok": false,
+        "delta": -0.2458,
+        "promote": false,
+        "reasons": [
+          "mAP50 0.3103 vs baseline 0.5561 (delta -0.2458, required >= +0.0200): fail",
+          "ONNX parity: fail"
+        ]
+      },
+      "registry": {
+        "model": "rdqa-kitti-dinov2s-det",
+        "version": 4,
+        "aliases": {
+          "rejected-latest": 4
+        }
+      }
+    }
+  }
+}

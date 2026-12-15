@@ -1,0 +1,338 @@
+{
+  "name": "dinov2-probe-reference",
+  "method": "probe",
+  "label_set": "reference",
+  "backbone": "facebook/dinov2-small",
+  "input_hw": [
+    378,
+    1246
+  ],
+  "params": {
+    "total": 22059271,
+    "trainable": 2695
+  },
+  "trainable_state_mb": 0.01,
+  "config": {
+    "epochs": 60,
+    "batch": 16,
+    "lr": 0.003,
+    "eval_every": 3
+  },
+  "frames": {
+    "train": 227,
+    "val": 19,
+    "test": 119
+  },
+  "drives": {
+    "train": [
+      "2011_09_26_drive_0009_sync",
+      "2011_09_26_drive_0023_sync",
+      "2011_09_26_drive_0093_sync"
+    ],
+    "val": [
+      "2011_09_26_drive_0017_sync"
+    ],
+    "test": [
+      "2011_09_26_drive_0014_sync",
+      "2011_09_26_drive_0039_sync"
+    ]
+  },
+  "train_boxes": 712,
+  "prep_seconds": 29.1,
+  "train_seconds": 19.2,
+  "test_infer_seconds": 6.68,
+  "best_epoch": 60,
+  "val_map50_best": 1.0,
+  "val_map50_vs_reference": 1.0,
+  "test": {
+    "map50": 0.3828,
+    "per_class": {
+      "car": {
+        "ap50": 0.5769,
+        "n_gt": 291,
+        "n_pred": 1774
+      },
+      "pedestrian": {
+        "ap50": 0.1966,
+        "n_gt": 16,
+        "n_pred": 109
+      },
+      "cyclist": {
+        "ap50": 0.375,
+        "n_gt": 10,
+        "n_pred": 96
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 5.3098
+    },
+    {
+      "epoch": 2,
+      "loss": 2.6805
+    },
+    {
+      "epoch": 3,
+      "loss": 1.8965,
+      "val_map50": 0.88
+    },
+    {
+      "epoch": 4,
+      "loss": 1.6982
+    },
+    {
+      "epoch": 5,
+      "loss": 1.688
+    },
+    {
+      "epoch": 6,
+      "loss": 1.6567,
+      "val_map50": 0.7369
+    },
+    {
+      "epoch": 7,
+      "loss": 1.6748
+    },
+    {
+      "epoch": 8,
+      "loss": 1.6002
+    },
+    {
+      "epoch": 9,
+      "loss": 1.5055,
+      "val_map50": 0.9779
+    },
+    {
+      "epoch": 10,
+      "loss": 1.5123
+    },
+    {
+      "epoch": 11,
+      "loss": 1.6205
+    },
+    {
+      "epoch": 12,
+      "loss": 1.6776,
+      "val_map50": 0.5154
+    },
+    {
+      "epoch": 13,
+      "loss": 1.6029
+    },
+    {
+      "epoch": 14,
+      "loss": 1.5919
+    },
+    {
+      "epoch": 15,
+      "loss": 1.4889,
+      "val_map50": 0.9945
+    },
+    {
+      "epoch": 16,
+      "loss": 1.4488
+    },
+    {
+      "epoch": 17,
+      "loss": 1.4423
+    },
+    {
+      "epoch": 18,
+      "loss": 1.4068,
+      "val_map50": 0.9945
+    },
+    {
+      "epoch": 19,
+      "loss": 1.4177
+    },
+    {
+      "epoch": 20,
+      "loss": 1.4087
+    },
+    {
+      "epoch": 21,
+      "loss": 1.3864,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 22,
+      "loss": 1.4148
+    },
+    {
+      "epoch": 23,
+      "loss": 1.3975
+    },
+    {
+      "epoch": 24,
+      "loss": 1.4046,
+      "val_map50": 0.8203
+    },
+    {
+      "epoch": 25,
+      "loss": 1.3737
+    },
+    {
+      "epoch": 26,
+      "loss": 1.4135
+    },
+    {
+      "epoch": 27,
+      "loss": 1.3894,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 28,
+      "loss": 1.3561
+    },
+    {
+      "epoch": 29,
+      "loss": 1.3232
+    },
+    {
+      "epoch": 30,
+      "loss": 1.3216,
+      "val_map50": 0.7067
+    },
+    {
+      "epoch": 31,
+      "loss": 1.3206
+    },
+    {
+      "epoch": 32,
+      "loss": 1.2787
+    },
+    {
+      "epoch": 33,
+      "loss": 1.2896,
+      "val_map50": 0.9945
+    },
+    {
+      "epoch": 34,
+      "loss": 1.2879
+    },
+    {
+      "epoch": 35,
+      "loss": 1.2761
+    },
+    {
+      "epoch": 36,
+      "loss": 1.2764,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 37,
+      "loss": 1.2419
+    },
+    {
+      "epoch": 38,
+      "loss": 1.2357
+    },
+    {
+      "epoch": 39,
+      "loss": 1.2547,
+      "val_map50": 0.9945
+    },
+    {
+      "epoch": 40,
+      "loss": 1.2392
+    },
+    {
+      "epoch": 41,
+      "loss": 1.2297
+    },
+    {
+      "epoch": 42,
+      "loss": 1.2124,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 43,
+      "loss": 1.2102
+    },
+    {
+      "epoch": 44,
+      "loss": 1.2044
+    },
+    {
+      "epoch": 45,
+      "loss": 1.2002,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 46,
+      "loss": 1.2009
+    },
+    {
+      "epoch": 47,
+      "loss": 1.1989
+    },
+    {
+      "epoch": 48,
+      "loss": 1.1817,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 49,
+      "loss": 1.1801
+    },
+    {
+      "epoch": 50,
+      "loss": 1.1791
+    },
+    {
+      "epoch": 51,
+      "loss": 1.172,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 52,
+      "loss": 1.1801
+    },
+    {
+      "epoch": 53,
+      "loss": 1.1771
+    },
+    {
+      "epoch": 54,
+      "loss": 1.1716,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 55,
+      "loss": 1.1715
+    },
+    {
+      "epoch": 56,
+      "loss": 1.1685
+    },
+    {
+      "epoch": 57,
+      "loss": 1.1609,
+      "val_map50": 1.0
+    },
+    {
+      "epoch": 58,
+      "loss": 1.1627
+    },
+    {
+      "epoch": 59,
+      "loss": 1.161
+    },
+    {
+      "epoch": 60,
+      "loss": 1.1598,
+      "val_map50": 1.0
+    }
+  ],
+  "weights": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-probe-reference.pt",
+  "mlflow_run_id": "ebfc7ea445744caaaa7de82b51fb007d",
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

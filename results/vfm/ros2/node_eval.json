@@ -1,0 +1,38 @@
+{
+  "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-lora-auto.onnx",
+  "frames": 119,
+  "score_threshold": 0.05,
+  "map50_cpp_node": 0.2553,
+  "per_class_cpp_node": {
+    "car": {
+      "ap50": 0.668,
+      "n_gt": 291,
+      "n_pred": 432
+    },
+    "pedestrian": {
+      "ap50": 0.0645,
+      "n_gt": 16,
+      "n_pred": 87
+    },
+    "cyclist": {
+      "ap50": 0.0333,
+      "n_gt": 10,
+      "n_pred": 3
+    }
+  },
+  "map50_python_onnxruntime": 0.2553,
+  "frames_with_identical_detection_list": 119,
+  "max_abs_box_diff_px": 6e-05,
+  "max_abs_score_diff": 0.0,
+  "round_trip_ms_p50": 874.52,
+  "round_trip_ms_p95": 1926.46,
+  "round_trip_note": "publish sensor_msgs/Image (1242x375 rgb8) -> Detection2DArray received, same host",
+  "node_stats": {
+    "frames": 119,
+    "callback_ms_p50": 861.69,
+    "callback_ms_p95": 1917.39,
+    "callback_ms_mean": 1067.93,
+    "infer_ms_p50": 860.201
+  },
+  "intra_op_threads": 6
+}

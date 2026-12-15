@@ -1,0 +1,87 @@
+{
+  "onnx": "data/models/vfm/dinov2-lora-auto.onnx",
+  "provider": "cuda",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "input_hw": [
+    378,
+    1246
+  ],
+  "intra_op_threads": 6,
+  "cpu": "x86_64",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "frames": 32,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "model": [
+    {
+      "batch": 1,
+      "iters": 50,
+      "p50_ms": 55.55,
+      "p95_ms": 57.38,
+      "ms_per_image_p50": 55.55,
+      "images_per_s": 17.95
+    },
+    {
+      "batch": 2,
+      "iters": 50,
+      "p50_ms": 109.84,
+      "p95_ms": 110.8,
+      "ms_per_image_p50": 54.92,
+      "images_per_s": 18.2
+    },
+    {
+      "batch": 4,
+      "iters": 50,
+      "p50_ms": 230.67,
+      "p95_ms": 232.49,
+      "ms_per_image_p50": 57.67,
+      "images_per_s": 17.34
+    }
+  ],
+  "service": [
+    {
+      "max_batch": 1,
+      "max_wait_ms": 5.0,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "requests": 160,
+      "concurrency": 8,
+      "p50_ms": 464.07,
+      "p95_ms": 469.56,
+      "images_per_s": 17.21,
+      "mean_server_batch": 1.0
+    },
+    {
+      "max_batch": 2,
+      "max_wait_ms": 5.0,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "requests": 160,
+      "concurrency": 8,
+      "p50_ms": 455.25,
+      "p95_ms": 463.02,
+      "images_per_s": 17.56,
+      "mean_server_batch": 2.0
+    },
+    {
+      "max_batch": 4,
+      "max_wait_ms": 5.0,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "requests": 160,
+      "concurrency": 8,
+      "p50_ms": 472.05,
+      "p95_ms": 481.92,
+      "images_per_s": 16.91,
+      "mean_server_batch": 4.0
+    }
+  ]
+}

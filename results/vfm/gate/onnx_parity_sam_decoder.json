@@ -1,0 +1,9 @@
+{
+  "mask_logits_max_abs": 0.00075531005859375,
+  "iou_pred_max_abs": 6.496906280517578e-06,
+  "binary_mask_pixel_disagreement": 0.0,
+  "pass": true,
+  "samples": 8,
+  "atol": 0.001,
+  "rtol": 0.001
+}

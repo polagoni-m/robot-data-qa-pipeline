@@ -1,0 +1,13 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = RealModel.*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RealModel
+[ RUN      ] RealModel.ParityWithPyTorch
+real-model parity over 10 frames: max |cpp - pytorch| = 0.0032959
+[       OK ] RealModel.ParityWithPyTorch (11144 ms)
+[----------] 1 test from RealModel (11144 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11144 ms total)
+[  PASSED  ] 1 test.

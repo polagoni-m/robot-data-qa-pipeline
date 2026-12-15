@@ -1,0 +1,38 @@
+{
+  "batch1": {
+    "heat_max_abs": 2.86102294921875e-05,
+    "boxes_max_abs": 0.095947265625,
+    "boxes_max_rel": 0.03319259732961655,
+    "pass": false,
+    "det_count_pytorch": 224,
+    "det_count_onnx": 224,
+    "det_box_max_abs": 0.00244140625,
+    "det_score_max_abs": 2.86102294921875e-05,
+    "images": 10,
+    "batch": 1,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+    "cpu_ms_per_image_pytorch_median": 3202.78,
+    "cpu_ms_per_image_onnxruntime_median": 2780.36,
+    "same_detection_count": true
+  },
+  "batch4": {
+    "heat_max_abs": 2.9087066650390625e-05,
+    "boxes_max_abs": 0.095977783203125,
+    "boxes_max_rel": 0.03319259732961655,
+    "pass": false,
+    "det_count_pytorch": 177,
+    "det_count_onnx": 177,
+    "det_box_max_abs": 0.002471923828125,
+    "det_score_max_abs": 2.9087066650390625e-05,
+    "images": 8,
+    "batch": 4,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "rule": "|pytorch - onnxruntime| <= atol + rtol * |pytorch| on heat and boxes",
+    "cpu_ms_per_image_pytorch_median": 1951.95,
+    "cpu_ms_per_image_onnxruntime_median": 1935.76,
+    "same_detection_count": true
+  }
+}

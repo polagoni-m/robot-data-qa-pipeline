@@ -1,0 +1,98 @@
+{
+  "dinov2-probe-auto": {
+    "test_map50": 0.2124,
+    "per_class": {
+      "car": {
+        "ap50": 0.5798,
+        "n_gt": 291,
+        "n_pred": 1836
+      },
+      "pedestrian": {
+        "ap50": 0.0573,
+        "n_gt": 16,
+        "n_pred": 360
+      },
+      "cyclist": {
+        "ap50": 0.0,
+        "n_gt": 10,
+        "n_pred": 8
+      }
+    },
+    "val_map50_best": 1.0,
+    "best_epoch": 18,
+    "trainable_params": 2695,
+    "train_seconds": 20.0
+  },
+  "dinov2-lora-auto": {
+    "test_map50": 0.2553,
+    "per_class": {
+      "car": {
+        "ap50": 0.668,
+        "n_gt": 291,
+        "n_pred": 432
+      },
+      "pedestrian": {
+        "ap50": 0.0645,
+        "n_gt": 16,
+        "n_pred": 87
+      },
+      "cyclist": {
+        "ap50": 0.0333,
+        "n_gt": 10,
+        "n_pred": 3
+      }
+    },
+    "val_map50_best": 1.0,
+    "best_epoch": 10,
+    "trainable_params": 150151,
+    "train_seconds": 506.8
+  },
+  "dinov2-probe-reference": {
+    "test_map50": 0.3828,
+    "per_class": {
+      "car": {
+        "ap50": 0.5769,
+        "n_gt": 291,
+        "n_pred": 1774
+      },
+      "pedestrian": {
+        "ap50": 0.1966,
+        "n_gt": 16,
+        "n_pred": 109
+      },
+      "cyclist": {
+        "ap50": 0.375,
+        "n_gt": 10,
+        "n_pred": 96
+      }
+    },
+    "val_map50_best": 1.0,
+    "best_epoch": 60,
+    "trainable_params": 2695,
+    "train_seconds": 19.2
+  },
+  "dinov2-lora-reference": {
+    "test_map50": 0.4023,
+    "per_class": {
+      "car": {
+        "ap50": 0.8144,
+        "n_gt": 291,
+        "n_pred": 327
+      },
+      "pedestrian": {
+        "ap50": 0.0938,
+        "n_gt": 16,
+        "n_pred": 17
+      },
+      "cyclist": {
+        "ap50": 0.2988,
+        "n_gt": 10,
+        "n_pred": 31
+      }
+    },
+    "val_map50_best": 1.0,
+    "best_epoch": 24,
+    "trainable_params": 150151,
+    "train_seconds": 500.2
+  }
+}
