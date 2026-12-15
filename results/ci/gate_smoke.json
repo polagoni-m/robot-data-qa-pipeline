@@ -2,7 +2,7 @@
   "note": "synthetic CPU smoke test of the gate mechanics (not a KITTI result)",
   "baseline_map50": 0.0,
   "candidate_map50": 0.9821,
-  "train_seconds": 68.7,
+  "train_seconds": 78.2,
   "metric_gate": {
     "metric_ok": true,
     "delta": 0.9821,
@@ -23,8 +23,8 @@
     "atol": 0.001,
     "rtol": 0.001,
     "pass": true,
-    "cpu_ms_pytorch_median": 70.47,
-    "cpu_ms_onnxruntime_median": 26.36
+    "cpu_ms_pytorch_median": 62.4,
+    "cpu_ms_onnxruntime_median": 28.88
   },
   "final": {
     "metric_ok": true,

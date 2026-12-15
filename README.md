@@ -235,7 +235,7 @@ and `data/datasets` were deleted and restored with `dvc pull`; the dataset tree 
 (`scripts/ci_gate_smoke.py`: synthetic boxes, YOLOv8n fine-tune on CPU, same gate + ONNX parity code),
 plus a `ros2-node` job that builds and tests the C++ node in a `ros:jazzy-ros-base` container.
 The workflow has **not** been run on a hosted runner; `scripts/ci_local.sh` runs the same steps locally
-(log: `results/ci/ci_local.log`): ruff clean, 74 pytest tests passed (55 base + 19 VFM, all CPU, tiny
+(log: `results/ci/ci_local.log`): ruff clean, 75 pytest tests passed (55 base + 20 VFM, all CPU, tiny
 models built from configs, no weight downloads), gate smoke PROMOTED (synthetic eval: baseline 0.000 vs
 candidate 0.982 mAP@0.5, `results/ci/gate_smoke.json`; this says nothing about KITTI), and the ROS 2
 package: 7 gtest tests (6 passed, the real-model parity test skipped because it needs the exported
@@ -335,6 +335,13 @@ alias `champion`. The margin is small (just above the 0.02 rule) and the test se
 gain may be the decoder learning the shape of these LiDAR hulls (e.g. filled windows) rather than better
 object boundaries. Per class (tight prompts): car 0.825 → 0.846, cyclist 0.597 → 0.685 (10 objects),
 pedestrian 0.549 → 0.598 (12 objects).
+
+**The promotion is not robust to the seed** (`results/vfm/verify/seed_sensitivity.json`,
+`scripts/vfm_seed_sweep.py`). Re-running the same fine-tune with seeds 1 and 2 gives tight-prompt
+deltas of +0.009 and +0.018, both below the 0.02 rule, so the gate would have rejected those runs; a
+re-run with the configured seed 7 gives +0.026 (GPU kernels are not bit-deterministic, so it does not
+reproduce 0.8274 exactly). Mean over the three seeds: +0.018. The cuboid-prompt gain is consistent
+(+0.032 to +0.037). The validation drive has only 13 objects, so epoch selection is noisy.
 
 ### ONNX export and serving (`results/vfm/serve/`, `results/vfm/ros2/`)
 The promoted SAM decoder is exported (`data/models/vfm/slimsam-decoder-ft.onnx`, parity above) but needs
@@ -466,9 +473,10 @@ reduced pipeline as a Job against the Compose services. See Limitations: this wa
   the reference frames.
 - The robot episodes are MuJoCo simulation data.
 - **VFM extension.** The SAM reference masks are LiDAR convex hulls, not hand-drawn masks, and the
-  promoted decoder clears the 0.02 margin by 0.005. The DINOv2 runs use one seed each and a 19-frame
-  validation drive that saturates, so the linear-probe-vs-LoRA gaps (0.04 mAP) are within what a second
-  seed could change. No full fine-tune, no FP16/TensorRT export, no lower-resolution variant; the served
+  promoted decoder clears the 0.02 margin by 0.005 with the configured seed and misses it with seeds 1 and 2
+  (+0.009, +0.018; `results/vfm/verify/seed_sensitivity.json`). The DINOv2 runs use one seed each and a
+  19-frame validation drive that saturates; re-running the ViT-S linear probe with seeds 1 and 2 gives
+  0.269 and 0.144 (0.212 with seed 7), so the linear-probe-vs-LoRA gaps (0.04 mAP) are within seed noise. No full fine-tune, no FP16/TensorRT export, no lower-resolution variant; the served
   detector is a gate-rejected model; the C++ node runs ONNX Runtime on the CPU only; the promoted SAM
   decoder is exported and parity-checked but not served. The VFM MLflow runs use a local SQLite store, not
   the Compose MLflow server.

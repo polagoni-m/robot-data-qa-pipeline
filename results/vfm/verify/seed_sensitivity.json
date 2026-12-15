@@ -1,0 +1,39 @@
+{
+  "what": "Re-runs with the committed code and params, only params.seed changed (7 is the configured seed). Same splits, same selection rule (best val epoch on drive 0017); test = the 119 eval frames.",
+  "hardware": "RTX 4050 Laptop GPU 6 GB; cuDNN/SDPA kernels are not bit-deterministic, so the seed-7 SAM re-run (0.8282, best epoch 2) differs slightly from the recorded run (0.8274, best epoch 5)",
+  "dinov2_vits_probe_auto_test_map50": {
+    "seed_7": 0.2124,
+    "seed_1": 0.2688,
+    "seed_2": 0.1437
+  },
+  "sam_decoder_tight_prompt": {
+    "seed_7": {
+      "zero_shot": 0.8024,
+      "fine_tuned": 0.8282,
+      "delta": 0.0258,
+      "passes_0.02_rule": true,
+      "best_val_epoch": 2
+    },
+    "seed_1": {
+      "zero_shot": 0.8024,
+      "fine_tuned": 0.8115,
+      "delta": 0.0091,
+      "passes_0.02_rule": false,
+      "best_val_epoch": 11
+    },
+    "seed_2": {
+      "zero_shot": 0.8024,
+      "fine_tuned": 0.8203,
+      "delta": 0.0179,
+      "passes_0.02_rule": false,
+      "best_val_epoch": 16
+    }
+  },
+  "sam_decoder_cuboid_prompt_delta": {
+    "seed_7": 0.0371,
+    "seed_1": 0.0347,
+    "seed_2": 0.0319
+  },
+  "sam_tight_delta_mean_over_3_seeds": 0.0176,
+  "conclusion": "Detector rejection does not depend on the seed (probe 0.14-0.27 vs baseline 0.556). The SAM promotion does: seeds 1 and 2 give tight-prompt deltas of +0.009 and +0.018, below the 0.02 rule, so the gate would have rejected them; the cuboid-prompt gain (+0.032 to +0.037) is consistent."
+}
