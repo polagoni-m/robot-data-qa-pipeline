@@ -7,6 +7,7 @@ S3 endpoint and credentials come from the same environment variables as the rest
 from __future__ import annotations
 
 import hashlib
+import io
 import os
 import shutil
 from pathlib import Path
@@ -170,14 +171,44 @@ def blobs_for(location: str | Path):
     return S3Blobs(loc) if loc.startswith("s3://") else LocalBlobs(loc)
 
 
-def pyarrow_s3fs():
-    """pyarrow S3 filesystem for the configured endpoint (ranged reads of Parquet footers/row groups)."""
-    from pyarrow import fs
+class S3RangeFile(io.RawIOBase):
+    """Seekable read-only view of one S3 object; every read is a ranged GET. Used for Parquet on S3
+    (footer + column chunks of the row groups actually read). Plain boto3, so it is safe to use in
+    forked DataLoader workers (unlike initialising the AWS C++ SDK before fork)."""
 
-    s = get_settings()
-    scheme, _, host = s.s3_endpoint.partition("://")
-    return fs.S3FileSystem(access_key=s.s3_access_key, secret_key=s.s3_secret_key, endpoint_override=host,
-                           scheme=scheme, region="us-east-1")
+    def __init__(self, blobs: S3Blobs, rel: str):
+        self.blobs, self.key = blobs, blobs.key(rel)
+        self.size = blobs.size(rel)
+        self.pos = 0
+        self.requests = 0
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def tell(self) -> int:
+        return self.pos
+
+    def seek(self, off: int, whence: int = 0) -> int:
+        self.pos = off if whence == 0 else self.pos + off if whence == 1 else self.size + off
+        return self.pos
+
+    def readinto(self, b) -> int:
+        if self.pos >= self.size or len(b) == 0:
+            return 0
+        end = min(self.pos + len(b), self.size) - 1
+        data = self.blobs.c.get_object(Bucket=self.blobs.bucket, Key=self.key,
+                                       Range=f"bytes={self.pos}-{end}")["Body"].read()
+        self.requests += 1
+        b[:len(data)] = data
+        self.pos += len(data)
+        return len(data)
+
+
+def open_s3_seekable(blobs: S3Blobs, rel: str, buffer: int = 1 << 20):
+    return io.BufferedReader(S3RangeFile(blobs, rel), buffer_size=buffer)
 
 
 def atomic_write_bytes(path: str | Path, data: bytes) -> None:

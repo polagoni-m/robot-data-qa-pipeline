@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import manifest as mf
-from .blobio import S3Blobs, blobs_for, pyarrow_s3fs
+from .blobio import S3Blobs, blobs_for, open_s3_seekable
 from .formats import iter_parquet, iter_tar
 from .schema import to_version
 
@@ -147,8 +147,7 @@ class ShardIterable(_torch_base()[0]):
         pf = self._pf.get(rel)
         if pf is None:
             if isinstance(self.blobs, S3Blobs):
-                fs = self._pf.setdefault("__fs__", pyarrow_s3fs())
-                pf = pq.ParquetFile(fs.open_input_file(f"{self.blobs.bucket}/{self.blobs.key(rel)}"))
+                pf = pq.ParquetFile(open_s3_seekable(self.blobs, rel))
             else:
                 pf = pq.ParquetFile(str(self.blobs.path(rel)))
             self._pf[rel] = pf
