@@ -92,15 +92,16 @@ def _cut_in_events(obj: pd.DataFrame, cfg: dict, corridor: float) -> pd.DataFram
     for (drive, tid), tr in veh.groupby(["drive", "track_id"]):
         tr = tr.set_index("frame")
         frames = tr.index.to_numpy()
-        inside = (tr["x"] > 0) & (tr["x"] <= cfg["max_range_m"]) & (tr["y"].abs() <= corridor)
+        # same corridor as ``in_path`` (arc from the yaw rate), so a car ahead in a curve is not a cut-in
+        inside = tr["in_path"] & (tr["x"] <= cfg["max_range_m"])
         for f in frames:
             if not inside.get(f, False) or inside.get(f - 1, True):
                 continue  # need the first frame inside, with the previous frame labelled and outside
             f0 = f - cfg["lookback_frames"]
-            if f0 not in tr.index or abs(tr.at[f0, "y"]) < cfg["outside_lateral_m"]:
+            if f0 not in tr.index or abs(tr.at[f0, "y_path"]) < cfg["outside_lateral_m"]:
                 continue
             row = tr.loc[f]
-            toward = -np.sign(tr.at[f0, "y"]) * row["vobj_lat"]
+            toward = -np.sign(tr.at[f0, "y_path"]) * row["vobj_lat"]
             if toward < cfg["min_lateral_speed_mps"]:
                 continue
             if abs(np.degrees(row["rel_heading"])) > cfg["max_rel_heading_deg"]:

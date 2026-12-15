@@ -76,6 +76,22 @@ def test_cut_in_detected_for_lateral_entry_but_not_for_a_car_staying_in_its_lane
     assert set(ft[ft["tag"] == "cut_in"]["frame"]) == set(range(f_entry, f_entry + 11))
 
 
+def test_car_ahead_on_the_curved_path_is_not_a_cut_in():
+    # ego turning left (curvature 0.02 1/m); a car ahead stays on the predicted arc y = 0.01 x^2 while the
+    # gap closes, so its straight-line |y| drops from 4 m to below 1.8 m. It never leaves the corridor.
+    ego = moving_ego("d", 40, speed=10.0, yaw_rate=0.2)
+    rows = []
+    for k in range(40):
+        x = 20.0 - 0.3 * k
+        y = 0.01 * x ** 2
+        rows.append(("d", 0, k, k * 0.1, "Car", 1.5, 1.8, 4.2, x, y, -1, 0.0, x, y, -1, 0.0, 0.0, 0, 0))
+    obj = tagger.object_kinematics(pd.DataFrame(rows, columns=LABEL_COLUMNS), ego, TAX)
+    assert obj["in_path"].all()
+    assert (obj["y"].abs() > 1.8).any() and (obj["y"].abs() <= 1.8).any()
+    _, ev = tagger.tag_frames(obj, ego, TAX)
+    assert ev.empty
+
+
 def test_vru_tags_and_object_attributes():
     ego = moving_ego("d", 10, speed=0.0)
     rows = track_rows("d", 0, "Pedestrian", 8.0, 3.0, 0.0, -1.0, 10, dims=(1.7, 0.6, 0.8))  # walking toward path
