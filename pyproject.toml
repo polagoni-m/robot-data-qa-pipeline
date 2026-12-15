@@ -28,6 +28,7 @@ dependencies = [
 ml = ["torch", "torchvision", "transformers", "ultralytics", "onnx", "onnxruntime", "onnxslim", "av"]
 ops = ["prefect>=3", "mlflow", "dvc[s3]"]
 dev = ["pytest", "ruff"]
+shards = ["webdataset", "matplotlib"]  # WebDataset reader cross-check in tests; study plots
 
 [tool.setuptools.packages.find]
 where = ["src"]
