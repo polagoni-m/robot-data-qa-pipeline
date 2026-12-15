@@ -1,0 +1,105 @@
+{
+ "location": "s3://rdqa-shards/datasets/lerobot/v001/parquet",
+ "bucket": "rdqa-shards",
+ "bucket_versioning": "Enabled",
+ "dataset": "lerobot",
+ "dataset_version": "v001",
+ "format": "parquet",
+ "content_digest": "3b711d072c82c66bdd42a91b24878939344623de0b96e52a12da10edc6390426",
+ "bytes": 1179420345,
+ "objects": [
+  {
+   "path": "test/test-00000.parquet",
+   "bytes": 106886624,
+   "sha256": "04f819f14c647ced340803462d6ca8f960f8e8f4086288801f8a600c4cca841a",
+   "key": "datasets/lerobot/v001/parquet/test/test-00000.parquet",
+   "version_id": "b4fea604-3bb1-487d-9fda-62005615f9bb",
+   "etag": "be4f47f7c802a5bc700eec14146f3013"
+  },
+  {
+   "path": "train/train-00000.parquet",
+   "bytes": 129130490,
+   "sha256": "e2dc3f79feb254eeae9577769435d6368a40dee5dff0816e476ba11b11a4cffd",
+   "key": "datasets/lerobot/v001/parquet/train/train-00000.parquet",
+   "version_id": "3cc16af5-5b4d-4f1c-9107-dad8db4ede05",
+   "etag": "b2d18fb45e75cb6226ebe76d427d15ad"
+  },
+  {
+   "path": "train/train-00001.parquet",
+   "bytes": 129106791,
+   "sha256": "c2c82b621f2b714a2f4e51c31f7b8e9c86b8855dd04c8503a3f63593a99dc5f3",
+   "key": "datasets/lerobot/v001/parquet/train/train-00001.parquet",
+   "version_id": "7c3b0f57-bce2-4f4e-8b36-eaa02c6f7273",
+   "etag": "dec4d521c756251c7a4d3bfdf4b5fb6b"
+  },
+  {
+   "path": "train/train-00002.parquet",
+   "bytes": 129101850,
+   "sha256": "007f9dcb4901a3aac9801cbc28d104b82892b8926d8efcd809119520b29dbb53",
+   "key": "datasets/lerobot/v001/parquet/train/train-00002.parquet",
+   "version_id": "4d2f64d0-9ca3-4d0c-9ea2-4d8eb072f95a",
+   "etag": "c96e41bfd0af4af11202ad9b9012b97d"
+  },
+  {
+   "path": "train/train-00003.parquet",
+   "bytes": 129065500,
+   "sha256": "5b1abf9231da297c472d5557b50dc166f661d77286ddd8c5e2dbfd519be506c0",
+   "key": "datasets/lerobot/v001/parquet/train/train-00003.parquet",
+   "version_id": "52f6bd98-12e8-42d2-bbd0-ebb009e37ddb",
+   "etag": "1d1e65418e4aa154bccf099782b9da0c"
+  },
+  {
+   "path": "train/train-00004.parquet",
+   "bytes": 129093366,
+   "sha256": "6ae9ce74b6e9245269e5eb7c8849877b28af4f8bf95cc39829ec5d8927e820fa",
+   "key": "datasets/lerobot/v001/parquet/train/train-00004.parquet",
+   "version_id": "9ce3ba84-48f4-4570-9c31-c59fc4f3cf80",
+   "etag": "321e3e623b8215113d627e8ad1974fc6"
+  },
+  {
+   "path": "train/train-00005.parquet",
+   "bytes": 129102883,
+   "sha256": "2a1b6540045fa06c0cc9012fee52807e155fb1502a9fb567cb4e805402ad1af3",
+   "key": "datasets/lerobot/v001/parquet/train/train-00005.parquet",
+   "version_id": "5cd4577c-6ce8-42de-a792-47c65bd5887f",
+   "etag": "dfe2b48bfee23bd697ad489687f2907b"
+  },
+  {
+   "path": "train/train-00006.parquet",
+   "bytes": 129077308,
+   "sha256": "5204f1f1d852bca7d3219677817d0431970af6191195f332ecb42e7b34e76611",
+   "key": "datasets/lerobot/v001/parquet/train/train-00006.parquet",
+   "version_id": "0aeec4db-e156-416f-a083-812f52a33609",
+   "etag": "df71f7d9fd30ff74dd58b7ccd6645402"
+  },
+  {
+   "path": "train/train-00007.parquet",
+   "bytes": 54685403,
+   "sha256": "5552402d9331a1830833809107199529604c8389ebece0b844ca6fc4be42d49e",
+   "key": "datasets/lerobot/v001/parquet/train/train-00007.parquet",
+   "version_id": "034db179-d345-4305-b114-f214eb87ec64",
+   "etag": "22079588c0a27fadff3e19a72cd43c73"
+  },
+  {
+   "path": "val/val-00000.parquet",
+   "bytes": 114170130,
+   "sha256": "384d8de8e2fcfe8a7229de13dc0c743a8276293d68b178e7a1b23ffba4b39d71",
+   "key": "datasets/lerobot/v001/parquet/val/val-00000.parquet",
+   "version_id": "a9c628dc-9864-46c8-b54e-01902041261e",
+   "etag": "29dd5e5a602efbe294dee7e8e414e282"
+  },
+  {
+   "path": "manifest.parquet",
+   "key": "datasets/lerobot/v001/parquet/manifest.parquet",
+   "version_id": "31d846fa-cc2a-47a0-80ea-e81bd1a0c91a",
+   "etag": "a69a2e6fb47ed217c2d6649dfe9ace43"
+  }
+ ],
+ "manifest": {
+  "path": "manifest.json",
+  "key": "datasets/lerobot/v001/parquet/manifest.json",
+  "version_id": "182c9dfb-b474-483a-9eee-911b8d2e4cc7",
+  "etag": "22d6f6e7103ba39ef5ce20cf0f0a58f8"
+ },
+ "seconds": 2.058
+}

@@ -1,0 +1,249 @@
+{
+ "location": "s3://rdqa-shards/datasets/kitti/v001/parquet",
+ "bucket": "rdqa-shards",
+ "bucket_versioning": "Enabled",
+ "dataset": "kitti",
+ "dataset_version": "v001",
+ "format": "parquet",
+ "content_digest": "633d50f11c530c632fe6d6e0e3111ef3c4198d93a04f339a73da03269da1a17a",
+ "bytes": 3453662478,
+ "objects": [
+  {
+   "path": "eval/eval-00000.parquet",
+   "bytes": 131977578,
+   "sha256": "8506d7edb65e998126598f99df12d352cc3436c464363ce33be864b5beca5b7f",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00000.parquet",
+   "version_id": "6b35a294-4752-4d6e-8a6c-b78432cea9c3",
+   "etag": "2e7e937ae28741fc5c85025beb4c0ad8"
+  },
+  {
+   "path": "eval/eval-00001.parquet",
+   "bytes": 131818038,
+   "sha256": "72a76bb0ac7f36275670590436f3fc063646b9c865dd86b6dc7102fcfb0a92b5",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00001.parquet",
+   "version_id": "16cb96b1-2c8e-498d-9212-c43a904eb80d",
+   "etag": "71ec4170a8f05589c4ce30698b0c1243"
+  },
+  {
+   "path": "eval/eval-00002.parquet",
+   "bytes": 132010341,
+   "sha256": "846f07d7570e9eeefe91c033d281d0e22874662dac2bedd76bbca83bc689b0fd",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00002.parquet",
+   "version_id": "dd3fbfa3-3852-454a-9d23-08ffa8b494c5",
+   "etag": "25e6ee785c8c80cef27f257b4f77245f"
+  },
+  {
+   "path": "eval/eval-00003.parquet",
+   "bytes": 133234285,
+   "sha256": "16a50f6e2284855be23255937d8f0be58b3f95ffed17b0599626389146f13ca6",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00003.parquet",
+   "version_id": "1e986b9b-76c3-48a5-a4af-19a66525d345",
+   "etag": "25a9a47343469b1fee0c60ee884b99b4"
+  },
+  {
+   "path": "eval/eval-00004.parquet",
+   "bytes": 132640140,
+   "sha256": "6290893bf910e102bdc91e91bef2e7c903aeb86b13efcee690ca732babcaf24f",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00004.parquet",
+   "version_id": "522bb75a-24d8-4489-97ac-713a0a56538f",
+   "etag": "53b3725b653ef991835f14701c766a8f"
+  },
+  {
+   "path": "eval/eval-00005.parquet",
+   "bytes": 133003998,
+   "sha256": "5379a1dfdf13a2f6067ee3231950fc67b4d26434dee136ac7e0834eb72f951a0",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00005.parquet",
+   "version_id": "386816aa-a4d0-4acd-9569-5f8352d2d5e7",
+   "etag": "07dd0ec85a02a67562cfa90b2c4c4ead"
+  },
+  {
+   "path": "eval/eval-00006.parquet",
+   "bytes": 131699996,
+   "sha256": "0a0e2e23b15e384efd7f003e6e9fcafd557215ddda00a00312f8f3c460aed427",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00006.parquet",
+   "version_id": "57b6550e-220e-477f-9a31-e8592ff982ee",
+   "etag": "a44ab500ee8f063df14a8b01a651844d"
+  },
+  {
+   "path": "eval/eval-00007.parquet",
+   "bytes": 29935160,
+   "sha256": "19f7e578cf13583cd01a9a0fccac299b1259efec30e649174a1ea9e56f5e4621",
+   "key": "datasets/kitti/v001/parquet/eval/eval-00007.parquet",
+   "version_id": "5a55db9d-676a-48b0-b409-63c87149bc09",
+   "etag": "602edade387fc887310548ec8c6831f6"
+  },
+  {
+   "path": "newsite/newsite-00000.parquet",
+   "bytes": 134090119,
+   "sha256": "91de85717ac8114b1eeb736a7fc954f6e9eaa2b4d0b9333d46f71b25acd13b4a",
+   "key": "datasets/kitti/v001/parquet/newsite/newsite-00000.parquet",
+   "version_id": "01e9f5bb-70aa-4403-99b5-167d0573987e",
+   "etag": "a2430910a7298d4114e8d402a3e568ed"
+  },
+  {
+   "path": "newsite/newsite-00001.parquet",
+   "bytes": 134087983,
+   "sha256": "7469abed3e6601edafb51f2d38f7a95be382e180070630393a22c4dc7ac5db10",
+   "key": "datasets/kitti/v001/parquet/newsite/newsite-00001.parquet",
+   "version_id": "6260ae6b-f625-403b-8c26-9a42ae6a5451",
+   "etag": "58accbeda8cb3307df195cd360f2a646"
+  },
+  {
+   "path": "newsite/newsite-00002.parquet",
+   "bytes": 132942582,
+   "sha256": "989fa5ccdef6f0576135297a7658ce2b32ad148c242690a6bbdfc9c409b15d51",
+   "key": "datasets/kitti/v001/parquet/newsite/newsite-00002.parquet",
+   "version_id": "dae2a8af-10b7-4f76-97bf-ed9741c72bc3",
+   "etag": "982d158336cf6a39144452066c3f9807"
+  },
+  {
+   "path": "newsite/newsite-00003.parquet",
+   "bytes": 104596841,
+   "sha256": "d1413d616d53f3f6d92cd9ec46927c1b7339a21dcf7a731e62ae950bc862f365",
+   "key": "datasets/kitti/v001/parquet/newsite/newsite-00003.parquet",
+   "version_id": "e479bfd0-bdf8-4f98-9a92-02c90ea4a96d",
+   "etag": "2a3fed7d454b68d969f1c8fe43eace92"
+  },
+  {
+   "path": "train/train-00000.parquet",
+   "bytes": 133290498,
+   "sha256": "611242b2f2b48a39fa8837d3b4944b5d1caa34b0e59b23c101f35bdcb4304e0a",
+   "key": "datasets/kitti/v001/parquet/train/train-00000.parquet",
+   "version_id": "d9d07c87-52cc-4e82-bafa-982a44927953",
+   "etag": "2c157e7b1f87ab7709453c8e153b525f"
+  },
+  {
+   "path": "train/train-00001.parquet",
+   "bytes": 133875518,
+   "sha256": "37ffddd2cd3496d1b151b37fe91a6ce4c33e854c179886ca40f7e1eb502c8889",
+   "key": "datasets/kitti/v001/parquet/train/train-00001.parquet",
+   "version_id": "b061c697-447b-4620-8cba-1f40a78dfde1",
+   "etag": "cd6b0f5b51764c69e27cae54e90c17eb"
+  },
+  {
+   "path": "train/train-00002.parquet",
+   "bytes": 132265764,
+   "sha256": "8d8b9a821e5850e12bb465c545e01dae94daed9e9c650aea27ef1893f54fa5bd",
+   "key": "datasets/kitti/v001/parquet/train/train-00002.parquet",
+   "version_id": "81591d49-df7d-4af4-beaf-59e1d16b5b64",
+   "etag": "f5b781fcffddf3085cd2de114febb6e3"
+  },
+  {
+   "path": "train/train-00003.parquet",
+   "bytes": 133688244,
+   "sha256": "7371712b1538b0b07ff56f4ebee0c8625cd02d06de3b88dcf60b669c1f6e9dcf",
+   "key": "datasets/kitti/v001/parquet/train/train-00003.parquet",
+   "version_id": "98c9e446-7be9-4601-8b5f-5e7b99e2b7b2",
+   "etag": "22bd6a539e8cf0936798c37270211613"
+  },
+  {
+   "path": "train/train-00004.parquet",
+   "bytes": 132861158,
+   "sha256": "5e532d2cada7a7c19f42862b842f6ac38775709528a0888b49b24dc50792c8b7",
+   "key": "datasets/kitti/v001/parquet/train/train-00004.parquet",
+   "version_id": "1e0ac159-8574-4116-9b3d-5738b1f6cb3e",
+   "etag": "2e0ccd671b56d6284bbcbe30c0c3878b"
+  },
+  {
+   "path": "train/train-00005.parquet",
+   "bytes": 132759812,
+   "sha256": "0a064ec7944c150884a39fe4b19571775844161df1e40c44f471ae05dfa95ab9",
+   "key": "datasets/kitti/v001/parquet/train/train-00005.parquet",
+   "version_id": "4c2a4585-b095-420b-9c4c-980610049712",
+   "etag": "008493b7f1a25335453835a355d6bcde"
+  },
+  {
+   "path": "train/train-00006.parquet",
+   "bytes": 132744528,
+   "sha256": "95f5223a8e785112cb64b53c178c2bd5e512f840c6d71b4ba2ac0db25be0a5db",
+   "key": "datasets/kitti/v001/parquet/train/train-00006.parquet",
+   "version_id": "bf031262-b983-49ae-b68b-f825d703d58d",
+   "etag": "c395729469807a89eda079dc223f1d0f"
+  },
+  {
+   "path": "train/train-00007.parquet",
+   "bytes": 132305841,
+   "sha256": "9a1f708015f5ffaa22d9f7618a3828f54b70f4f2f5f70ed14c80e2786a1af82e",
+   "key": "datasets/kitti/v001/parquet/train/train-00007.parquet",
+   "version_id": "b934a791-6535-455b-8d70-56e8dc866fac",
+   "etag": "2c6381d6ae5d05d47a4c09d1bb4b8671"
+  },
+  {
+   "path": "train/train-00008.parquet",
+   "bytes": 132904280,
+   "sha256": "a13984e59389ba77b3e1d9ff9041f521aba63ad47bfd4afd4d4624bc82fc295c",
+   "key": "datasets/kitti/v001/parquet/train/train-00008.parquet",
+   "version_id": "78872737-4145-4e5c-a067-b18bb36a69a2",
+   "etag": "34b42943a4c711be6f09c91a1792115a"
+  },
+  {
+   "path": "train/train-00009.parquet",
+   "bytes": 131615360,
+   "sha256": "594231dbc11d72ce216b9450c9f147650c788cef19eed2aaab1d7cdf48ecac32",
+   "key": "datasets/kitti/v001/parquet/train/train-00009.parquet",
+   "version_id": "6463342e-0ba7-44ee-8572-04ad4c9d64c1",
+   "etag": "2bfc48c407f3850cfea93373d7fab5ad"
+  },
+  {
+   "path": "train/train-00010.parquet",
+   "bytes": 131384213,
+   "sha256": "80b88db7a60dd92535a6c8d9bec6de6a4b00432b3a5f3450e1d23f1e2ad7f9fc",
+   "key": "datasets/kitti/v001/parquet/train/train-00010.parquet",
+   "version_id": "a9f20714-bf2c-4a9e-a4df-39c4d1deb2da",
+   "etag": "9ffe176fa7ef2f9610fa9f27c862677e"
+  },
+  {
+   "path": "train/train-00011.parquet",
+   "bytes": 133960900,
+   "sha256": "0864e54dba36eaf69e7cdfcff328617beaed6a24b881001d55d732517d15aac1",
+   "key": "datasets/kitti/v001/parquet/train/train-00011.parquet",
+   "version_id": "eb792768-64cf-4ca4-9572-add5f808bd1d",
+   "etag": "0fc83ed75b63ecb2ee7c5a561e6be078"
+  },
+  {
+   "path": "train/train-00012.parquet",
+   "bytes": 131921760,
+   "sha256": "9a98e071b0c181f466ff80c65ecf94b7da37118b939d06dc4c631d769621e543",
+   "key": "datasets/kitti/v001/parquet/train/train-00012.parquet",
+   "version_id": "dc4a350c-2b60-4d52-9bb0-34a3d82b34e0",
+   "etag": "61fd31120eba018f68624ee66bb4f7dd"
+  },
+  {
+   "path": "train/train-00013.parquet",
+   "bytes": 131690837,
+   "sha256": "50e4f2094b9a406cd3dc463c5a7c2b57902e1ab7f9ec89c4d029a057c7ce30d4",
+   "key": "datasets/kitti/v001/parquet/train/train-00013.parquet",
+   "version_id": "0324cce5-2959-41b9-8337-406f45ef187f",
+   "etag": "397e94f7c0edf407c747a45bb3a5cf37"
+  },
+  {
+   "path": "train/train-00014.parquet",
+   "bytes": 132233737,
+   "sha256": "e8633fd1340bbe5101b5cc9ef95c10c75bb55c0dea9ee57e277920c3b8f44f05",
+   "key": "datasets/kitti/v001/parquet/train/train-00014.parquet",
+   "version_id": "93d21536-0a9d-446a-9624-614a288b2eab",
+   "etag": "7b3eb2aaba51921de08a17ff0798a178"
+  },
+  {
+   "path": "train/train-00015.parquet",
+   "bytes": 2122967,
+   "sha256": "065301cbcacf9022998a220d104e1dabd3198f3db563d66fc30a3c2d878570a4",
+   "key": "datasets/kitti/v001/parquet/train/train-00015.parquet",
+   "version_id": "dfcf87a4-4b0b-4c48-a1a5-08954a10d327",
+   "etag": "a5baca07497e21bf59b12df393f0f53c"
+  },
+  {
+   "path": "manifest.parquet",
+   "key": "datasets/kitti/v001/parquet/manifest.parquet",
+   "version_id": "15816234-349f-4aaa-aef3-a23f46ed9a19",
+   "etag": "ad7586d9ff1b77408afc224b33d53fb8"
+  }
+ ],
+ "manifest": {
+  "path": "manifest.json",
+  "key": "datasets/kitti/v001/parquet/manifest.json",
+  "version_id": "6b38f779-1e41-4d76-abaf-5fca26b7381c",
+  "etag": "5a344442baeda0195f499ea42661e660"
+ },
+ "seconds": 6.102
+}

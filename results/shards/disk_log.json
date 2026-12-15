@@ -1,0 +1,24 @@
+{
+ "entries": [
+  {
+   "phase": "after pack v001",
+   "work_dir_bytes": 9603103687,
+   "minio_data_bytes": 710877
+  },
+  {
+   "phase": "after upload v001 (local + MinIO copies)",
+   "work_dir_bytes": 9603103687,
+   "minio_data_bytes": 9605038228
+  },
+  {
+   "phase": "after deleting the MinIO copies",
+   "work_dir_bytes": 9603103687,
+   "minio_data_bytes": 9604591764
+  },
+  {
+   "phase": "after migrate to v002",
+   "work_dir_bytes": 19206690338,
+   "minio_data_bytes": 234061
+  }
+ ]
+}

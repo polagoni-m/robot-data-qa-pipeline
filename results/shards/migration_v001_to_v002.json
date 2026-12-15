@@ -1,0 +1,121 @@
+{
+ "kitti/wds": {
+  "mode": "4 worker processes",
+  "run": {
+   "source_shards": 28,
+   "migrated_now": 28,
+   "reused": 0,
+   "samples": 1285,
+   "bytes_out": 3461724160,
+   "content_digest": "4d422ce9afe41ca7ed09d7604022c58bebf39908507b44a6e06096a5f09f0b28",
+   "seconds": 25.524,
+   "MB_per_s_out": 129.3,
+   "samples_per_s": 50.3
+  },
+  "verify_v002": {
+   "exit_code": 0,
+   "shards_read": 28,
+   "seconds": 4.795
+  }
+ },
+ "kitti/parquet": {
+  "mode": "4 worker processes",
+  "run": {
+   "source_shards": 28,
+   "migrated_now": 28,
+   "reused": 0,
+   "samples": 1285,
+   "bytes_out": 3453686869,
+   "content_digest": "98259f788e1c037e6ae759e671918aa0c3b8d22ae57ee15a3f8cd3542c09ff70",
+   "seconds": 23.805,
+   "MB_per_s_out": 138.4,
+   "samples_per_s": 54.0
+  },
+  "verify_v002": {
+   "exit_code": 0,
+   "shards_read": 28,
+   "seconds": 4.653
+  }
+ },
+ "lerobot/wds": {
+  "mode": "serial, crash after 3 shards then resume",
+  "crash": {
+   "crashed": "simulated crash in the middle of train/train-00001.tar",
+   "seconds_before_crash": 17.89,
+   "checkpointed_shards": 3,
+   "partial_tmp_files": [
+    "train/train-00001.tar.tmp"
+   ]
+  },
+  "resume": {
+   "source_shards": 14,
+   "migrated_now": 11,
+   "reused": 3,
+   "samples": 56737,
+   "bytes_out": 1508136960,
+   "content_digest": "8c8471c4a9ca83b2494ba62113ac72fe123ec246f86f4618a98f4e9b7fa2f529",
+   "seconds": 68.867,
+   "MB_per_s_out": 20.9,
+   "samples_per_s": 823.9
+  },
+  "rerun": {
+   "source_shards": 14,
+   "migrated_now": 0,
+   "reused": 14,
+   "samples": 56737,
+   "bytes_out": 1508136960,
+   "content_digest": "8c8471c4a9ca83b2494ba62113ac72fe123ec246f86f4618a98f4e9b7fa2f529",
+   "seconds": 0.027
+  },
+  "verify_v002": {
+   "exit_code": 0,
+   "shards_read": 14,
+   "seconds": 18.16
+  }
+ },
+ "lerobot/parquet": {
+  "mode": "4 worker processes",
+  "run": {
+   "source_shards": 10,
+   "migrated_now": 10,
+   "reused": 0,
+   "samples": 56737,
+   "bytes_out": 1179790552,
+   "content_digest": "570ddcbf22f7ec1b27bf32461094df47f2e6c0bf696afd1d1694041a8d2ad22a",
+   "seconds": 21.868,
+   "MB_per_s_out": 51.5,
+   "samples_per_s": 2594.5
+  },
+  "verify_v002": {
+   "exit_code": 0,
+   "shards_read": 10,
+   "seconds": 1.621
+  }
+ },
+ "compat/kitti": {
+  "samples": 1285,
+  "v2_as_v1_identical_to_v1": 1285,
+  "v1_reader_parsed": 1285,
+  "seconds": 25.02
+ },
+ "compat/lerobot": {
+  "samples": 56737,
+  "v2_as_v1_identical_to_v1": 56737,
+  "v1_reader_parsed": 56737,
+  "seconds": 41.44
+ },
+ "resume_equivalence/lerobot/wds": {
+  "clean_serial_run": {
+   "source_shards": 14,
+   "migrated_now": 14,
+   "reused": 0,
+   "samples": 56737,
+   "bytes_out": 1508136960,
+   "content_digest": "8c8471c4a9ca83b2494ba62113ac72fe123ec246f86f4618a98f4e9b7fa2f529",
+   "seconds": 77.309,
+   "MB_per_s_out": 18.6,
+   "samples_per_s": 733.9
+  },
+  "manifest_bytes_identical": true
+ }
+}

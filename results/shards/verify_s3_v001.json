@@ -1,0 +1,34 @@
+{
+ "kitti/wds": {
+  "exit_code": 0,
+  "shards_read": 28,
+  "bytes_read": 3461724160,
+  "seconds": 6.49,
+  "failed_checks": [],
+  "MB_per_s": 508.7
+ },
+ "kitti/parquet": {
+  "exit_code": 0,
+  "shards_read": 28,
+  "bytes_read": 3453662478,
+  "seconds": 8.29,
+  "failed_checks": [],
+  "MB_per_s": 397.3
+ },
+ "lerobot/wds": {
+  "exit_code": 0,
+  "shards_read": 14,
+  "bytes_read": 1508136960,
+  "seconds": 7.946,
+  "failed_checks": [],
+  "MB_per_s": 181.0
+ },
+ "lerobot/parquet": {
+  "exit_code": 0,
+  "shards_read": 10,
+  "bytes_read": 1179420345,
+  "seconds": 2.147,
+  "failed_checks": [],
+  "MB_per_s": 523.9
+ }
+}

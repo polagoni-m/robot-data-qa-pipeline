@@ -1,0 +1,173 @@
+{
+ "kitti": {
+  "seconds_one_pass_both_formats": 64.19,
+  "target_shard_mb": 128.0,
+  "variants": {
+   "wds": {
+    "samples": 1285,
+    "shards": 28,
+    "bytes": 3461724160,
+    "shard_mb_min": 4.58,
+    "shard_mb_median": 126.55,
+    "shard_mb_max": 127.92,
+    "content_digest": "20f4ee6051a27278f6986b8e9cf613c7589e162375cf57389d82c4ea6a667d9f",
+    "splits": {
+     "eval": {
+      "num_samples": 355,
+      "num_shards": 8,
+      "num_groups": 2,
+      "bytes": 958361600
+     },
+     "newsite": {
+      "num_samples": 195,
+      "num_shards": 4,
+      "num_groups": 1,
+      "bytes": 506808320
+     },
+     "train": {
+      "num_samples": 735,
+      "num_shards": 16,
+      "num_groups": 4,
+      "bytes": 1996554240
+     }
+    }
+   },
+   "parquet": {
+    "samples": 1285,
+    "shards": 28,
+    "bytes": 3453662478,
+    "shard_mb_min": 2.02,
+    "shard_mb_median": 126.5,
+    "shard_mb_max": 127.88,
+    "content_digest": "633d50f11c530c632fe6d6e0e3111ef3c4198d93a04f339a73da03269da1a17a",
+    "splits": {
+     "eval": {
+      "num_samples": 355,
+      "num_shards": 8,
+      "num_groups": 2,
+      "bytes": 956319536
+     },
+     "newsite": {
+      "num_samples": 195,
+      "num_shards": 4,
+      "num_groups": 1,
+      "bytes": 505717525
+     },
+     "train": {
+      "num_samples": 735,
+      "num_shards": 16,
+      "num_groups": 4,
+      "bytes": 1991625417
+     }
+    }
+   }
+  },
+  "lineage_summary": {
+   "code_commit": "bce65be59c8b1b4e7c9d068054c6ad2e278a27bf",
+   "code_dirty": false,
+   "dvc": {
+    "data/autolabels/autolabels.json": {
+     "dvc_lock_md5": "38241265289691ce5e8f18a57c1d0de4",
+     "read_md5": "38241265289691ce5e8f18a57c1d0de4",
+     "match": true
+    }
+   },
+   "frames_without_lidar": {
+    "2011_09_26_drive_0009_sync": 2,
+    "2011_09_26_drive_0017_sync": 0,
+    "2011_09_26_drive_0023_sync": 0,
+    "2011_09_26_drive_0093_sync": 0,
+    "2011_09_26_drive_0014_sync": 0,
+    "2011_09_26_drive_0039_sync": 0,
+    "2011_09_26_drive_0032_sync": 0
+   },
+   "qc_failed_frames": {
+    "2011_09_26_drive_0009_sync": 2,
+    "2011_09_26_drive_0017_sync": 0,
+    "2011_09_26_drive_0023_sync": 0,
+    "2011_09_26_drive_0093_sync": 0,
+    "2011_09_26_drive_0014_sync": 0,
+    "2011_09_26_drive_0039_sync": 0,
+    "2011_09_26_drive_0032_sync": 0
+   }
+  }
+ },
+ "lerobot": {
+  "seconds_one_pass_both_formats": 167.38,
+  "target_shard_mb": 128.0,
+  "variants": {
+   "wds": {
+    "samples": 56737,
+    "shards": 14,
+    "bytes": 1508136960,
+    "shard_mb_min": 2.44,
+    "shard_mb_median": 127.99,
+    "shard_mb_max": 128.01,
+    "content_digest": "0303cbbdd2c18410edca8c2eab754297aa5fce59555e81ce3f7c2523a8e657c3",
+    "splits": {
+     "test": {
+      "num_samples": 5162,
+      "num_shards": 2,
+      "num_groups": 72,
+      "bytes": 136785920
+     },
+     "train": {
+      "num_samples": 46059,
+      "num_shards": 10,
+      "num_groups": 622,
+      "bytes": 1225216000
+     },
+     "val": {
+      "num_samples": 5516,
+      "num_shards": 2,
+      "num_groups": 73,
+      "bytes": 146135040
+     }
+    }
+   },
+   "parquet": {
+    "samples": 56737,
+    "shards": 10,
+    "bytes": 1179420345,
+    "shard_mb_min": 52.15,
+    "shard_mb_median": 123.11,
+    "shard_mb_max": 123.15,
+    "content_digest": "3b711d072c82c66bdd42a91b24878939344623de0b96e52a12da10edc6390426",
+    "splits": {
+     "test": {
+      "num_samples": 5162,
+      "num_shards": 1,
+      "num_groups": 72,
+      "bytes": 106886624
+     },
+     "train": {
+      "num_samples": 46059,
+      "num_shards": 8,
+      "num_groups": 622,
+      "bytes": 958363591
+     },
+     "val": {
+      "num_samples": 5516,
+      "num_shards": 1,
+      "num_groups": 73,
+      "bytes": 114170130
+     }
+    }
+   }
+  },
+  "lineage_summary": {
+   "code_commit": "bce65be59c8b1b4e7c9d068054c6ad2e278a27bf",
+   "code_dirty": false,
+   "episodes": 767,
+   "episodes_per_split": {
+    "test": 72,
+    "train": 622,
+    "val": 73
+   },
+   "frames_without_image": {
+    "front": 0,
+    "wrist": 1
+   }
+  }
+ }
+}

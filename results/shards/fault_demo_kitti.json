@@ -1,0 +1,555 @@
+{
+ "data": "KITTI, first 12 frames of each of the 7 drives (84 samples, 16 WebDataset shards, target 16 MB)",
+ "rows": [
+  {
+   "format": "wds",
+   "fault": "none",
+   "shard": null,
+   "exit_code": 0,
+   "failed_checks": [],
+   "seconds": 0.192
+  },
+  {
+   "format": "wds",
+   "fault": "flip_bytes",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.186,
+   "detail": "sha256 f8f58697aa7e6fac..., manifest 4949a070069cc9a5...",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "flip_bytes",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.187,
+   "detail": "sha256 cb2116fbbf032712..., manifest 4949a070069cc9a5...",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "flip_bytes",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.19,
+   "detail": "sha256 68074fbce98a6c00..., manifest 4949a070069cc9a5...",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "truncate",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.179,
+   "detail": "7946240 bytes, manifest says 15892480 (truncated)",
+   "inject": {
+    "bytes_removed": 7946240
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "truncate",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.179,
+   "detail": "7946240 bytes, manifest says 15892480 (truncated)",
+   "inject": {
+    "bytes_removed": 7946240
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "truncate",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.181,
+   "detail": "7946240 bytes, manifest says 15892480 (truncated)",
+   "inject": {
+    "bytes_removed": 7946240
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "drop",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.172,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "drop",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.172,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "drop",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.172,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_sample",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.188,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_sample",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.188,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_sample",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.188,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_shard",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.197,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "copy": "train/train-dup.tar"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_shard",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.198,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "copy": "train/train-dup.tar"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "duplicate_shard",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.196,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.tar",
+   "inject": {
+    "copy": "train/train-dup.tar"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "leak_split",
+   "seed": 0,
+   "shard": "train/train-00000.tar",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.196,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.tar",
+   "inject": {
+    "copy": "eval/eval-dup.tar"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "leak_split",
+   "seed": 1,
+   "shard": "train/train-00000.tar",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.199,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.tar",
+   "inject": {
+    "copy": "eval/eval-dup.tar"
+   }
+  },
+  {
+   "format": "wds",
+   "fault": "leak_split",
+   "seed": 2,
+   "shard": "train/train-00000.tar",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.199,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.tar",
+   "inject": {
+    "copy": "eval/eval-dup.tar"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "none",
+   "shard": null,
+   "exit_code": 0,
+   "failed_checks": [],
+   "seconds": 0.141
+  },
+  {
+   "format": "parquet",
+   "fault": "flip_bytes",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.143,
+   "detail": "sha256 5b4a9c9740edd46c..., manifest 248e9987b3bd43d9...",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "flip_bytes",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.144,
+   "detail": "sha256 074687ec6d459956..., manifest 248e9987b3bd43d9...",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "flip_bytes",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 16,
+   "failed_checks": [
+    "checksum_mismatch"
+   ],
+   "seconds": 0.153,
+   "detail": "sha256 e8228e725d20a215..., manifest 248e9987b3bd43d9...",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "truncate",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.146,
+   "detail": "7927048 bytes, manifest says 15854096 (truncated)",
+   "inject": {
+    "bytes_removed": 7927048
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "truncate",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.139,
+   "detail": "7927048 bytes, manifest says 15854096 (truncated)",
+   "inject": {
+    "bytes_removed": 7927048
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "truncate",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 88,
+   "failed_checks": [
+    "checksum_mismatch",
+    "size_mismatch",
+    "unreadable_or_count_mismatch"
+   ],
+   "seconds": 0.138,
+   "detail": "7927048 bytes, manifest says 15854096 (truncated)",
+   "inject": {
+    "bytes_removed": 7927048
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "drop",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.134,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "drop",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.132,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "drop",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 4,
+   "failed_checks": [
+    "missing"
+   ],
+   "seconds": 0.133,
+   "detail": "listed in the manifest but not found",
+   "inject": {}
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_sample",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.145,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_sample",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.147,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_sample",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.144,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "duplicated_key": "kitti/2011_09_26_drive_0009_sync/0000000000"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_shard",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.154,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "copy": "train/train-dup.parquet"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_shard",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.153,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "copy": "train/train-dup.parquet"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "duplicate_shard",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 32,
+   "failed_checks": [
+    "duplicate_key"
+   ],
+   "seconds": 0.153,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in train/train-00000.parquet",
+   "inject": {
+    "copy": "train/train-dup.parquet"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "leak_split",
+   "seed": 0,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.154,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.parquet",
+   "inject": {
+    "copy": "eval/eval-dup.parquet"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "leak_split",
+   "seed": 1,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.151,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.parquet",
+   "inject": {
+    "copy": "eval/eval-dup.parquet"
+   }
+  },
+  {
+   "format": "parquet",
+   "fault": "leak_split",
+   "seed": 2,
+   "shard": "train/train-00000.parquet",
+   "exit_code": 160,
+   "failed_checks": [
+    "duplicate_key",
+    "split_leakage"
+   ],
+   "seconds": 0.153,
+   "detail": "key kitti/2011_09_26_drive_0009_sync/0000000000 already in eval/eval-dup.parquet",
+   "inject": {
+    "copy": "eval/eval-dup.parquet"
+   }
+  }
+ ]
+}

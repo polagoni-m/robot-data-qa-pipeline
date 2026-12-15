@@ -1,0 +1,34 @@
+{
+ "kitti/wds": {
+  "location": "s3://rdqa-shards/datasets/kitti/v001/wds",
+  "seconds": 6.803,
+  "bytes": 3461724160,
+  "MB_per_s": 485.3,
+  "bucket_versioning": "Enabled",
+  "objects": 30
+ },
+ "kitti/parquet": {
+  "location": "s3://rdqa-shards/datasets/kitti/v001/parquet",
+  "seconds": 6.102,
+  "bytes": 3453662478,
+  "MB_per_s": 539.8,
+  "bucket_versioning": "Enabled",
+  "objects": 30
+ },
+ "lerobot/wds": {
+  "location": "s3://rdqa-shards/datasets/lerobot/v001/wds",
+  "seconds": 2.651,
+  "bytes": 1508136960,
+  "MB_per_s": 542.5,
+  "bucket_versioning": "Enabled",
+  "objects": 16
+ },
+ "lerobot/parquet": {
+  "location": "s3://rdqa-shards/datasets/lerobot/v001/parquet",
+  "seconds": 2.058,
+  "bytes": 1179420345,
+  "MB_per_s": 546.5,
+  "bucket_versioning": "Enabled",
+  "objects": 12
+ }
+}

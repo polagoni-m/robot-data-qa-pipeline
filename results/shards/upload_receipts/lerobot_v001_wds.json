@@ -1,0 +1,137 @@
+{
+ "location": "s3://rdqa-shards/datasets/lerobot/v001/wds",
+ "bucket": "rdqa-shards",
+ "bucket_versioning": "Enabled",
+ "dataset": "lerobot",
+ "dataset_version": "v001",
+ "format": "wds",
+ "content_digest": "0303cbbdd2c18410edca8c2eab754297aa5fce59555e81ce3f7c2523a8e657c3",
+ "bytes": 1508136960,
+ "objects": [
+  {
+   "path": "test/test-00000.tar",
+   "bytes": 134225920,
+   "sha256": "c0386caa9c7758e8c0fa820ed40f535e677ad78707479489e20c8a742eaf97c3",
+   "key": "datasets/lerobot/v001/wds/test/test-00000.tar",
+   "version_id": "78039bcb-c814-4139-840b-b4a1cc208324",
+   "etag": "12f273ced59bdddb029366047555c716"
+  },
+  {
+   "path": "test/test-00001.tar",
+   "bytes": 2560000,
+   "sha256": "dc658c4488372cd349e52eba5473c14c4bb67fd4d4f467a032c2dcc45976693a",
+   "key": "datasets/lerobot/v001/wds/test/test-00001.tar",
+   "version_id": "24b59014-4f5e-4f6f-986e-5ce8bb8b419b",
+   "etag": "635c0c6dad9fa69d2ac2872b69924824"
+  },
+  {
+   "path": "train/train-00000.tar",
+   "bytes": 134215680,
+   "sha256": "47db024ff3004fcfc3dd108505f9e5dbd676e1434b645c391b031cae6b8d46bf",
+   "key": "datasets/lerobot/v001/wds/train/train-00000.tar",
+   "version_id": "92b6180f-f775-43a3-996b-5269ecf60420",
+   "etag": "ad4a57b4f0ec8943b5f1ae510cf10d8d"
+  },
+  {
+   "path": "train/train-00001.tar",
+   "bytes": 134215680,
+   "sha256": "9f457f93f9f34c9891cc93cc2f971aa6215b3767c30f1dbc096e260e4cfd2fc8",
+   "key": "datasets/lerobot/v001/wds/train/train-00001.tar",
+   "version_id": "87b15960-75c9-4363-9802-4c85d479c17d",
+   "etag": "14432d5926e3c6ba71b9ce78aacaac7d"
+  },
+  {
+   "path": "train/train-00002.tar",
+   "bytes": 134195200,
+   "sha256": "45a6a182d5c827843c5be3504604b1b7b39ad7948a989b8e16da291c4bd8369f",
+   "key": "datasets/lerobot/v001/wds/train/train-00002.tar",
+   "version_id": "5c28d4b9-e8b3-4db7-a9cc-75fa35d991c9",
+   "etag": "b10dfea674cb25dbe5c98537b395f4fb"
+  },
+  {
+   "path": "train/train-00003.tar",
+   "bytes": 134215680,
+   "sha256": "e1ff687c4cd5ddabe84e4be09701e4f8fd0b5f4cab6761e76e22e99a299e09b3",
+   "key": "datasets/lerobot/v001/wds/train/train-00003.tar",
+   "version_id": "5bc1ac6e-3445-4a66-90c7-343c02f020bb",
+   "etag": "aa818ecca0fe0b67cff2dfe16f14f439"
+  },
+  {
+   "path": "train/train-00004.tar",
+   "bytes": 134205440,
+   "sha256": "d0465c8709a766dc985cee112f5086c9c2b49fb5083195a95ce1a1627b1bff21",
+   "key": "datasets/lerobot/v001/wds/train/train-00004.tar",
+   "version_id": "6871f5e4-947f-44ee-89d2-dcd365833d9c",
+   "etag": "79d18291d04fc8655a0d86e667752da0"
+  },
+  {
+   "path": "train/train-00005.tar",
+   "bytes": 134225920,
+   "sha256": "7bcea38097e5715a450c42cc056091440d84651373a443a385e7a0a93c081a9a",
+   "key": "datasets/lerobot/v001/wds/train/train-00005.tar",
+   "version_id": "974bd98c-f4f1-472d-99e9-e33c4cb20563",
+   "etag": "de1dcd959d61be9af8a90934047a7faa"
+  },
+  {
+   "path": "train/train-00006.tar",
+   "bytes": 134215680,
+   "sha256": "11b8f12f84be7b8d6da79b0d96eb1d3c60090eaab1e8007892e1be2c75d9429c",
+   "key": "datasets/lerobot/v001/wds/train/train-00006.tar",
+   "version_id": "8c08a5f5-786c-4944-ac34-5a71fba0bb61",
+   "etag": "6701e3cc432abed00d33ac78023c1b14"
+  },
+  {
+   "path": "train/train-00007.tar",
+   "bytes": 134205440,
+   "sha256": "876b75fc9b83ab8d2e6f6a3ccd033ddbbbeb023b60fdaf5bf19ac1b828b8469b",
+   "key": "datasets/lerobot/v001/wds/train/train-00007.tar",
+   "version_id": "b6324f64-30ca-470f-9834-28390e13c3da",
+   "etag": "a4b45f8037ace2846333e60a3508ded3"
+  },
+  {
+   "path": "train/train-00008.tar",
+   "bytes": 134205440,
+   "sha256": "91e81c5f2ba292e977049e972f2794ec1ad0efb354815c9c99acfea7dca2ec4f",
+   "key": "datasets/lerobot/v001/wds/train/train-00008.tar",
+   "version_id": "71fc3df1-f7c6-4013-8174-25af99554573",
+   "etag": "e853d2bcb65da5e4329521652a7e109e"
+  },
+  {
+   "path": "train/train-00009.tar",
+   "bytes": 17315840,
+   "sha256": "f667247b83f68ad33f427e44dd74a747c8513a0c4bc32bfae88f3a97eac86d21",
+   "key": "datasets/lerobot/v001/wds/train/train-00009.tar",
+   "version_id": "258c11ca-3f17-4ca3-a0f8-ea39e40db75d",
+   "etag": "a2efa34b22505bd4f71d2864cb3acf75"
+  },
+  {
+   "path": "val/val-00000.tar",
+   "bytes": 134205440,
+   "sha256": "e4466c12df5a27a36340fb0caf3e8f657ee75d11a8e2c6b1f355ff3c8c0278eb",
+   "key": "datasets/lerobot/v001/wds/val/val-00000.tar",
+   "version_id": "a46f5b2b-2c04-47a8-81c6-515652f30ef2",
+   "etag": "b468b065dc68d78456d53ac4076f3345"
+  },
+  {
+   "path": "val/val-00001.tar",
+   "bytes": 11929600,
+   "sha256": "f10216b572205ff38b1532d854adbf39ed30201d91672c51095a2e1e40adf934",
+   "key": "datasets/lerobot/v001/wds/val/val-00001.tar",
+   "version_id": "e5cfef1a-9a7f-4efd-97c6-3cec662ccd29",
+   "etag": "c6a5581bcfdea9f113ced7ce209eb87f"
+  },
+  {
+   "path": "manifest.parquet",
+   "key": "datasets/lerobot/v001/wds/manifest.parquet",
+   "version_id": "f352235c-c3d6-43bb-824d-47f8c4b75704",
+   "etag": "07dc6a27bdb54c20bc76efe91bb78b4b"
+  }
+ ],
+ "manifest": {
+  "path": "manifest.json",
+  "key": "datasets/lerobot/v001/wds/manifest.json",
+  "version_id": "f4031c04-1ec6-4871-b917-dfd2168033b7",
+  "etag": "8387e8db36cb61bd4d9964ade2e3855e"
+ },
+ "seconds": 2.651
+}
