@@ -17,6 +17,7 @@ step() {
 export CUDA_VISIBLE_DEVICES=""   # CPU only, like the hosted runner
 step lint ruff check src tests scripts
 step unit-tests pytest -q -o addopts="" -p no:cacheprovider
+step shards-smoke bash scripts/ci_shards_smoke.sh
 step gate-smoke python scripts/ci_gate_smoke.py --workdir runs/ci_smoke --out results/ci/gate_smoke.json
 echo "overall: $([ $status -eq 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
 exit $status

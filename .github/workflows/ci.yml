@@ -16,11 +16,13 @@ jobs:
       - name: Install (CPU torch)
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
-          pip install -e ".[ml,dev]"
+          pip install -e ".[ml,dev,shards]"
       - name: Lint
         run: ruff check src tests scripts
-      - name: Unit tests
+      - name: Unit tests (includes the shard packer / verifier / migration / reader tests)
         run: pytest -q
+      - name: Shard CLI smoke (pack, verify, migrate, exit code on a missing shard)
+        run: bash scripts/ci_shards_smoke.sh
 
   gate-smoke:
     needs: lint-test
