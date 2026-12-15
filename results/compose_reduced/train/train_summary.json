@@ -51,7 +51,7 @@
       "frames": 16,
       "train_seconds": 4.1,
       "epochs": 2,
-      "weights": "/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.pt",
+      "weights": "<repo>/runs/compose/data/models/candidate_auto.pt",
       "mlflow_run_id": "fda3d1f1432d4c0fa76dd3cad65e6306"
     }
   }

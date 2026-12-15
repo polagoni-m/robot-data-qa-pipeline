@@ -20,7 +20,7 @@
       "ONNX parity: pass"
     ]
   },
-  "onnx": "/home/mayank/ws/robot-data-qa-pipeline/runs/compose/data/models/candidate_auto.onnx",
+  "onnx": "<repo>/runs/compose/data/models/candidate_auto.onnx",
   "onnx_size_mb": 12.65,
   "parity": {
     "images": 10,

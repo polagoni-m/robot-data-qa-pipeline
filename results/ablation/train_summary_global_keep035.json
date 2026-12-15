@@ -52,7 +52,7 @@
       "frames": 119,
       "train_seconds": 342.9,
       "epochs": 40,
-      "weights": "/home/mayank/ws/robot-data-qa-pipeline/data/models/candidate_auto.pt",
+      "weights": "<repo>/data/models/candidate_auto.pt",
       "mlflow_run_id": "7c616b2771294315ac9dd238830c3213"
     },
     "reviewed": {
@@ -77,7 +77,7 @@
       "frames": 119,
       "train_seconds": 338.2,
       "epochs": 40,
-      "weights": "/home/mayank/ws/robot-data-qa-pipeline/data/models/candidate_reviewed.pt",
+      "weights": "<repo>/data/models/candidate_reviewed.pt",
       "mlflow_run_id": "3cd6af8212db4d67aca49b84981dbaa5"
     }
   }
