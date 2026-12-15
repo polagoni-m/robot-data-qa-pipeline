@@ -95,3 +95,38 @@ drift:
   ks_alpha: 0.01
   shifts: [darken, fog, blur]
   severities: [1, 2, 3, 4, 5]
+
+vfm:
+  # vision foundation model experiments (src/rdqa/vfm); same drive split as above:
+  # train = train_pool of the train drives except dataset.val_drive, val = dataset.val_drive, test = eval drives
+  experiment: rdqa-vfm
+  det:
+    backbone: facebook/dinov2-small     # DINOv2 ViT-S/14, 22M parameters
+    input_hw: [378, 1246]               # 27 x 89 patches of 14 px; KITTI 375 x 1242 is zero-padded, not resized
+    label_set: auto                     # gated candidates train on P12's auto-labels, like the YOLOv8n candidate
+    score_thr: 0.05
+    nms_iou: 0.5
+    max_det: 100
+    probe:                              # frozen backbone, cached patch tokens, 1x1 conv head only
+      epochs: 60
+      batch: 16
+      lr: 0.003
+      eval_every: 3
+    lora:                               # same head + rank-8 LoRA on the q and v projections of all 12 blocks
+      epochs: 24
+      batch: 4
+      lr: 0.0005
+      head_lr: 0.003
+      r: 8
+      alpha: 16
+      targets: [q_proj, v_proj]
+      eval_every: 2
+  sam:
+    model: nielsr/slimsam-50-uniform    # the segmenter P12 auto-labels with; only the mask decoder is trained
+    train_frames: review_queue          # frames P12's hard-sample miner put in the review queue
+    epochs: 16
+    lr: 0.0001
+    box_jitter: 0.05                    # training prompts: each box side moved by up to 5% of the box size
+    ground_margin_m: 0.15               # LiDAR points closer than this to the 3D box bottom are dropped (ground)
+    min_points: 30                      # objects with fewer LiDAR returns inside their box are skipped
+    primary_prompt: tight               # gate metric uses the tight box of the reference mask as the prompt
