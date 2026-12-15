@@ -13,6 +13,11 @@ projects latitude/longitude with a Mercator scale (``oxts_poses_mercator``); tha
 every object in those frames look like it teleported. Dead reckoning drifts slowly but is locally
 smooth, which is what the frame-to-frame label checks need. ``calib_imu_to_velo.txt`` links the IMU
 and the Velodyne.
+
+Dead reckoning is only as good as the OXTS velocity. In drive 0093 that velocity is wrong too (a 7.3 m/s
+sideways ``vl`` around frame 153, a negative ``vf`` around frame 271 while the car drives forward), so
+``load_drive`` accepts a replacement forward / left velocity per frame (``vel_fl``), measured by LiDAR
+scan matching (``lidar_odometry``) for the drives where the OXTS velocity disagrees with the scans.
 """
 
 from __future__ import annotations
@@ -53,14 +58,18 @@ def load_oxts(drive_dir: Path) -> tuple[np.ndarray, np.ndarray]:
     return data, ts - ts[0]
 
 
-def oxts_poses(oxts: np.ndarray, ts: np.ndarray) -> np.ndarray:
-    """[N, 4, 4] IMU-to-world transforms, world = first IMU pose; position by dead reckoning."""
+def oxts_poses(oxts: np.ndarray, ts: np.ndarray, vel_fl: np.ndarray | None = None) -> np.ndarray:
+    """[N, 4, 4] IMU-to-world transforms, world = first IMU pose; position by dead reckoning.
+
+    ``vel_fl``: optional [N, 2] forward / left velocity replacing the OXTS ``vf`` / ``vl``.
+    """
     idx = {k: OXTS_FIELDS.index(k) for k in ("roll", "pitch", "yaw", "vf", "vl", "vu")}
     n = len(oxts)
     R = np.stack([rot_xyz(r, p, y) for r, p, y in oxts[:, [idx["roll"], idx["pitch"], idx["yaw"]]]])
     yaw = oxts[:, idx["yaw"]]
-    v = np.stack([np.cos(yaw) * oxts[:, idx["vf"]] - np.sin(yaw) * oxts[:, idx["vl"]],
-                  np.sin(yaw) * oxts[:, idx["vf"]] + np.cos(yaw) * oxts[:, idx["vl"]],
+    vf, vl = (oxts[:, idx["vf"]], oxts[:, idx["vl"]]) if vel_fl is None else (vel_fl[:, 0], vel_fl[:, 1])
+    v = np.stack([np.cos(yaw) * vf - np.sin(yaw) * vl,
+                  np.sin(yaw) * vf + np.cos(yaw) * vl,
                   oxts[:, idx["vu"]]], axis=1)
     pos = np.zeros((n, 3))
     for k in range(1, n):  # trapezoidal integration
@@ -114,11 +123,11 @@ def wrap_angle(a):
     return (np.asarray(a) + np.pi) % (2 * np.pi) - np.pi
 
 
-def load_drive(kitti_root: Path, oxts_root: Path, drive: str) -> DriveData:
+def load_drive(kitti_root: Path, oxts_root: Path, drive: str, vel_fl: np.ndarray | None = None) -> DriveData:
     date = drive[:10]
     ddir = Path(kitti_root) / date / drive
     oxts, ts = load_oxts(Path(oxts_root) / date / drive)
-    T_w_imu = oxts_poses(oxts, ts)
+    T_w_imu = oxts_poses(oxts, ts, vel_fl)
     T_imu_velo = np.linalg.inv(read_imu_to_velo(Path(kitti_root) / date / "calib_imu_to_velo.txt"))
     T_w_velo = np.einsum("nij,jk->nik", T_w_imu, T_imu_velo)
     ego_yaw = np.arctan2(T_w_velo[:, 1, 0], T_w_velo[:, 0, 0])
@@ -147,7 +156,9 @@ def load_drive(kitti_root: Path, oxts_root: Path, drive: str) -> DriveData:
     return DriveData(drive, labels, ego)
 
 
-def load_drives(kitti_root: Path, oxts_root: Path, drives: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    out = [load_drive(kitti_root, oxts_root, d) for d in drives]
+def load_drives(kitti_root: Path, oxts_root: Path, drives: list[str],
+                vel_overrides: dict[str, np.ndarray] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    vel_overrides = vel_overrides or {}
+    out = [load_drive(kitti_root, oxts_root, d, vel_overrides.get(d)) for d in drives]
     return (pd.concat([o.labels for o in out], ignore_index=True),
             pd.concat([o.ego for o in out], ignore_index=True))

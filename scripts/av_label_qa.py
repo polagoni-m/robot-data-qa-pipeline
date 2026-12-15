@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from rdqa.avqa import balance, checks, inject, labels3d, tagger  # noqa: E402
+from rdqa.avqa import balance, checks, inject, labels3d, lidar_odometry, tagger  # noqa: E402
 from rdqa.config import REPO_ROOT, load_params  # noqa: E402
 from rdqa.ingest import select_kitti  # noqa: E402
 
@@ -106,6 +106,33 @@ def gps_jump_report(kitti_root: Path, oxts_root: Path, drives: list[str]) -> lis
     return rows
 
 
+def ego_velocity_check(kitti_root: Path, oxts_root: Path, drives: list[str], every: int,
+                       max_median_diff: float) -> tuple[dict, dict]:
+    """OXTS velocity vs LiDAR scan matching per drive; LiDAR velocity for the drives that disagree.
+
+    Returns (report per drive, {drive: [N, 2] forward/left IMU velocity} for the replaced drives).
+    """
+    report, overrides = {}, {}
+    for d in drives:
+        ox, ts = labels3d.load_oxts(oxts_root / d[:10] / d)
+        velo_dir = kitti_root / d[:10] / d / "velodyne_points" / "data"
+        T_velo_imu = labels3d.read_imu_to_velo(kitti_root / d[:10] / "calib_imu_to_velo.txt")
+        yaw = ox[:, labels3d.OXTS_FIELDS.index("yaw")]
+        vfl = ox[:, [labels3d.OXTS_FIELDS.index("vf"), labels3d.OXTS_FIELDS.index("vl")]]
+        sv = lidar_odometry.scan_velocities(velo_dir, ts, yaw, every=every, v_guess=vfl)
+        r = lidar_odometry.oxts_vs_lidar(sv, vfl, T_velo_imu)
+        r["every_nth_scan_pair"] = every
+        r["velocity_source"] = "oxts"
+        if r.get("median_abs_diff_mps") is not None and r["median_abs_diff_mps"] > max_median_diff:
+            full = lidar_odometry.scan_velocities(velo_dir, ts, yaw, every=1, v_guess=vfl)
+            overrides[d] = lidar_odometry.imu_velocity_from_scans(full, ts, T_velo_imu)
+            r["velocity_source"] = "lidar_scan_matching"
+            r["scan_pairs_used"] = int((full["inlier_frac"] >= 0.5).sum())
+            r["scan_pairs_total"] = len(full)
+        report[d] = r
+    return report, overrides
+
+
 MAG_BINS = {  # error type -> (edges, unit)
     "size_jump": ([0.0, 0.1, 0.2, 0.3, 0.5], "relative size change"),
     "teleport": ([0.0, 0.5, 1.0, 2.0, 4.0, 8.0], "offset m"),
@@ -130,7 +157,15 @@ def main() -> None:
 
     # ---- 1. tracked 3D labels ------------------------------------------------------------------
     t0 = time.perf_counter()
-    labels, ego = labels3d.load_drives(kitti_root, oxts_root, cfg["drives"])
+    evc = cfg["ego_velocity_check"]
+    vel_report, vel_overrides = ego_velocity_check(kitti_root, oxts_root, cfg["drives"], evc["every_nth_scan_pair"],
+                                                   evc["max_median_abs_diff_mps"])
+    vel_report = {"rule": f"LiDAR velocity replaces OXTS vf/vl when the median |OXTS - LiDAR| over the checked "
+                          f"scan pairs is above {evc['max_median_abs_diff_mps']} m/s", "drives": vel_report}
+    (out / "ego_velocity_check.json").write_text(json.dumps(vel_report, indent=1))
+    timings["ego_velocity_check_s"] = round(time.perf_counter() - t0, 2)
+    t0 = time.perf_counter()
+    labels, ego = labels3d.load_drives(kitti_root, oxts_root, cfg["drives"], vel_overrides)
     timings["load_labels_s"] = round(time.perf_counter() - t0, 2)
     gps = gps_jump_report(kitti_root, oxts_root, cfg["drives"])
     (out / "oxts_gps_jumps.json").write_text(json.dumps(gps, indent=1))
@@ -344,6 +379,8 @@ def main() -> None:
          "## Flags on the clean KITTI labels (`clean_label_flags.csv`)", "",
          balance.md_table(clean_flags.groupby("check").size().rename("rows").to_frame()), "",
          "## OXTS GPS position vs dead reckoning (`oxts_gps_jumps.json`)", "", balance.md_table(pd.DataFrame(gps), index=False), "",
+         "## OXTS velocity vs LiDAR scan matching (`ego_velocity_check.json`)", "", vel_report["rule"] + ".", "",
+         balance.md_table(pd.DataFrame(vel_report["drives"]).T), "",
          "## Scenario tags (`scenario_tag_distribution.csv`)", "", balance.md_table(tag_tab), "",
          "## Scenario tag share by P12 split (`scenario_tags_by_split.csv`)", "",
          "Split frame counts: " + ", ".join(f"{k} {v}" for k, v in split_frames.items()), "", balance.md_table(tag_share_split), "",

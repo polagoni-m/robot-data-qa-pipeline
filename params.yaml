@@ -105,3 +105,6 @@ av_label_qa:
   errors_per_type: 30       # injected errors per type and seed (each in its own track)
   seeds: [0, 1, 2, 3, 4]
   heading_sweep_deg: [30, 45, 60, 90, 120, 150]
+  ego_velocity_check:       # OXTS vf/vl vs LiDAR scan matching; LiDAR velocity where they disagree
+    every_nth_scan_pair: 10
+    max_median_abs_diff_mps: 1.0
