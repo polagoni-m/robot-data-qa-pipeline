@@ -14,3 +14,8 @@ __pycache__/
 *.engine
 .dvc/tmp
 .dvc/cache
+# VFM extension: local toolchains and build trees
+/third_party/
+/build_ros/
+/install_ros/
+/log_ros/
