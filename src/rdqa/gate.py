@@ -11,13 +11,13 @@ from .utils import log, read_json, write_json
 
 
 def decide(baseline_map: float, candidate_map: float, min_improvement: float,
-           parity_ok: bool | None = None) -> dict:
-    """Promotion rule: candidate mAP@0.5 must beat the baseline by >= min_improvement and,
+           parity_ok: bool | None = None, metric: str = "mAP50") -> dict:
+    """Promotion rule: candidate metric (default mAP@0.5) must beat the baseline by >= min_improvement and,
     once exported, the ONNX model must match the PyTorch model within tolerance."""
     delta = candidate_map - baseline_map
     reasons = []
     metric_ok = delta >= min_improvement - 1e-12
-    reasons.append(f"mAP50 {candidate_map:.4f} vs baseline {baseline_map:.4f} (delta {delta:+.4f}, "
+    reasons.append(f"{metric} {candidate_map:.4f} vs baseline {baseline_map:.4f} (delta {delta:+.4f}, "
                    f"required >= {min_improvement:+.4f}): {'pass' if metric_ok else 'fail'}")
     if parity_ok is not None:
         reasons.append(f"ONNX parity: {'pass' if parity_ok else 'fail'}")
@@ -78,7 +78,8 @@ def parity(weights: str, onnx_path: Path, images: list[Path], imgsz: int, atol: 
             "cpu_ms_onnxruntime_median": round(1000 * float(np.median(times_o)), 2)}
 
 
-def _register(settings, run_id: str, onnx_path: Path, decision: dict, model_name: str) -> dict:
+def _register(settings, run_id: str, onnx_path: Path, decision: dict, model_name: str,
+              description: str = "YOLOv8n fine-tuned on auto-labelled KITTI frames") -> dict:
     import mlflow
     from mlflow import MlflowClient
 
@@ -91,7 +92,7 @@ def _register(settings, run_id: str, onnx_path: Path, decision: dict, model_name
     try:
         client.get_registered_model(model_name)
     except Exception:
-        client.create_registered_model(model_name, description="YOLOv8n fine-tuned on auto-labelled KITTI frames")
+        client.create_registered_model(model_name, description=description)
     src = client.get_run(run_id).info.artifact_uri + "/weights"
     mv = client.create_model_version(model_name, source=src, run_id=run_id,
                                      tags={"gate": "promoted" if decision["promote"] else "rejected"})
