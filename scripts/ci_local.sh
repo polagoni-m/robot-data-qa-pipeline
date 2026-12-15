@@ -18,5 +18,11 @@ export CUDA_VISIBLE_DEVICES=""   # CPU only, like the hosted runner
 step lint ruff check src tests scripts
 step unit-tests pytest -q -o addopts="" -p no:cacheprovider
 step gate-smoke python scripts/ci_gate_smoke.py --workdir runs/ci_smoke --out results/ci/gate_smoke.json
+# C++ ROS 2 node (job ros2-node): needs ROS 2 Jazzy and ONNX Runtime in third_party/onnxruntime
+if [ -f /opt/ros/jazzy/setup.bash ] && [ -d third_party/onnxruntime ]; then
+  step ros2-node bash scripts/ros2_build_test.sh
+else
+  echo "=== ros2-node: skipped (ROS 2 Jazzy or third_party/onnxruntime missing)" | tee -a ""
+fi
 echo "overall: $([ $status -eq 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
 exit $status

@@ -42,3 +42,25 @@ jobs:
         with:
           name: gate-smoke
           path: results/ci/gate_smoke.json
+
+  ros2-node:
+    # C++ ONNX Runtime node: colcon build, gtest (fixture parity vs PyTorch) and launch_testing.
+    # Uses the tiny committed fixture model; no model weights are downloaded.
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-vision-msgs libopencv-dev python3-numpy unzip curl             ros-jazzy-launch-testing-ament-cmake ros-jazzy-launch-testing-ros ros-jazzy-ament-cmake-gtest
+      - name: ONNX Runtime C++ API (CPU, 1.32.0, official NuGet package; headers + linux-x64 library only)
+        run: |
+          curl -sSL -o /tmp/ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg
+          mkdir -p third_party/onnxruntime/include third_party/onnxruntime/lib /tmp/ort
+          unzip -q /tmp/ort.nupkg "build/native/include/*" "runtimes/linux-x64/native/*" -d /tmp/ort
+          cp /tmp/ort/build/native/include/* third_party/onnxruntime/include/
+          cp /tmp/ort/runtimes/linux-x64/native/* third_party/onnxruntime/lib/
+      - name: Build and test
+        shell: bash
+        run: bash scripts/ros2_build_test.sh
