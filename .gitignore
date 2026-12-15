@@ -19,3 +19,5 @@ __pycache__/
 /build_ros/
 /install_ros/
 /log_ros/
+# the tiny ROS 2 test fixture model is small and committed (CI needs it; no weights are downloaded)
+!/ros2/rdqa_vfm_detector/test/fixtures/tiny_detector.onnx

@@ -3,6 +3,12 @@
 # third_party/onnxruntime (or $ONNXRUNTIME_ROOT). Build trees go to build_ros/ and install_ros/.
 set -eo pipefail
 cd "$(dirname "$0")/.."
+# ament_cmake runs python3 to parse package.xml and needs the system interpreter (catkin_pkg);
+# drop an active virtualenv from PATH so a clean build does not pick up the venv python
+if [ -n "${VIRTUAL_ENV:-}" ]; then
+  PATH="$(printf %s "$PATH" | tr ':' '\n' | grep -vxF "$VIRTUAL_ENV/bin" | paste -sd: -)"
+  unset VIRTUAL_ENV PYTHONHOME
+fi
 export ONNXRUNTIME_ROOT="${ONNXRUNTIME_ROOT:-$PWD/third_party/onnxruntime}"
 source /opt/ros/jazzy/setup.bash
 colcon --log-base log_ros build --base-paths ros2 --build-base build_ros --install-base install_ros \
