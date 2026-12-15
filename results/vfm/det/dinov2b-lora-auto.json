@@ -181,7 +181,7 @@
       "val_map50": 0.9436
     }
   ],
-  "weights": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2b-lora-auto.pt",
+  "weights": "data/models/vfm/dinov2b-lora-auto.pt",
   "mlflow_run_id": "b60841d9c23341ca93e5b725cfe13388",
   "machine": {
     "python": "3.12.3",

@@ -326,7 +326,7 @@
       "val_map50": 0.8817
     }
   ],
-  "weights": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-probe-auto.pt",
+  "weights": "data/models/vfm/dinov2-probe-auto.pt",
   "mlflow_run_id": "e30e1a607d2f4cbaaf8c48fa62f9920f",
   "machine": {
     "python": "3.12.3",

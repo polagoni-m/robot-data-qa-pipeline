@@ -44,7 +44,7 @@
           "n_pred": 8
         }
       },
-      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-probe-auto.onnx",
+      "onnx": "data/models/vfm/dinov2-probe-auto.onnx",
       "onnx_size_mb": 88.49,
       "parity_batch1": {
         "heat_max_abs": 4.947185516357422e-06,
@@ -121,7 +121,7 @@
           "n_pred": 3
         }
       },
-      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-lora-auto.onnx",
+      "onnx": "data/models/vfm/dinov2-lora-auto.onnx",
       "onnx_size_mb": 88.49,
       "parity_batch1": {
         "heat_max_abs": 1.023709774017334e-05,
@@ -198,7 +198,7 @@
           "n_pred": 1
         }
       },
-      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2b-probe-auto.onnx",
+      "onnx": "data/models/vfm/dinov2b-probe-auto.onnx",
       "onnx_size_mb": 346.6,
       "parity_batch1": {
         "heat_max_abs": 2.86102294921875e-05,
@@ -275,7 +275,7 @@
           "n_pred": 2
         }
       },
-      "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2b-lora-auto.onnx",
+      "onnx": "data/models/vfm/dinov2b-lora-auto.onnx",
       "onnx_size_mb": 346.6,
       "parity_batch1": {
         "heat_max_abs": 3.594160079956055e-05,

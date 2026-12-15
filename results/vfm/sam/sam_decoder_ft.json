@@ -295,7 +295,7 @@
       }
     }
   },
-  "weights": "/home/mayank/ws/rdqa-f1/data/models/vfm/slimsam-decoder-ft.pt",
+  "weights": "data/models/vfm/slimsam-decoder-ft.pt",
   "mlflow_run_id": "e744899d3dab4afdaf2a99911f0428ac",
   "machine": {
     "python": "3.12.3",

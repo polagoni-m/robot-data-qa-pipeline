@@ -15,7 +15,7 @@
       "fine_tuned": 0.8108
     }
   },
-  "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/slimsam-decoder-ft.onnx",
+  "onnx": "data/models/vfm/slimsam-decoder-ft.onnx",
   "onnx_size_mb": 16.65,
   "parity": {
     "mask_logits_max_abs": 0.00075531005859375,

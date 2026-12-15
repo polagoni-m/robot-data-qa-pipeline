@@ -1,5 +1,5 @@
 {
-  "onnx": "/home/mayank/ws/rdqa-f1/data/models/vfm/dinov2-lora-auto.onnx",
+  "onnx": "data/models/vfm/dinov2-lora-auto.onnx",
   "frames": 119,
   "score_threshold": 0.05,
   "map50_cpp_node": 0.2553,
