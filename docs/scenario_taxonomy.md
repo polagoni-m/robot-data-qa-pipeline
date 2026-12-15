@@ -15,7 +15,7 @@ not who legally has priority.
 | quantity | source |
 |---|---|
 | object position, heading in the ego frame (x forward, y left) | tracklet pose (Velodyne frame) |
-| ego pose in a world frame fixed to the first frame | OXTS roll/pitch/yaw + **dead-reckoned** position (integrated `vf`, `vl`, `vu`) |
+| ego pose in a world frame fixed to the first frame | OXTS roll/pitch/yaw + **dead-reckoned** position (integrated `vf`, `vl`, `vu`; in drive 0093 `vf`, `vl` from LiDAR scan matching) |
 | object position in the world frame | ego pose × IMU-to-Velodyne calibration × tracklet pose |
 | ego speed, yaw rate, forward acceleration | world trajectory (central differences), OXTS `wu`, OXTS `af` |
 
@@ -23,6 +23,11 @@ Why dead reckoning: the GPS position of drive 0093 jumps (GPS-derived speed up t
 while the OXTS velocity says 8.1 m/s; 151 of 432 frame steps have a GPS speed above 1.5× the OXTS speed,
 `results/av_label_qa/oxts_gps_jumps.json`). In the other six drives the maximum speeds from the two sources agree
 within 0.1 m/s. Integrated velocity drifts slowly but is smooth from frame to frame, which is what speeds and TTC need.
+
+Drive 0093's OXTS velocity is wrong as well (7.3 m/s sideways around frame 153, a negative forward
+velocity around frame 271). The runner compares OXTS with ICP between consecutive Velodyne scans and
+uses the scan-matching velocity where the median difference is above 1.0 m/s: drive 0093 only (3.53 m/s;
+the other six drives 0.05-0.27 m/s, `results/av_label_qa/ego_velocity_check.json`).
 
 ## Object-level attributes (one value per label row)
 
@@ -63,7 +68,7 @@ tagging tool for finding and balancing scenarios, not a safety metric.
 | | `ego_braking` | forward acceleration < −1.5 m/s² |
 | lead vehicle | `lead_vehicle_following` | vehicle in path within 60 m, heading within 30° of the ego, ego ≥ 2 m/s |
 | | `queued_behind_lead` | same, ego < 0.5 m/s |
-| cut-in | `cut_in` | a vehicle enters the corridor (first in-path frame, previous frame labelled and outside), was ≥ 2.5 m to the side 1 s earlier, moves toward the ego path at ≥ 0.3 m/s **in the world frame** (so an ego lane change does not count), heading within 45°; the event frame and the next 10 frames are tagged |
+| cut-in | `cut_in` | a vehicle enters the corridor (first in-path frame of the arc corridor above, previous frame labelled and outside), was ≥ 2.5 m to the side 1 s earlier, moves toward the ego path at ≥ 0.3 m/s **in the world frame** (so an ego lane change does not count), heading within 45°; the event frame and the next 10 frames are tagged |
 | VRU | `vru_present` | any pedestrian, cyclist or sitting person labelled |
 | | `vru_near` | VRU within 15 m |
 | | `vru_in_path` | VRU ahead within 30 m and 3 m laterally |
@@ -83,20 +88,20 @@ the 7 drives contain the tag.
 
 | tag | frames | share | events | drives |
 |---|---|---|---|---|
-| lead_vehicle_following | 867 | 33.8% | 55 | 6 |
-| oncoming_traffic | 622 | 24.2% | 14 | 5 |
+| lead_vehicle_following | 862 | 33.6% | 51 | 6 |
 | vru_present | 524 | 20.4% | 15 | 5 |
-| crossing_traffic | 252 | 9.8% | 9 | 5 |
+| oncoming_traffic | 523 | 20.4% | 14 | 5 |
 | vru_near | 220 | 8.6% | 13 | 5 |
+| crossing_traffic | 140 | 5.5% | 7 | 4 |
 | vru_in_path | 132 | 5.1% | 7 | 3 |
-| vru_crossing | 110 | 4.3% | 8 | 3 |
 | ego_yielding_candidate | 60 | 2.3% | 2 | 2 |
-| cut_in | 24 | 0.9% | 2 | 1 |
-| left_turn_across_oncoming | 22 | 0.9% | 2 | 2 |
-| ttc<1.5s | 10 | 0.4% | 3 | 2 |
+| vru_crossing | 59 | 2.3% | 12 | 3 |
+| cut_in | 33 | 1.3% | 3 | 1 |
+| ttc<1.5s | 15 | 0.6% | 4 | 2 |
+| left_turn_across_oncoming | 5 | 0.2% | 1 | 1 |
 
-The safety-relevant tags are rare: 2 cut-in events (3 cut-in vehicles, all in drive 0093), 3 short
-episodes with an in-path TTC below 1.5 s, and VRU crossings in 3 of the 7 drives. A model or a QA sample
+The safety-relevant tags are rare: 3 cut-in events (3 vehicles, all in drive 0093, not reviewed against
+the images), 4 short episodes with an in-path TTC below 1.5 s, and VRU crossings in 3 of the 7 drives. A model or a QA sample
 drawn uniformly from these frames would see almost none of them, which is the point of tagging: rare
 scenarios can be over-sampled for review and evaluation.
 

@@ -233,7 +233,7 @@ label checks) and a CPU gate smoke test
 (`scripts/ci_gate_smoke.py`: synthetic boxes, YOLOv8n fine-tune on CPU, same gate + ONNX parity code).
 The workflow has **not** been run on a hosted runner; `scripts/ci_local.sh` runs the same steps locally
 (log: `results/ci/ci_local.log`): ruff clean, 74 tests passed (including the label-QA SQL tests against
-PostgreSQL), gate smoke PROMOTED
+PostgreSQL; that log predates the ego-velocity fix, after which `pytest` passes 80 tests), gate smoke PROMOTED
 (synthetic eval: baseline 0.000 vs candidate 0.982 mAP@0.5, `results/ci/gate_smoke.json`; this
 says nothing about KITTI).
 
@@ -257,7 +257,8 @@ network, applies the Job and saves its logs and duration to `results/kind_reduce
 
 An offline analysis of the **3D tracked labels** that ship with the same 7 KITTI raw drives: 15,391
 label rows (one per object per frame), 448 tracks, 2,567 frames at 10 Hz. Ego motion comes from the
-drives' OXTS packets. Run with `python scripts/av_label_qa.py`; every number below is copied from
+drives' OXTS packets, except the ego velocity of drive 0093, which is measured by LiDAR scan matching
+because its OXTS velocity is wrong (see below). Run with `python scripts/av_label_qa.py`; every number below is copied from
 [`results/av_label_qa/REPORT.md`](results/av_label_qa/REPORT.md) and the files it names.
 
 - **Taxonomy + tagger:** [`configs/scenario_taxonomy.yaml`](configs/scenario_taxonomy.yaml),
@@ -274,15 +275,17 @@ drives' OXTS packets. Run with `python scripts/av_label_qa.py`; every number bel
 
 ### Label checks vs injected errors (`results/av_label_qa/check_scores.csv`)
 Pooled over seeds 0-4. A flag counts as correct only on the exact (drive, track, frame) row the error
-was put in; "false flags on clean" is the same check on the unmodified KITTI labels (15,391 rows).
+was put in; every other flag counts against precision, including flags on rows that the same check
+also flags in the unmodified labels. "Flags on clean labels" is the same check on the unmodified KITTI
+labels (15,391 rows): unreviewed suspicions, not confirmed errors.
 
-| check | target error | injected rows | precision | recall | recall range over seeds | false flags on clean |
+| check | target error | injected rows | precision | recall | recall range over seeds | flags on clean labels (unreviewed) |
 |---|---|---|---|---|---|---|
 | class_flicker | class changed on 1 frame | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
 | size_jump | l/w/h × (1 ± 5-50%) on 1-3 frames | 294 | 1.000 | 0.918 | 0.831-0.984 | 0 |
 | track_gap | 1-3 frames deleted | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
 | id_switch | track split into a new ID | 150 | 0.987 | 1.000 | 1.000-1.000 | 0 |
-| teleport_speed | 1 frame moved 0.3-8 m | 150 | 0.929 | 0.433 | 0.367-0.533 | 1 |
+| teleport_speed | 1 frame moved 0.3-8 m | 150 | 1.000 | 0.473 | 0.433-0.567 | 0 |
 | position_spike | 1 frame moved 0.3-8 m | 150 | 0.964 | 0.880 | 0.800-0.933 | 1 |
 | heading_flip | yaw turned 90-180° on 1 frame | 150 | 1.000 | 1.000 | 1.000-1.000 | 0 |
 | duplicate_track | 3-8 frames copied 5-100 cm away | 769 | 0.998 | 0.750 | 0.673-0.800 | 0 |
@@ -290,36 +293,40 @@ was put in; "false flags on clean" is the same check on the unmodified KITTI lab
 Misses are the small errors, by design of the injector (`recall_by_magnitude.csv`, any check): size
 changes below 10% 0 of 21, position offsets below 0.5 m 0 of 5 and 0.5-1 m 1 of 14, duplicates
 0.75-1.0 m away 27 of 198; every position offset of 1 m or more and every size change of 20% or more
-was flagged. The speed rule alone finds 43% of the position errors and the interpolation (spike) rule
+was flagged. The speed rule alone finds 47% of the position errors and the interpolation (spike) rule
 88%. The heading threshold could go down to 30° without a single flag on the clean labels
-(`heading_threshold_sweep.csv`). The checks take 11-62 ms each on the 15,391 clean rows.
+(`heading_threshold_sweep.csv`). The checks take 11-45 ms each on the 15,391 clean rows.
 
 The KITTI labels themselves are very smooth (one size and one class per tracklet), so the discrete
-checks find nothing on them. The motion checks do find things worth a look (`clean_label_flags.csv`):
-three **Pedestrian** tracks in drive 0093 move at a median 11.6-11.8 m/s and two **Person (sitting)**
-tracks at 4.0 and 5.8 m/s (`class_speed_implausible`), which fits a wrong class or a track placed on the
-wrong object; they were not checked against the images. One more finding is upstream of the labels: the
-GPS position of drive 0093 jumps (implied speed 89.6 m/s at frame 153 against 8.1 m/s from the OXTS
-velocity, `oxts_gps_jumps.json`), so the world frame is built by integrating the OXTS velocities; with the
-GPS position every object in those frames would look like it teleported.
+checks find nothing on them. On the unmodified labels one row is flagged (`clean_label_flags.csv`): a car
+in drive 0009 lies 1.01 m off its interpolated path (limit 1.0 m); it was not checked against the images.
+
+The other findings are upstream of the labels, in drive 0093's OXTS data. Its GPS position jumps (implied
+speed 89.6 m/s at frame 153, `oxts_gps_jumps.json`), so the world frame integrates velocities instead of
+using the GPS position. Its OXTS velocity is wrong too: around frame 153 it reports 7.3 m/s sideways, and
+around frame 271 a negative forward velocity while the car drives forward. ICP between consecutive
+Velodyne scans gives the velocity instead where OXTS and LiDAR disagree by more than 1.0 m/s (median over
+every 10th scan pair): 3.53 m/s in drive 0093, 0.05-0.27 m/s in the other six drives
+(`ego_velocity_check.json`). With the OXTS velocity, five 0093 tracks (three pedestrians at ~11.7 m/s,
+two sitting people) were flagged as moving too fast for their class; with the LiDAR velocity none are.
 
 ### Scenario tags (`results/av_label_qa/scenario_tag_distribution.csv`)
 | tag | frames | share of 2,567 | events | drives (of 7) |
 |---|---|---|---|---|
-| lead_vehicle_following | 867 | 33.8% | 55 | 6 |
-| oncoming_traffic | 622 | 24.2% | 14 | 5 |
+| lead_vehicle_following | 862 | 33.6% | 51 | 6 |
 | vru_present | 524 | 20.4% | 15 | 5 |
-| crossing_traffic | 252 | 9.8% | 9 | 5 |
+| oncoming_traffic | 523 | 20.4% | 14 | 5 |
+| crossing_traffic | 140 | 5.5% | 7 | 4 |
 | vru_in_path | 132 | 5.1% | 7 | 3 |
-| vru_crossing | 110 | 4.3% | 8 | 3 |
 | ego_yielding_candidate | 60 | 2.3% | 2 | 2 |
-| cut_in | 24 | 0.9% | 2 | 1 |
-| left_turn_across_oncoming | 22 | 0.9% | 2 | 2 |
-| ttc<1.5s | 10 | 0.4% | 3 | 2 |
+| vru_crossing | 59 | 2.3% | 12 | 3 |
+| cut_in | 33 | 1.3% | 3 | 1 |
+| ttc<1.5s | 15 | 0.6% | 4 | 2 |
+| left_turn_across_oncoming | 5 | 0.2% | 1 | 1 |
 
 Right-of-way tags are motion proxies (no map or signal state). TTC is the constant-velocity time to close
 the gap to the nearest in-path object (the path predicted as an arc from the yaw rate); the derivation is
-in `docs/scenario_taxonomy.md`. The cut-in tag fired for 3 vehicles, all in drive 0093.
+in `docs/scenario_taxonomy.md`. The cut-in tag fired for 3 vehicles, all in drive 0093 (`cut_in_events.csv`); they were not reviewed against the images.
 
 ### Dataset balance (`results/av_label_qa/balance.json`, `REPORT.md`, plots in `results/av_label_qa/plots/`)
 | distribution (all 7 drives) | n | majority share | imbalance ratio (max/min) | normalized entropy | effective categories |
@@ -328,15 +335,15 @@ in `docs/scenario_taxonomy.md`. The cut-in tag fired for 3 vehicles, all in driv
 | class, tracks | 448 | 0.846 | 379.0 | 0.329 | 1.98 |
 | distance bin (5) | 15,391 | 0.380 | 8.09 | 0.882 | 4.14 |
 | occlusion level (4) | 15,391 | 0.424 | 32.15 | 0.784 | 2.97 |
-| TTC bin, in-path rows (6) | 1,561 | 0.296 | 46.2 | 0.870 | 4.75 |
-| scenario tags (14) | 3,374 tag-frames | 0.257 | 39.41 | 0.839 | 9.15 |
+| TTC bin, in-path rows (6) | 1,543 | 0.299 | 30.8 | 0.877 | 4.81 |
+| scenario tags (14) | 3,098 tag-frames | 0.278 | 172.4 | 0.824 | 8.79 |
 
 Cars are 84% of the label rows; there are 15 pedestrian, 8 cyclist and 2 sitting-person tracks in total.
 42% of the rows are largely occluded. Comparing the P12 detector splits (`scenario_tags_by_split.csv`,
 Jensen-Shannon divergence base 2, train pool vs eval): the class mix is close (0.022), the scenario mix is
-not (tags 0.152, TTC bins 0.335). The train pool has no `not_closing` frames and 0.8% `ttc>=10s` frames,
+not (tags 0.159, TTC bins 0.319). The train pool has no `not_closing` and no `ttc>=10s` frames,
 the eval drives 26.9% and 11.8%: the eval set is mostly following traffic at speed, the train pool urban
-streets with parked cars. Lead-vehicle following is 19.1% of train-pool frames and 52.9% of eval frames.
+streets with parked cars. Lead-vehicle following is 18.7% of train-pool frames and 52.9% of eval frames.
 The eval set has no cut-in frames.
 
 ## How to run
@@ -371,7 +378,7 @@ dvc pull             # fetch versioned datasets and models from MinIO
 bash scripts/ci_local.sh          # lint + tests + gate smoke, as in .github/workflows/ci.yml
 python scripts/make_summary.py    # regenerate results/SUMMARY.md
 
-# AV label QA (needs the OXTS packets of the drives and a PostgreSQL server)
+# AV label QA (needs the OXTS packets and Velodyne scans of the drives and a PostgreSQL server; ~6 min, mostly ICP)
 docker run -d --name rdqa-avqa-pg -p 15434:5432 -e POSTGRES_USER=rdqa -e POSTGRES_PASSWORD=rdqa \
        -e POSTGRES_DB=rdqa_avqa postgres:16-alpine
 export RDQA_KITTI_OXTS_ROOT=~/data/av/kitti_raw_e2 RDQA_AVQA_DB_URL=postgresql://rdqa:rdqa@localhost:15434/rdqa_avqa
@@ -408,7 +415,9 @@ reduced pipeline as a Job against the Compose services. See Limitations: this wa
   images. Scenario tags are kinematic proxies from tracklets + OXTS (no map, no signals), checked on
   synthetic scenes only; tracklets cover the front camera view, so objects beside and behind the ego are
   mostly missing. 7 drives from one day and city: the balance numbers describe this sample, not driving
-  in general.
+  in general. Drive 0093's ego velocity comes from point-to-point ICP on every second Velodyne scan
+  (5 Hz, the scans kept locally), interpolated to 10 Hz; its error was not measured against ground truth.
+  In the six drives that keep the OXTS velocity, the ICP and OXTS velocities differ by 0.05-0.27 m/s (median).
 
 ## Repository layout
 ```

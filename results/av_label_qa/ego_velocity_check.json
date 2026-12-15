@@ -1,0 +1,84 @@
+{
+ "rule": "LiDAR velocity replaces OXTS vf/vl when the median |OXTS - LiDAR| over the checked scan pairs is above 1.0 m/s",
+ "drives": {
+  "2011_09_26_drive_0009_sync": {
+   "pairs_checked": 23,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.097,
+   "p95_abs_diff_mps": 0.383,
+   "max_abs_diff_mps": 0.442,
+   "median_lidar_speed_mps": 9.295,
+   "median_oxts_speed_mps": 9.109,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0014_sync": {
+   "pairs_checked": 16,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.117,
+   "p95_abs_diff_mps": 0.288,
+   "max_abs_diff_mps": 0.565,
+   "median_lidar_speed_mps": 13.4,
+   "median_oxts_speed_mps": 13.413,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0017_sync": {
+   "pairs_checked": 6,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.048,
+   "p95_abs_diff_mps": 0.132,
+   "max_abs_diff_mps": 0.15,
+   "median_lidar_speed_mps": 0.054,
+   "median_oxts_speed_mps": 0.009,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0023_sync": {
+   "pairs_checked": 24,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.273,
+   "p95_abs_diff_mps": 0.396,
+   "max_abs_diff_mps": 0.531,
+   "median_lidar_speed_mps": 9.032,
+   "median_oxts_speed_mps": 9.068,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0032_sync": {
+   "pairs_checked": 20,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.189,
+   "p95_abs_diff_mps": 0.712,
+   "max_abs_diff_mps": 0.831,
+   "median_lidar_speed_mps": 15.019,
+   "median_oxts_speed_mps": 14.894,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0039_sync": {
+   "pairs_checked": 20,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 0.169,
+   "p95_abs_diff_mps": 0.3,
+   "max_abs_diff_mps": 0.321,
+   "median_lidar_speed_mps": 7.748,
+   "median_oxts_speed_mps": 7.747,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "oxts"
+  },
+  "2011_09_26_drive_0093_sync": {
+   "pairs_checked": 22,
+   "pairs_rejected": 0,
+   "median_abs_diff_mps": 3.529,
+   "p95_abs_diff_mps": 14.073,
+   "max_abs_diff_mps": 15.175,
+   "median_lidar_speed_mps": 5.8,
+   "median_oxts_speed_mps": 5.916,
+   "every_nth_scan_pair": 10,
+   "velocity_source": "lidar_scan_matching",
+   "scan_pairs_used": 216,
+   "scan_pairs_total": 216
+  }
+ }
+}

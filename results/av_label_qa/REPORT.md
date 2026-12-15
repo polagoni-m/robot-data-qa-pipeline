@@ -10,12 +10,12 @@
 | size_jump | size_jump | 294 | 270 | 270 | 0 | 1.0 | 0.918 | 1.000-1.000 | 0.831-0.984 | 0 | 0.0 |
 | track_gap | track_gap | 150 | 150 | 150 | 0 | 1.0 | 1.0 | 1.000-1.000 | 1.000-1.000 | 0 | 0.0 |
 | id_switch | id_switch | 150 | 152 | 150 | 2 | 0.987 | 1.0 | 0.938-1.000 | 1.000-1.000 | 0 | 0.0 |
-| teleport_speed | teleport | 150 | 70 | 65 | 5 | 0.929 | 0.433 | 0.917-0.941 | 0.367-0.533 | 1 | 0.065 |
+| teleport_speed | teleport | 150 | 71 | 71 | 0 | 1.0 | 0.473 | 1.000-1.000 | 0.433-0.567 | 0 | 0.0 |
 | position_spike | teleport | 150 | 137 | 132 | 5 | 0.964 | 0.88 | 0.960-0.966 | 0.800-0.933 | 1 | 0.065 |
 | heading_flip | heading_flip | 150 | 150 | 150 | 0 | 1.0 | 1.0 | 1.000-1.000 | 1.000-1.000 | 0 | 0.0 |
 | duplicate_track | duplicate | 769 | 578 | 577 | 1 | 0.998 | 0.75 | 0.991-1.000 | 0.673-0.800 | 0 | 0.0 |
 
-Unscored check on the clean labels: class_speed_implausible 5
+Unscored check on the clean labels: class_speed_implausible 0
 
 ## Recall by error type, any check (`label_qa.json`)
 
@@ -65,9 +65,7 @@ Unscored check on the clean labels: class_speed_implausible 5
 
 | check | rows |
 |---|---|
-| class_speed_implausible | 5 |
 | position_spike | 1 |
-| teleport_speed | 1 |
 
 ## OXTS GPS position vs dead reckoning (`oxts_gps_jumps.json`)
 
@@ -81,35 +79,49 @@ Unscored check on the clean labels: class_speed_implausible 5
 | 2011_09_26_drive_0039_sync | 395 | 9.16 | 195 | 9.19 | 9.19 | 0 |
 | 2011_09_26_drive_0093_sync | 433 | 89.58 | 153 | 14.75 | 14.95 | 151 |
 
+## OXTS velocity vs LiDAR scan matching (`ego_velocity_check.json`)
+
+LiDAR velocity replaces OXTS vf/vl when the median |OXTS - LiDAR| over the checked scan pairs is above 1.0 m/s.
+
+| index | pairs_checked | pairs_rejected | median_abs_diff_mps | p95_abs_diff_mps | max_abs_diff_mps | median_lidar_speed_mps | median_oxts_speed_mps | every_nth_scan_pair | velocity_source | scan_pairs_used | scan_pairs_total |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2011_09_26_drive_0009_sync | 23 | 0 | 0.097 | 0.383 | 0.442 | 9.295 | 9.109 | 10 | oxts |  |  |
+| 2011_09_26_drive_0014_sync | 16 | 0 | 0.117 | 0.288 | 0.565 | 13.4 | 13.413 | 10 | oxts |  |  |
+| 2011_09_26_drive_0017_sync | 6 | 0 | 0.048 | 0.132 | 0.15 | 0.054 | 0.009 | 10 | oxts |  |  |
+| 2011_09_26_drive_0023_sync | 24 | 0 | 0.273 | 0.396 | 0.531 | 9.032 | 9.068 | 10 | oxts |  |  |
+| 2011_09_26_drive_0032_sync | 20 | 0 | 0.189 | 0.712 | 0.831 | 15.019 | 14.894 | 10 | oxts |  |  |
+| 2011_09_26_drive_0039_sync | 20 | 0 | 0.169 | 0.3 | 0.321 | 7.748 | 7.747 | 10 | oxts |  |  |
+| 2011_09_26_drive_0093_sync | 22 | 0 | 3.529 | 14.073 | 15.175 | 5.8 | 5.916 | 10 | lidar_scan_matching | 216 | 216 |
+
 ## Scenario tags (`scenario_tag_distribution.csv`)
 
 | tag | frames | share_of_frames | events | drives_with_tag |
 |---|---|---|---|---|
-| ego_moving | 2405 | 0.9369 | 7 | 6 |
+| ego_moving | 2406 | 0.9373 | 6 | 6 |
 | density_4-9 | 1235 | 0.4811 | 57 | 6 |
-| lead_vehicle_following | 867 | 0.3377 | 55 | 6 |
+| lead_vehicle_following | 862 | 0.3358 | 51 | 6 |
 | density_1-3 | 860 | 0.335 | 35 | 7 |
-| oncoming_traffic | 622 | 0.2423 | 14 | 5 |
 | vru_present | 524 | 0.2041 | 15 | 5 |
+| oncoming_traffic | 523 | 0.2037 | 14 | 5 |
 | not_closing | 373 | 0.1453 | 15 | 2 |
-| ttc3-5s | 342 | 0.1332 | 79 | 6 |
+| ttc3-5s | 343 | 0.1336 | 79 | 6 |
 | density_none | 274 | 0.1067 | 12 | 4 |
-| crossing_traffic | 252 | 0.0982 | 9 | 5 |
-| ttc5-10s | 242 | 0.0943 | 63 | 6 |
+| ttc5-10s | 221 | 0.0861 | 64 | 6 |
 | vru_near | 220 | 0.0857 | 13 | 5 |
 | density_10+ | 198 | 0.0771 | 31 | 3 |
-| ego_stationary | 162 | 0.0631 | 3 | 3 |
-| ttc>=10s | 147 | 0.0573 | 16 | 4 |
+| ego_stationary | 161 | 0.0627 | 2 | 2 |
+| ttc>=10s | 142 | 0.0553 | 12 | 3 |
 | ego_turning_left | 140 | 0.0545 | 6 | 4 |
+| crossing_traffic | 140 | 0.0545 | 7 | 4 |
 | vru_in_path | 132 | 0.0514 | 7 | 3 |
 | ego_braking | 129 | 0.0503 | 14 | 5 |
-| ttc1.5-3s | 119 | 0.0464 | 22 | 5 |
-| vru_crossing | 110 | 0.0429 | 8 | 3 |
+| ttc1.5-3s | 127 | 0.0495 | 25 | 5 |
 | ego_turning_right | 110 | 0.0429 | 6 | 3 |
 | ego_yielding_candidate | 60 | 0.0234 | 2 | 2 |
-| cut_in | 24 | 0.0093 | 2 | 1 |
-| left_turn_across_oncoming | 22 | 0.0086 | 2 | 2 |
-| ttc<1.5s | 10 | 0.0039 | 3 | 2 |
+| vru_crossing | 59 | 0.023 | 12 | 3 |
+| cut_in | 33 | 0.0129 | 3 | 1 |
+| ttc<1.5s | 15 | 0.0058 | 4 | 2 |
+| left_turn_across_oncoming | 5 | 0.0019 | 1 | 1 |
 
 ## Scenario tag share by P12 split (`scenario_tags_by_split.csv`)
 
@@ -119,29 +131,29 @@ Split frame counts: eval 119, heldout 99, newsite 65, train_pool 246
 |---|---|---|---|---|---|
 | ego_moving | 0.937 | 1.0 | 0.889 | 1.0 | 0.89 |
 | density_4-9 | 0.481 | 0.403 | 0.626 | 0.046 | 0.638 |
-| lead_vehicle_following | 0.338 | 0.529 | 0.222 | 0.477 | 0.191 |
+| lead_vehicle_following | 0.336 | 0.529 | 0.212 | 0.477 | 0.187 |
 | density_1-3 | 0.335 | 0.437 | 0.192 | 0.723 | 0.183 |
-| oncoming_traffic | 0.242 | 0.353 | 0.141 | 0.431 | 0.142 |
 | vru_present | 0.204 | 0.227 | 0.242 | 0.0 | 0.236 |
+| oncoming_traffic | 0.204 | 0.353 | 0.071 | 0.431 | 0.077 |
 | not_closing | 0.145 | 0.269 | 0.0 | 0.462 | 0.0 |
-| ttc3-5s | 0.133 | 0.134 | 0.162 | 0.0 | 0.171 |
+| ttc3-5s | 0.134 | 0.134 | 0.162 | 0.0 | 0.159 |
 | density_none | 0.107 | 0.16 | 0.051 | 0.231 | 0.053 |
-| crossing_traffic | 0.098 | 0.025 | 0.152 | 0.0 | 0.15 |
-| ttc5-10s | 0.094 | 0.059 | 0.101 | 0.154 | 0.081 |
+| ttc5-10s | 0.086 | 0.059 | 0.101 | 0.154 | 0.073 |
 | vru_near | 0.086 | 0.109 | 0.091 | 0.0 | 0.093 |
 | density_10+ | 0.077 | 0.0 | 0.131 | 0.0 | 0.126 |
 | ego_stationary | 0.063 | 0.0 | 0.111 | 0.0 | 0.11 |
-| ttc>=10s | 0.057 | 0.118 | 0.0 | 0.154 | 0.008 |
+| ttc>=10s | 0.055 | 0.118 | 0.0 | 0.154 | 0.0 |
 | ego_turning_left | 0.055 | 0.025 | 0.081 | 0.0 | 0.085 |
+| crossing_traffic | 0.055 | 0.025 | 0.081 | 0.0 | 0.077 |
 | vru_in_path | 0.051 | 0.101 | 0.03 | 0.0 | 0.033 |
 | ego_braking | 0.05 | 0.059 | 0.051 | 0.046 | 0.045 |
-| ttc1.5-3s | 0.046 | 0.067 | 0.061 | 0.0 | 0.041 |
-| vru_crossing | 0.043 | 0.008 | 0.081 | 0.0 | 0.077 |
+| ttc1.5-3s | 0.049 | 0.067 | 0.03 | 0.0 | 0.053 |
 | ego_turning_right | 0.043 | 0.118 | 0.03 | 0.0 | 0.024 |
 | ego_yielding_candidate | 0.023 | 0.0 | 0.04 | 0.0 | 0.041 |
-| cut_in | 0.009 | 0.0 | 0.02 | 0.0 | 0.012 |
-| left_turn_across_oncoming | 0.009 | 0.008 | 0.01 | 0.0 | 0.008 |
-| ttc<1.5s | 0.004 | 0.008 | 0.0 | 0.0 | 0.004 |
+| vru_crossing | 0.023 | 0.008 | 0.03 | 0.0 | 0.037 |
+| cut_in | 0.013 | 0.0 | 0.03 | 0.0 | 0.024 |
+| ttc<1.5s | 0.006 | 0.008 | 0.01 | 0.0 | 0.008 |
+| left_turn_across_oncoming | 0.002 | 0.008 | 0.0 | 0.0 | 0.0 |
 
 ## Class balance, label rows (`balance.json`)
 
@@ -180,24 +192,24 @@ Split frame counts: eval 119, heldout 99, newsite 65, train_pool 246
 
 | index | all_frames | p12_eval | p12_heldout | p12_newsite | p12_train_pool |
 |---|---|---|---|---|---|
-| ttc<1.5s | 10 | 1 | 0 | 0 | 1 |
-| ttc1.5-3s | 151 | 13 | 7 | 0 | 11 |
-| ttc3-5s | 403 | 18 | 19 | 0 | 50 |
-| ttc5-10s | 343 | 8 | 12 | 13 | 33 |
-| ttc>=10s | 192 | 14 | 0 | 16 | 2 |
+| ttc<1.5s | 15 | 1 | 1 | 0 | 2 |
+| ttc1.5-3s | 156 | 13 | 3 | 0 | 15 |
+| ttc3-5s | 399 | 18 | 18 | 0 | 47 |
+| ttc5-10s | 324 | 8 | 15 | 13 | 30 |
+| ttc>=10s | 187 | 14 | 0 | 16 | 2 |
 | not_closing | 462 | 32 | 0 | 43 | 0 |
 
 ## Imbalance metrics, all frames
 
 | index | class (rows) | class (tracks) | distance | occlusion | ttc | scenario tags |
 |---|---|---|---|---|---|---|
-| n | 15391 | 448 | 15391 | 15391 | 1561 | 3374 |
+| n | 15391 | 448 | 15391 | 15391 | 1543 | 3098 |
 | k | 8 | 8 | 5 | 4 | 6 | 14 |
-| imbalance_ratio | 253.06 | 379.0 | 8.09 | 32.15 | 46.2 | 39.41 |
-| majority_share | 0.8385 | 0.846 | 0.3797 | 0.4241 | 0.296 | 0.257 |
-| normalized_entropy | 0.327 | 0.3294 | 0.8823 | 0.7841 | 0.8701 | 0.839 |
-| effective_categories | 1.97 | 1.98 | 4.14 | 2.97 | 4.75 | 9.15 |
-| gini_impurity | 0.2887 | 0.2791 | 0.7278 | 0.6357 | 0.7729 | 0.8565 |
+| imbalance_ratio | 253.06 | 379.0 | 8.09 | 32.15 | 30.8 | 172.4 |
+| majority_share | 0.8385 | 0.846 | 0.3797 | 0.4241 | 0.2994 | 0.2782 |
+| normalized_entropy | 0.327 | 0.3294 | 0.8823 | 0.7841 | 0.8768 | 0.8238 |
+| effective_categories | 1.97 | 1.98 | 4.14 | 2.97 | 4.81 | 8.79 |
+| gini_impurity | 0.2887 | 0.2791 | 0.7278 | 0.6357 | 0.7744 | 0.848 |
 
 ## Train pool vs eval (P12 splits): Jensen-Shannon divergence, base 2
 
@@ -206,11 +218,11 @@ Split frame counts: eval 119, heldout 99, newsite 65, train_pool 246
 | class_rows | 0.0223 |
 | distance | 0.0206 |
 | occlusion | 0.073 |
-| ttc | 0.3354 |
-| scenario_tags | 0.1523 |
+| ttc | 0.3189 |
+| scenario_tags | 0.1586 |
 
 ## Runtime
 
-`{"load_labels_s": 0.55, "tagging_s": 0.62, "load_clean_into_postgres_s": 0.43, "total_s": 8.45}`
-Check times on the clean set (ms): `{"class_flicker": 25.2, "size_jump": 23.6, "track_gap": 10.7, "id_switch": 61.9, "teleport_speed": 34.6, "position_spike": 32.0, "heading_flip": 19.0, "duplicate_track": 48.3, "class_speed_implausible": 18.6}`
+`{"ego_velocity_check_s": 351.35, "load_labels_s": 0.34, "tagging_s": 0.34, "load_clean_into_postgres_s": 0.36, "total_s": 357.42}`
+Check times on the clean set (ms): `{"class_flicker": 26.5, "size_jump": 28.1, "track_gap": 11.1, "id_switch": 39.5, "teleport_speed": 28.2, "position_spike": 32.6, "heading_flip": 13.8, "duplicate_track": 45.0, "class_speed_implausible": 19.0}`
 Host: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39

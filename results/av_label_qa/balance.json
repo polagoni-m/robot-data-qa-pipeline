@@ -439,21 +439,21 @@
  "ttc": {
   "all_frames": {
    "counts": {
-    "ttc<1.5s": 10,
-    "ttc1.5-3s": 151,
-    "ttc3-5s": 403,
-    "ttc5-10s": 343,
-    "ttc>=10s": 192,
+    "ttc<1.5s": 15,
+    "ttc1.5-3s": 156,
+    "ttc3-5s": 399,
+    "ttc5-10s": 324,
+    "ttc>=10s": 187,
     "not_closing": 462
    },
    "metrics": {
-    "n": 1561,
+    "n": 1543,
     "k": 6,
-    "imbalance_ratio": 46.2,
-    "majority_share": 0.296,
-    "normalized_entropy": 0.8701,
-    "effective_categories": 4.75,
-    "gini_impurity": 0.7729,
+    "imbalance_ratio": 30.8,
+    "majority_share": 0.2994,
+    "normalized_entropy": 0.8768,
+    "effective_categories": 4.81,
+    "gini_impurity": 0.7744,
     "empty_categories": []
    }
   },
@@ -479,23 +479,22 @@
   },
   "p12_heldout": {
    "counts": {
-    "ttc<1.5s": 0,
-    "ttc1.5-3s": 7,
-    "ttc3-5s": 19,
-    "ttc5-10s": 12,
+    "ttc<1.5s": 1,
+    "ttc1.5-3s": 3,
+    "ttc3-5s": 18,
+    "ttc5-10s": 15,
     "ttc>=10s": 0,
     "not_closing": 0
    },
    "metrics": {
-    "n": 38,
+    "n": 37,
     "k": 6,
-    "imbalance_ratio": 2.71,
-    "majority_share": 0.5,
-    "normalized_entropy": 0.5705,
-    "effective_categories": 2.78,
-    "gini_impurity": 0.6163,
+    "imbalance_ratio": 18.0,
+    "majority_share": 0.4865,
+    "normalized_entropy": 0.5681,
+    "effective_categories": 2.77,
+    "gini_impurity": 0.5917,
     "empty_categories": [
-     "ttc<1.5s",
      "ttc>=10s",
      "not_closing"
     ]
@@ -527,21 +526,21 @@
   },
   "p12_train_pool": {
    "counts": {
-    "ttc<1.5s": 1,
-    "ttc1.5-3s": 11,
-    "ttc3-5s": 50,
-    "ttc5-10s": 33,
+    "ttc<1.5s": 2,
+    "ttc1.5-3s": 15,
+    "ttc3-5s": 47,
+    "ttc5-10s": 30,
     "ttc>=10s": 2,
     "not_closing": 0
    },
    "metrics": {
-    "n": 97,
+    "n": 96,
     "k": 6,
-    "imbalance_ratio": 50.0,
-    "majority_share": 0.5155,
-    "normalized_entropy": 0.6041,
-    "effective_categories": 2.95,
-    "gini_impurity": 0.6052,
+    "imbalance_ratio": 23.5,
+    "majority_share": 0.4896,
+    "normalized_entropy": 0.6499,
+    "effective_categories": 3.2,
+    "gini_impurity": 0.6374,
     "empty_categories": [
      "not_closing"
     ]
@@ -550,13 +549,13 @@
  },
  "tags": {
   "all_frames": {
-   "n": 3374,
+   "n": 3098,
    "k": 14,
-   "imbalance_ratio": 39.41,
-   "majority_share": 0.257,
-   "normalized_entropy": 0.839,
-   "effective_categories": 9.15,
-   "gini_impurity": 0.8565,
+   "imbalance_ratio": 172.4,
+   "majority_share": 0.2782,
+   "normalized_entropy": 0.8238,
+   "effective_categories": 8.79,
+   "gini_impurity": 0.848,
    "empty_categories": []
   }
  },
@@ -564,8 +563,8 @@
   "class_rows": 0.0223,
   "distance": 0.0206,
   "occlusion": 0.073,
-  "ttc": 0.3354,
-  "scenario_tags": 0.1523
+  "ttc": 0.3189,
+  "scenario_tags": 0.1586
  },
  "p12_split_frames": {
   "eval": 119,

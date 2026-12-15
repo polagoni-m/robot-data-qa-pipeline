@@ -1,8 +1,2 @@
 check,drive,track_id,frame,detail
-teleport_speed,2011_09_26_drive_0093_sync,30,310,"speed in 3.1 m/s, out - m/s, skipping this row - m/s, limit 3"
 position_spike,2011_09_26_drive_0009_sync,54,180,1.01 m from the interpolated position (limit 1 m)
-class_speed_implausible,2011_09_26_drive_0093_sync,20,191,"Pedestrian track of 40 frames, median speed 11.6 m/s > limit 7"
-class_speed_implausible,2011_09_26_drive_0093_sync,22,197,"Pedestrian track of 38 frames, median speed 11.7 m/s > limit 7"
-class_speed_implausible,2011_09_26_drive_0093_sync,30,289,"Person (sitting) track of 22 frames, median speed 4.0 m/s > limit 3"
-class_speed_implausible,2011_09_26_drive_0093_sync,59,198,"Pedestrian track of 42 frames, median speed 11.8 m/s > limit 7"
-class_speed_implausible,2011_09_26_drive_0093_sync,65,117,"Person (sitting) track of 39 frames, median speed 5.8 m/s > limit 3"

@@ -127,15 +127,15 @@ row with its neighbours. Thresholds come from `qa_class_limits` (per class) and 
 | T2 | `size_jump.sql` | rows whose l, w or h deviates from the track median | 10% vehicles, 15% people | 1.000 / 0.918 | 0 |
 | T3 | `track_gap.sql` | `frame - LAG(frame) > 1` | any skipped frame | 1.000 / 1.000 | 0 |
 | T4 | `id_switch.sql` | a track that starts 1-3 frames after another track of the same class ended, within 2 m of where that track was heading | 2.0 m, 3 frames | 0.987 / 1.000 | 0 |
-| T5 | `teleport_speed.sql` | speed into and out of a row above the class limit while skipping the row is plausible | class `vmax_mps` | 0.929 / 0.433 | 1 |
+| T5 | `teleport_speed.sql` | speed into and out of a row above the class limit while skipping the row is plausible | class `vmax_mps` | 1.000 / 0.473 | 0 |
 | T5 | `position_spike.sql` | distance to the position interpolated between `LAG` and `LEAD`, local maximum only | class `spike_m` | 0.964 / 0.880 | 1 |
 | T6 | `heading_flip.sql` | heading change from the previous AND to the next row above the threshold | 90° | 1.000 / 1.000 | 0 |
 | T7 | `duplicate_track.sql` | two tracks closer than max(0.4 m, half the narrower width) in the same frame; the shorter track is flagged | see left | 0.998 / 0.750 | 0 |
-| T8 | `class_speed_implausible.sql` | tracks whose median speed is above the class limit | class `vmax_mps` | not scored (no injected type) | 5 tracks |
+| T8 | `class_speed_implausible.sql` | tracks whose median speed is above the class limit | class `vmax_mps` | not scored (no injected type) | 0 |
 
 Where the checks stop seeing errors (`results/av_label_qa/recall_by_magnitude.csv`): size changes
 below 10% (recall 0 of 21), position offsets below 1 m (1 of 19), duplicates offset by 0.75-1.0 m
-(27 of 198). For position errors the speed rule alone finds 43% of the injected offsets and the
+(27 of 198). For position errors the speed rule alone finds 47% of the injected offsets and the
 spike rule 88%: a speed limit only fires when the offset is more than the class could cover in 0.1 s,
 while the spike rule compares the row with its own neighbours.
 
@@ -154,15 +154,13 @@ decides:
    flag as "accepted", with a short reason. If one rule produces many accepted flags, the threshold or
    the rule is reviewed, not the labels.
 3. **Upstream data problem** (bad ego pose, timestamps): send to the data pipeline owner; the label is
-   not changed. Example from this project: the GPS position of KITTI drive 0093 jumps by up to 9 m per
-   frame (`results/av_label_qa/oxts_gps_jumps.json`). Placing the labels in a world frame with that
-   position would make every object in those frames look like it teleported, so the checks use a
-   dead-reckoned ego trajectory instead (`src/rdqa/avqa/labels3d.py`).
+   not changed. Example from this project: in KITTI drive 0093 the GPS position jumps by up to 9 m per
+   frame (`results/av_label_qa/oxts_gps_jumps.json`) and the OXTS velocity is wrong for long stretches
+   (7.3 m/s sideways around frame 153, driving backwards around frame 271). With that ego motion, three
+   pedestrian tracks looked like they moved at ~11.7 m/s. The world frame of drive 0093 therefore uses a
+   velocity measured by LiDAR scan matching (`results/av_label_qa/ego_velocity_check.json`,
+   `src/rdqa/avqa/lidar_odometry.py`), and those flags disappear.
 
-What the checks found on the unmodified KITTI labels (`results/av_label_qa/clean_label_flags.csv`):
-three Pedestrian tracks in drive 0093 move at a median 11.6-11.8 m/s and two Person (sitting) tracks at
-4.0 and 5.8 m/s. Those speeds do not fit the class: they are probably cyclists or other moving riders
-labelled with the wrong class, or tracks placed on the wrong object. One car row in drive 0009 lies
-1.01 m off its interpolated path (just above the 1.0 m limit) and the last row of one of the sitting-person
-tracks is above its speed limit. None of these were checked against the images; they are flags to review,
-not confirmed errors.
+What the checks found on the unmodified KITTI labels (`results/av_label_qa/clean_label_flags.csv`): one
+car row in drive 0009 lies 1.01 m off its interpolated path (just above the 1.0 m limit). It was not
+checked against the images; it is a flag to review, not a confirmed error.
