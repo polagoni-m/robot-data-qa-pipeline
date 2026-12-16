@@ -18,8 +18,8 @@ Schema v2 (changes)
        camera image. In Parquet it is also a top-level ``qc_score`` float column for filtering without
        decoding JSON.
 
-Readers that only know v1 keep working through ``to_version(sample, 1)`` (the compatibility reader in
-``compat.py``), and v1 data can be read as v2 with ``to_version(sample, 2)``.
+Readers that only know v1 keep working through ``to_version(sample, 1)`` (the compatibility reader
+``reader.iter_samples(..., as_version=1)``), and v1 data can be read as v2 with ``to_version(sample, 2)``.
 """
 
 from __future__ import annotations

@@ -195,8 +195,9 @@ class ParquetShardWriter:
         tmp = self.path.with_name(self.path.name + ".tmp")
         pq.write_table(table, tmp, row_group_size=rg_rows, compression=comp, use_dictionary=False,
                        write_statistics=["__key__"])
-        with open(tmp, "rb") as f:
+        with open(tmp, "rb+") as f:
             h = hashlib.sha256(f.read()).hexdigest()
+            os.fsync(f.fileno())  # durable before the rename, like the tar writer
         size = tmp.stat().st_size
         os.replace(tmp, self.path)
         n_rg = pq.ParquetFile(self.path).num_row_groups

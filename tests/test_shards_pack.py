@@ -136,3 +136,26 @@ def test_s3_client_is_per_process():
     assert b.c is c1
     b._pid = -1  # as seen from a forked DataLoader worker
     assert b.c is not c1
+
+
+def test_s3_delete_prefix_matches_whole_path_component():
+    import os
+
+    from rdqa.shards.blobio import S3Blobs
+
+    class FakeS3:
+        def __init__(self):
+            self.prefixes, self.deleted = [], []
+
+        def list_object_versions(self, Bucket, Prefix, **kw):
+            self.prefixes.append(Prefix)
+            keys = ["d/v001/a.tar", "d/v0010/b.tar"]
+            return {"Versions": [{"Key": k, "VersionId": "1"} for k in keys if k.startswith(Prefix)]}
+
+        def delete_objects(self, Bucket, Delete):
+            self.deleted += [o["Key"] for o in Delete["Objects"]]
+
+    b = S3Blobs("s3://bucket/d/v001")
+    b._c, b._pid = FakeS3(), os.getpid()
+    assert b.delete_prefix() == 1
+    assert b._c.prefixes == ["d/v001/"] and b._c.deleted == ["d/v001/a.tar"]

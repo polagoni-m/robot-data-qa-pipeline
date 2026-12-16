@@ -154,8 +154,9 @@ class S3Blobs:
         return {"key": self.key(rel), "version_id": r.get("VersionId"), "etag": r.get("ETag", "").strip('"')}
 
     def delete_prefix(self) -> int:
-        """Delete every object version under the prefix (cleanup of generated data)."""
-        n, kw = 0, {"Bucket": self.bucket, "Prefix": self.prefix}
+        """Delete every object version under the prefix (cleanup of generated data). The prefix is matched
+        as a directory, so ``.../v001`` does not also delete ``.../v0010/...``."""
+        n, kw = 0, {"Bucket": self.bucket, "Prefix": self.prefix + "/" if self.prefix else ""}
         while True:
             r = self.c.list_object_versions(**kw)
             objs = [{"Key": v["Key"], "VersionId": v["VersionId"]}
