@@ -276,7 +276,7 @@ and every number below in [`results/shards/SUMMARY.md`](results/shards/SUMMARY.m
 | result (source file in `results/shards/`) | value |
 |---|---|
 | KITTI 7 drives, 1,285 samples -> 28 WebDataset / 28 Parquet shards (`packaging.json`) | 3.46 GB / 3.45 GB, packed in 64.2 s |
-| LeRobot 767 episodes, 56,737 frames -> 14 WebDataset / 10 Parquet shards | 1.51 GB / 1.18 GB (tar headers cost 28% on ~23 KB samples) |
+| LeRobot 767 episodes, 56,737 frames -> 14 WebDataset / 10 Parquet shards | 1.51 GB / 1.18 GB (tar headers cost 28% on ~22 KB samples) |
 | Verify from MinIO, KITTI WebDataset (`verify_s3_v001.json`) | 28 shards, 6.49 s, exit 0 |
 | Faults on real KITTI shards, 3 seeds x 2 formats (`fault_demo_kitti.json`) | every fault caught: bit flip 16, truncate 88, drop 4, duplicate sample 32, duplicate shard 32, split leak 160 |
 | Migration crash after 3 of 14 shards, resume (`migration_v001_to_v002.json`) | 3 reused, 11 migrated; manifest byte-identical to a clean run; rerun 0.027 s, 0 rewritten |

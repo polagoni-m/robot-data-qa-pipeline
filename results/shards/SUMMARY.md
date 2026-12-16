@@ -24,7 +24,7 @@ drive (P12's split: train 4 drives, eval 2, newsite 1), LeRobot by episode hash
 | | | Parquet | 10 | 1,179,420,345 | 52.15 / 123.11 / 123.15 | |
 
 - LeRobot episodes per split: train 622, val 73, test 72. KITTI samples: train 735, eval 355, newsite 195.
-- The tar format costs 28% more bytes than Parquet for LeRobot (1.51 GB vs 1.18 GB): each ~23 KB frame
+- The tar format costs 28% more bytes than Parquet for LeRobot (1.51 GB vs 1.18 GB): each ~22 KB frame
   has 6 tar members, each with a 512-byte header and padding, while Parquet ZSTD-compresses the JSON
   columns. For KITTI (~2.7 MB per sample) the difference is 0.2%.
 - Real defects carried into the QC flags: 2 frames of drive 0009 have a camera image but no LiDAR scan
@@ -181,7 +181,7 @@ a real model, where overlapping host-to-device copies with compute is what pinni
 Peak 19.2 GB of generated data on disk (v1 + v2 of both datasets in both formats). While v1 was also in
 MinIO: 9.6 GB local + 9.6 GB MinIO. The MinIO copies were deleted after the S3 verification (MinIO
 frees the space a few seconds after the delete; the log entry was taken immediately and still shows it).
-The study subsets used 9.5 GB locally plus their MinIO copies. All generated shards were deleted at the
+The study subsets used about 10 GB (9.97 GB, per study_prep.json) locally plus their MinIO copies. All generated shards were deleted at the
 end; only manifests, receipts and results are committed.
 
 ## Bug found by the study
