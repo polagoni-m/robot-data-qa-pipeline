@@ -1,0 +1,135 @@
+{
+ "kitti": {
+  "drives": [
+   "2011_09_26_drive_0009_sync",
+   "2011_09_26_drive_0023_sync"
+  ],
+  "variants": {
+   "small/wds": {
+    "target_mb": 16.0,
+    "shards": 81,
+    "bytes": 1257758720,
+    "samples": 461,
+    "units": 81
+   },
+   "small/parquet": {
+    "target_mb": 16.0,
+    "shards": 81,
+    "bytes": 1254776311,
+    "samples": 461,
+    "units": 287
+   },
+   "medium/wds": {
+    "target_mb": 128.0,
+    "shards": 10,
+    "bytes": 1257328640,
+    "samples": 461,
+    "units": 10
+   },
+   "medium/parquet": {
+    "target_mb": 128.0,
+    "shards": 10,
+    "bytes": 1254439304,
+    "samples": 461,
+    "units": 157
+   },
+   "large/wds": {
+    "target_mb": 512.0,
+    "shards": 3,
+    "bytes": 1257287680,
+    "samples": 461,
+    "units": 3
+   },
+   "large/parquet": {
+    "target_mb": 512.0,
+    "shards": 3,
+    "bytes": 1254427201,
+    "samples": 461,
+    "units": 155
+   }
+  },
+  "perfile": {
+   "samples": 461,
+   "files": 2303,
+   "bytes": 1255601831
+  }
+ },
+ "lerobot": {
+  "episodes": 100,
+  "variants": {
+   "small/wds": {
+    "target_mb": 4.0,
+    "shards": 47,
+    "bytes": 191836160,
+    "samples": 7172,
+    "units": 47
+   },
+   "small/parquet": {
+    "target_mb": 4.0,
+    "shards": 39,
+    "bytes": 150288394,
+    "samples": 7172,
+    "units": 163
+   },
+   "medium/wds": {
+    "target_mb": 16.0,
+    "shards": 14,
+    "bytes": 191621120,
+    "samples": 7172,
+    "units": 14
+   },
+   "medium/parquet": {
+    "target_mb": 16.0,
+    "shards": 10,
+    "bytes": 150056909,
+    "samples": 7172,
+    "units": 39
+   },
+   "large/wds": {
+    "target_mb": 64.0,
+    "shards": 5,
+    "bytes": 191580160,
+    "samples": 7172,
+    "units": 5
+   },
+   "large/parquet": {
+    "target_mb": 64.0,
+    "shards": 4,
+    "bytes": 150018661,
+    "samples": 7172,
+    "units": 20
+   }
+  },
+  "perfile": {
+   "samples": 7172,
+   "files": 43032,
+   "bytes": 155868471
+  }
+ },
+ "upload_seconds": {
+  "kitti/small/wds": 3.299,
+  "kitti/small/parquet": 20.611,
+  "kitti/medium/wds": 14.331,
+  "kitti/medium/parquet": 17.663,
+  "kitti/large/wds": 16.847,
+  "kitti/large/parquet": 17.796,
+  "kitti/perfile": 18.36,
+  "lerobot/small/wds": 3.209,
+  "lerobot/small/parquet": 2.508,
+  "lerobot/medium/wds": 2.663,
+  "lerobot/medium/parquet": 1.689,
+  "lerobot/large/wds": 8.851,
+  "lerobot/large/parquet": 2.027,
+  "lerobot/perfile": 316.98
+ },
+ "environment": {
+  "cpu": "AMD Ryzen 5 8645HS w/ Radeon 760M Graphics",
+  "logical_cpus": 12,
+  "mem_mb": 15620,
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.12.3",
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "minio": "pgsty/minio:RELEASE.2026-08-04T00-00-00Z, single node, Docker on the same WSL2 VM"
+ }
+}

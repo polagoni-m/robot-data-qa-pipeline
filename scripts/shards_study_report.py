@@ -116,13 +116,14 @@ def plots(s: pd.DataFrame) -> list[str]:
                 _errline(axes[0][j], x, sub, c, m, lab)
                 axes[1][j].plot(x, sub["same_group_adjacent"], color=c, marker=m, linewidth=2, label=lab,
                                 markeredgecolor="white")
-                axes[0][j].set_xticks(x, [str(b) for b in sub["buffer"]])
-                axes[1][j].set_xticks(x, [str(b) for b in sub["buffer"]])
+                axes[0][j].set_xticks(x, [str(int(b)) for b in sub["buffer"]])
+                axes[1][j].set_xticks(x, [str(int(b)) for b in sub["buffer"]])
             pf = sh[(sh.dataset == ds) & (sh.layout == "perfile") & (sh.buffer == 1)]
             if len(pf):
                 axes[1][j].axhline(float(pf["same_group_adjacent"].iloc[0]), color=LAYOUT_STYLE["perfile"][0],
                                    linestyle="--", linewidth=1.5, label="one file per field, full random order")
             _ax_style(axes[0][j], f"{ds}: throughput vs shuffle buffer (local, 4 workers)", "samples/s")
+            axes[0][j].set_ylim(bottom=0)
             _ax_style(axes[1][j], f"{ds}: batch mixing", "adjacent in-batch pairs\nfrom the same drive/episode")
             axes[1][j].set_xlabel("shuffle buffer (samples per worker)", fontsize=9)
             axes[1][j].set_ylim(0, 1.05)

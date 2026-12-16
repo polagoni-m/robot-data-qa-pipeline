@@ -1,0 +1,6 @@
+{
+ "gpu_memory_used_mb_before": 176,
+ "gpu_memory_total_mb": 6141,
+ "peak_gpu_memory_allocated_mb_this_process": 53.3,
+ "gpu_memory_used_mb_after": 354
+}

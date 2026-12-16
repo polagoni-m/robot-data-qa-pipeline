@@ -19,6 +19,16 @@
    "phase": "after migrate to v002",
    "work_dir_bytes": 19206690338,
    "minio_data_bytes": 234061
+  },
+  {
+   "phase": "before cleanup",
+   "work_dir_bytes": 12291189268,
+   "minio_data_bytes": 146561
+  },
+  {
+   "phase": "after deleting packaged datasets",
+   "work_dir_bytes": 5383,
+   "minio_data_bytes": 146561
   }
  ]
 }
