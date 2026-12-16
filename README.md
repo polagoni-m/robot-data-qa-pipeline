@@ -251,6 +251,61 @@ Not executed (see Limitations). `k8s/pipeline-job.yaml` describes the same reduc
 `scripts/kind_run.sh` creates the cluster, loads the runtime image, connects the node to the Compose
 network, applies the Job and saves its logs and duration to `results/kind_reduced/`.
 
+## Dataset shards extension: WebDataset / Parquet packaging, manifests, integrity, schema migration, loader throughput
+
+The same KITTI and LeRobot data packed for training at scale (laptop scale: about 5 GB per packed copy,
+at most 19.2 GB of generated shards at once; not petabytes). Code in `src/rdqa/shards/`, full results
+and every number below in [`results/shards/SUMMARY.md`](results/shards/SUMMARY.md).
+
+- **Packer** (`packer.py`, `formats.py`, `sources.py`): KITTI samples = camera PNG + LiDAR (`.npy`,
+  float32 N x 4) + calibration + 2D reference boxes, 3D tracklet boxes and P12 auto-labels + QC flags;
+  LeRobot samples = front and wrist frames + state + action + task + QC flags. Written as WebDataset tar
+  and Parquet shards with a target size, deterministic keys (`<dataset>/<drive or episode>/<index>`),
+  split-pure shards and no drive/episode in two splits. Same input -> same bytes.
+- **Manifest** per dataset version and format (`manifest.json` + `manifest.parquet`): per-shard SHA-256,
+  bytes, sample count, key digest, groups, schema version, and lineage (source file digests, P12 MinIO
+  object keys, DVC md5 check against `dvc.lock`, code commit). Upload to MinIO with bucket versioning,
+  shards first and the manifest last; object version ids go into an upload receipt.
+- **Verifier** (`python -m rdqa.shards verify <dir or s3://...>`): recomputes SHA-256, checks sizes,
+  reads every shard, compares counts and key digests, finds duplicate keys and split leakage. Exit code
+  bitmask: 4 missing, 8 size, 16 checksum, 32 duplicate, 64 unreadable/count, 128 leakage; 3 bad manifest.
+- **Schema v1 -> v2** (`schema.py`, `migrate.py`): rename `labels` -> `annotations`, add a backfilled
+  `qc_score`. Shard-by-shard rewrite with an atomic checkpoint keyed by source-shard SHA-256: resumable,
+  idempotent, incremental. A compatibility reader serves v2 data to v1 readers and v1 data to v2 readers.
+
+| result (source file in `results/shards/`) | value |
+|---|---|
+| KITTI 7 drives, 1,285 samples -> 28 WebDataset / 28 Parquet shards (`packaging.json`) | 3.46 GB / 3.45 GB, packed in 64.2 s |
+| LeRobot 767 episodes, 56,737 frames -> 14 WebDataset / 10 Parquet shards | 1.51 GB / 1.18 GB (tar headers cost 28% on ~23 KB samples) |
+| Verify from MinIO, KITTI WebDataset (`verify_s3_v001.json`) | 28 shards, 6.49 s, exit 0 |
+| Faults on real KITTI shards, 3 seeds x 2 formats (`fault_demo_kitti.json`) | every fault caught: bit flip 16, truncate 88, drop 4, duplicate sample 32, duplicate shard 32, split leak 160 |
+| Migration crash after 3 of 14 shards, resume (`migration_v001_to_v002.json`) | 3 reused, 11 migrated; manifest byte-identical to a clean run; rerun 0.027 s, 0 rewritten |
+| Compatibility reader | 56,737 / 56,737 LeRobot and 1,285 / 1,285 KITTI v2 samples read as v1 equal the v1 samples |
+| LeRobot from MinIO, 8 workers: per-file vs WebDataset vs Parquet (`throughput_summary.csv`) | 349 vs 4,369 vs 6,224 samples/s |
+| KITTI local, 8 workers: WebDataset 512 MB shards (3 shards) vs 16 MB (81 shards) | 149 vs 307 samples/s |
+
+The throughput study (`scripts/shards_study.py`, plots in `results/shards/plots/`) covers num_workers
+{0, 1, 2, 4, 8} x {WebDataset, Parquet, one file per field} x 3 shard sizes x {local disk, MinIO}, a
+shuffle-buffer sweep and a small GPU step with pin_memory / AMP; 3 timed repeats per config, median and
+min-max reported. It ran on a shared laptop under WSL2 (another job was using ~1.6 cores), with a warm
+page cache and MinIO on the same machine, so it measures format, request and decode overhead, not disk
+or network bandwidth. Main findings: one object per field collapses on S3 for small samples (12.5x to
+29x slower than shards), large decode-bound samples barely care about layout locally, and fewer shards
+than workers caps throughput (Parquet row groups avoid it). A bug the study found: forked DataLoader
+workers shared the parent's boto3 connection pool and corrupted ranged reads; the S3 client is now per
+process and those runs were redone.
+
+```bash
+docker compose -p rdqa-shards -f docker/shards-minio.yml --env-file .env up -d   # MinIO on :29000
+export RDQA_S3_ENDPOINT=http://localhost:29000
+python -m rdqa.shards pack kitti --out ~/work/shards --version v001 --target-mb 128 --p12-data data
+python -m rdqa.shards upload ~/work/shards/kitti/v001/wds s3://rdqa-shards/datasets/kitti/v001/wds
+python -m rdqa.shards verify s3://rdqa-shards/datasets/kitti/v001/wds; echo "exit $?"
+python -m rdqa.shards migrate ~/work/shards/kitti/v001/wds ~/work/shards/kitti/v002/wds --workers 4
+python scripts/shards_package_demo.py    # the full run recorded in results/shards/
+python scripts/shards_study.py           # throughput study (~1 h), then scripts/shards_study_report.py
+```
+
 ## How to run
 
 Prerequisites: Docker, Python 3.12, an NVIDIA GPU for the full profile (the reduced profile is CPU-only),
@@ -296,6 +351,8 @@ reduced pipeline as a Job against the Compose services. See Limitations: this wa
   a person. The review "reviewer" is a script that reads these reference boxes.
 - **Hours saved is an estimate** from assumed per-action times, not a measurement.
 - **Baseline class mapping** (person → pedestrian, person + bicycle → cyclist) is a heuristic.
+- **Dataset shards: laptop scale.** The shard study ran on a few GB on one shared laptop (WSL2, warm page cache,
+  MinIO on the same machine); see `results/shards/SUMMARY.md`.
 - **The gate rejected the candidate**; no model is promoted to `champion` in this run.
 - **Kubernetes Job not executed.** kind needs the `kindest/node` image (~1 GB) and the kind binary, which
   were not downloaded because the shared machine was below its free-disk floor during this build. The
