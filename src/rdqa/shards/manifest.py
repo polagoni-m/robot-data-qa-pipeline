@@ -108,6 +108,12 @@ def parse(data: bytes) -> dict:
             raise ManifestError(f"shard entry {s.get('path')} misses {miss}")
     if content_digest(m["shards"]) != m["content_digest"]:
         raise ManifestError("content_digest does not match the shard list (manifest edited or damaged)")
+    # totals and per-split summaries are derived from the shard list; content_digest does not cover
+    # them, so check them here (an edited total would otherwise pass)
+    ref = build(m["dataset"], m["dataset_version"], m["schema_version"], m["format"], m["fields"], m["shards"])
+    bad = [k for k in ("num_samples", "num_shards", "bytes", "splits") if k in m and m[k] != ref[k]]
+    if bad:
+        raise ManifestError(f"manifest {bad} do not match its shard list (manifest edited or damaged)")
     return m
 
 

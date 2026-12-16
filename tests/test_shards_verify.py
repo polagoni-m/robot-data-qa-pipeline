@@ -104,3 +104,24 @@ def test_cli_exit_codes(tmp_path):
     out = subprocess.run(run + ["--json", str(tmp_path / "r.json")], capture_output=True, text=True)
     assert out.returncode == MISSING and "missing" in out.stdout
     assert subprocess.run([sys.executable, "-m", "rdqa.shards.verify"], capture_output=True).returncode == 2
+
+
+@pytest.mark.parametrize("edit", ["total", "split", "groups"])
+def test_edited_totals_or_splits_are_invalid_manifest(tmp_path, edit):
+    import json
+
+    from rdqa.shards.packer import Packer, pack
+    from rdqa.shards.schema import field_names
+    from rdqa.shards.sources import synthetic_samples
+    from rdqa.shards.verify import verify
+
+    pack(synthetic_samples(), [Packer(tmp_path, "synthetic", "v1", 1, "wds", field_names("synthetic", 1), 20000)])
+    m = json.loads((tmp_path / "manifest.json").read_text())
+    if edit == "total":
+        m["num_samples"] += 1
+    elif edit == "split":
+        m["splits"]["train"]["num_samples"] += 1
+    else:
+        m["splits"]["train"]["groups"].append("g999")
+    (tmp_path / "manifest.json").write_text(json.dumps(m))
+    assert verify(str(tmp_path))["exit_code"] == 3
