@@ -13,7 +13,7 @@
   ],
   "rule": "alert if any feature PSI > 0.25 (psi) / any KS p < 0.01/n_features (ks)",
   "windows_per_condition": 200,
-  "detector_weights": "/home/mayank/ws/robot-data-qa-pipeline/data/models/candidate_auto.pt",
+  "detector_weights": "~/ws/robot-data-qa-pipeline/data/models/candidate_auto.pt",
   "rows": [
     {
       "condition": "heldout/none/0",

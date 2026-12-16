@@ -6,18 +6,18 @@ name: rdqa
 nodes:
   - role: control-plane
     extraMounts:
-      - hostPath: /home/mayank/venvs/rdqa
-        containerPath: /home/mayank/venvs/rdqa
+      - hostPath: RDQA_HOME/venvs/rdqa
+        containerPath: RDQA_HOME/venvs/rdqa
         readOnly: true
-      - hostPath: /home/mayank/ws/robot-data-qa-pipeline
-        containerPath: /home/mayank/ws/robot-data-qa-pipeline
-      - hostPath: /home/mayank/.cache/huggingface
+      - hostPath: RDQA_HOME/ws/robot-data-qa-pipeline
+        containerPath: RDQA_HOME/ws/robot-data-qa-pipeline
+      - hostPath: RDQA_HOME/.cache/huggingface
         containerPath: /hf-cache
-      - hostPath: /home/mayank/.cache/torch
+      - hostPath: RDQA_HOME/.cache/torch
         containerPath: /torch-cache
-      - hostPath: /home/mayank/data/av/kitti_raw
+      - hostPath: RDQA_HOME/data/av/kitti_raw
         containerPath: /sources/kitti_raw
         readOnly: true
-      - hostPath: /home/mayank/data/vla/demos_v1
+      - hostPath: RDQA_HOME/data/vla/demos_v1
         containerPath: /sources/demos_v1
         readOnly: true
