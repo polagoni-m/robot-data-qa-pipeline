@@ -3,8 +3,8 @@
 All numbers below are copied from the files in this directory. Everything ran on one laptop
 (Ryzen 5 8645HS, 6 cores / 12 threads, 15.6 GB RAM visible to WSL2, RTX 4050 Laptop 6 GB, Windows 11 +
 WSL2 Ubuntu 24.04, `study_prep.json`). The laptop was shared: during the throughput study an Android
-emulator from another job was running (about 1.6 cores, 2.3 GB), and the 1-minute load average per run
-ranged from 2.7 to 24.9 (`load1` in `throughput_raw.jsonl`). **Scale: about 5 GB per packed copy
+emulator from another job was running (about 1.6 cores, 2.3 GB), and the 1-minute load average ranged
+from 2.5 to 28.5 per run (`load1` in `throughput_raw.jsonl`; 2.7 to 24.9 as the median per config). **Scale: about 5 GB per packed copy
 (3.5 GB KITTI + 1.5 GB LeRobot as WebDataset), at most 19.2 GB (10^9 bytes) of generated shards on disk
 at once. Not "petabyte
 scale"; the point is the mechanics (manifests, integrity, migration, loader behaviour), measured
@@ -66,7 +66,7 @@ fault on a fresh copy, 3 seeds, both formats (36 faulted copies + 2 clean):
 | leak_split (train shard also listed under eval) | 160 | duplicate key + split leakage |
 
 The unit tests repeat this on synthetic data and also cover a damaged tar header (exit 80), an edited
-or invalid manifest (exit 3), quick mode (size only) and an unlisted stray file (warning, exit 0).
+or invalid manifest, including totals or split summaries that disagree with the shard list (exit 3), quick mode (size only) and an unlisted stray file (warning, exit 0).
 
 ## 4. Schema v1 -> v2 migration (`migration_v001_to_v002.json`, `manifests/*/v002/`)
 
