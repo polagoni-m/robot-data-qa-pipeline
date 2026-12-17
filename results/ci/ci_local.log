@@ -10,7 +10,7 @@ All checks passed!
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 New https://pypi.org/project/ultralytics/8.4.239 available 😃 Update with 'pip install -U ultralytics'
 Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
-[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=8, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/data.yaml, degrees=0.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=15, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=416, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=None, mixup=0.0, mode=train, model=/home/mayank/.cache/huggingface/hub/models--Ultralytics--YOLOv8/snapshots/27f858f2dc238503a66ce10248cf7ec71a3ded5d/yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=train, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke, quantize=None, rect=False, resume=False, retina_masks=True, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=7, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, tile_overlap=0.2, time=None, tracker=ultralytics-tracker.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=8, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=<repo>/runs/ci_smoke/data/data.yaml, degrees=0.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=15, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=416, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=None, mixup=0.0, mode=train, model=~/.cache/huggingface/hub/models--Ultralytics--YOLOv8/snapshots/27f858f2dc238503a66ce10248cf7ec71a3ded5d/yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=train, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=<repo>/runs/ci_smoke, quantize=None, rect=False, resume=False, retina_masks=True, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=<repo>/runs/ci_smoke/train, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=7, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, tile_overlap=0.2, time=None, tracker=ultralytics-tracker.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
 Overriding model.yaml nc=80 with nc=3
 
                    from  n    params  module                                       arguments                     
@@ -43,16 +43,16 @@ Remapped 1/3 cls head rows from pretrained weights by class name
 Transferred 355/355 items from pretrained weights
 Freezing layer 'model.22.dfl.conv.weight'
 [34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 1894.3±574.4 MB/s, size: 33.8 KB)
-[K[34m[1mtrain: [0mScanning /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/labels/train... 64 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 64/64 877.0it/s 0.1s
-[34m[1mtrain: [0mNew cache created: /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/labels/train.cache
+[K[34m[1mtrain: [0mScanning <repo>/runs/ci_smoke/data/labels/train... 64 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 64/64 877.0it/s 0.1s
+[34m[1mtrain: [0mNew cache created: <repo>/runs/ci_smoke/data/labels/train.cache
 [34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2093.2±425.0 MB/s, size: 34.3 KB)
-[K[34m[1mval: [0mScanning /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/labels/val... 16 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 16/16 878.4it/s 0.0s
-[34m[1mval: [0mNew cache created: /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/labels/val.cache
+[K[34m[1mval: [0mScanning <repo>/runs/ci_smoke/data/labels/val... 16 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 16/16 878.4it/s 0.0s
+[34m[1mval: [0mNew cache created: <repo>/runs/ci_smoke/data/labels/val.cache
 [34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically... 
 [34m[1moptimizer:[0m AdamW(lr=0.001429, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
 Using 64 train, 16 val images for fraction=1.0 at imgsz=416
 Using 0 dataloader workers
-Logging results to [1m/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train[0m
+Logging results to [1m<repo>/runs/ci_smoke/train[0m
 Starting training for 15 epochs...
 
       Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
@@ -132,10 +132,10 @@ Closing dataloader mosaic
                    all         16         33      0.984          1          1      0.922
 
 15 epochs completed in 0.034 hours.
-Optimizer stripped from /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/last.pt, 6.5MB
-Optimizer stripped from /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.pt, 6.5MB
+Optimizer stripped from <repo>/runs/ci_smoke/train/weights/last.pt, 6.5MB
+Optimizer stripped from <repo>/runs/ci_smoke/train/weights/best.pt, 6.5MB
 
-Validating /home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.pt...
+Validating <repo>/runs/ci_smoke/train/weights/best.pt...
 Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
 Model summary (fused): 73 layers, 3,133,193 parameters, 0 gradients, 8.6 GFLOPs
 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 8.5it/s 0.1s
@@ -144,16 +144,16 @@ Speed: 0.0ms preprocess, 5.8ms inference, 0.0ms loss, 0.5ms postprocess per imag
 Ultralytics 8.4.237 🚀 Python-3.12.3 torch-2.15.0+cu132 CPU (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics)
 Model summary (fused): 73 layers, 3,133,193 parameters, 0 gradients, 3.7 GFLOPs
 
-[34m[1mPyTorch:[0m starting from '/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.pt' with input shape (1, 3, 416, 416) BCHW and output shape(s) (1, 7, 3549) (6.2 MB)
+[34m[1mPyTorch:[0m starting from '<repo>/runs/ci_smoke/train/weights/best.pt' with input shape (1, 3, 416, 416) BCHW and output shape(s) (1, 7, 3549) (6.2 MB)
 
 [34m[1mONNX:[0m starting export with onnx 1.23.2 opset 17...
 [34m[1mONNX:[0m slimming with onnxslim 0.1.99...
-[34m[1mONNX:[0m export success ✅ 0.9s, saved as '/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.onnx' (12.1 MB)
+[34m[1mONNX:[0m export success ✅ 0.9s, saved as '<repo>/runs/ci_smoke/train/weights/best.onnx' (12.1 MB)
 
 Export complete (1.0s)
-Results saved to [1m/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.onnx[0m
-Predict:         yolo predict task=detect model=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.onnx imgsz=416 
-Validate:        yolo val task=detect model=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/train/weights/best.onnx imgsz=416 data=/home/mayank/ws/robot-data-qa-pipeline/runs/ci_smoke/data/data.yaml 
+Results saved to [1m<repo>/runs/ci_smoke/train/weights/best.onnx[0m
+Predict:         yolo predict task=detect model=<repo>/runs/ci_smoke/train/weights/best.onnx imgsz=416 
+Validate:        yolo val task=detect model=<repo>/runs/ci_smoke/train/weights/best.onnx imgsz=416 data=<repo>/runs/ci_smoke/data/data.yaml 
 Visualize:       https://netron.app
 {
  "note": "synthetic CPU smoke test of the gate mechanics (not a KITTI result)",
