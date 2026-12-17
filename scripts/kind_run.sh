@@ -3,15 +3,21 @@
 # Requires: kind, kubectl, the Compose stack running (docker compose up -d minio postgres mlflow prefect).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export REPO_ROOT="$PWD"
+# the k8s manifests are templates: fill in HOME and REPO_ROOT (this checkout)
+render() { envsubst '${HOME} ${REPO_ROOT}' < "$1"; }
 OUT=results/kind_reduced
 mkdir -p "$OUT"
-kind get clusters | grep -qx rdqa || kind create cluster --config k8s/kind-config.yaml
+if ! kind get clusters | grep -qx rdqa; then
+    render k8s/kind-config.yaml > /tmp/rdqa-kind.yaml
+    kind create cluster --config /tmp/rdqa-kind.yaml
+fi
 kind load docker-image rdqa-runtime:local --name rdqa
 docker network connect rdqa-net rdqa-control-plane 2>/dev/null || true
 ip() { docker inspect -f '{{(index .NetworkSettings.Networks "rdqa-net").IPAddress}}' "$1"; }
-sed -e "s/RDQA_MINIO_HOST/$(ip rdqa-minio)/g" -e "s/RDQA_MLFLOW_HOST/$(ip rdqa-mlflow)/g" \
+render k8s/pipeline-job.yaml | sed -e "s/RDQA_MINIO_HOST/$(ip rdqa-minio)/g" -e "s/RDQA_MLFLOW_HOST/$(ip rdqa-mlflow)/g" \
     -e "s/RDQA_PREFECT_HOST/$(ip rdqa-prefect)/g" -e "s/RDQA_PG_HOST/$(ip rdqa-postgres)/g" \
-    k8s/pipeline-job.yaml > /tmp/rdqa-job.yaml
+    > /tmp/rdqa-job.yaml
 kubectl --context kind-rdqa delete job rdqa-pipeline-reduced --ignore-not-found
 t0=$(date +%s)
 kubectl --context kind-rdqa apply -f /tmp/rdqa-job.yaml

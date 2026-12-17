@@ -354,7 +354,7 @@ the KITTI raw drives listed in `params.yaml`, and a LeRobot v3 dataset folder.
 ```bash
 python3 -m venv ~/venvs/rdqa && source ~/venvs/rdqa/bin/activate
 pip install -e ".[ml,ops,dev]"
-cp .env.example .env              # set paths to the venv, repo, HF/torch caches and data sources
+REPO_ROOT=$PWD envsubst '${HOME} ${REPO_ROOT}' < .env.example > .env   # then adjust venv, HF/torch cache and data paths
 python -m rdqa.fetch_models       # Grounding DINO tiny, SlimSAM, YOLOv8n from the Hugging Face Hub
 
 docker compose build              # slim runtime image (OS + Python; the venv is bind-mounted)

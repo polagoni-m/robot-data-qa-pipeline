@@ -1,4 +1,5 @@
-# kind cluster for the reduced pipeline Job. The host paths are mounted into the node so the Job can use
+# kind cluster for the reduced pipeline Job (template: scripts/kind_run.sh fills in HOME and REPO_ROOT
+# with envsubst). The host paths are mounted into the node so the Job can use
 # the same slim runtime image + project environment as the Compose services.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
@@ -6,18 +7,18 @@ name: rdqa
 nodes:
   - role: control-plane
     extraMounts:
-      - hostPath: /home/mayank/venvs/rdqa
-        containerPath: /home/mayank/venvs/rdqa
+      - hostPath: ${HOME}/venvs/rdqa
+        containerPath: ${HOME}/venvs/rdqa
         readOnly: true
-      - hostPath: /home/mayank/ws/robot-data-qa-pipeline
-        containerPath: /home/mayank/ws/robot-data-qa-pipeline
-      - hostPath: /home/mayank/.cache/huggingface
+      - hostPath: ${REPO_ROOT}
+        containerPath: ${REPO_ROOT}
+      - hostPath: ${HOME}/.cache/huggingface
         containerPath: /hf-cache
-      - hostPath: /home/mayank/.cache/torch
+      - hostPath: ${HOME}/.cache/torch
         containerPath: /torch-cache
-      - hostPath: /home/mayank/data/av/kitti_raw
+      - hostPath: ${HOME}/data/av/kitti_raw
         containerPath: /sources/kitti_raw
         readOnly: true
-      - hostPath: /home/mayank/data/vla/demos_v1
+      - hostPath: ${HOME}/data/vla/demos_v1
         containerPath: /sources/demos_v1
         readOnly: true
