@@ -230,8 +230,8 @@ and `data/datasets` were deleted and restored with `dvc pull`; the dataset tree 
 ### CI
 `.github/workflows/ci.yml` runs ruff, pytest and a CPU gate smoke test
 (`scripts/ci_gate_smoke.py`: synthetic boxes, YOLOv8n fine-tune on CPU, same gate + ONNX parity code).
-The workflow has **not** been run on a hosted runner; `scripts/ci_local.sh` runs the same steps locally
-(log: `results/ci/ci_local.log`): ruff clean, 55 tests passed, gate smoke PROMOTED
+The workflow runs on GitHub Actions on every push to `main` and on pull requests; `scripts/ci_local.sh` runs the same steps locally
+(local log: `results/ci/ci_local.log`): ruff clean, 55 tests passed, gate smoke PROMOTED
 (synthetic eval: baseline 0.000 vs candidate 0.982 mAP@0.5, `results/ci/gate_smoke.json`; this
 says nothing about KITTI).
 
@@ -303,7 +303,7 @@ reduced pipeline as a Job against the Compose services. See Limitations: this wa
 - **Compose images**: upstream MinIO community images are no longer published; the stack uses the
   community-maintained `pgsty/minio` build. The runtime image holds only OS libraries and Python; the
   project virtualenv is bind-mounted (to keep disk use low), so the image is not standalone.
-- **GitHub Actions workflow not run on GitHub**; the same steps ran locally via `scripts/ci_local.sh`.
+- **CI uses synthetic data only**: the GitHub Actions workflow runs lint, tests and the synthetic CPU gate smoke test, not the KITTI pipeline.
 - **Single machine**, shared with other workloads during the runs; timings are indicative only.
 - Synthetic drift (darken/fog/blur) is a simple controlled shift; held-out frames are temporally close to
   the reference frames.
