@@ -319,5 +319,9 @@ results/             every number quoted above
 scripts/             CI-local, Compose/kind runners, DVC demo, summary generator
 ```
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## License
 MIT. KITTI data is under its own license (CC BY-NC-SA 3.0) and is not included in this repository.
