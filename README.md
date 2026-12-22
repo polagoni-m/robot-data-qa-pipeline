@@ -1,5 +1,9 @@
 # robot-data-qa-pipeline
 
+![Prefect pipeline run in Docker Compose](docs/media/demo.gif)
+
+*Prefect flow running in Docker Compose (reduced config): ingest + QC, Grounding DINO/SlimSAM auto-labelling, mining, DVC split, YOLOv8n training, promotion gate (rejected in this run) and drift check (excerpt of the committed log `results/compose_reduced/pipeline_container.log`, sped up)*
+
 A local, end-to-end data pipeline for robot and driving data. It ingests LeRobot-format robot
 episodes and KITTI camera frames into MinIO (S3 API) with a PostgreSQL catalog and quality checks,
 auto-labels frames with **Grounding DINO** (`IDEA-Research/grounding-dino-tiny`) plus **SlimSAM**
