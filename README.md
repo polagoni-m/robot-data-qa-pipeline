@@ -75,7 +75,9 @@ flowchart LR
 ## Results
 
 ### Quality checks: injected vs detected (`results/qc/fault_injection_table.csv`)
-Known faults were injected into copies of clean items; the same checks then ran unchanged.
+Known faults were injected into copies of items that had already passed every check; the same checks then ran
+unchanged. The clean-copy rows show that a repeat check gives the same answer. The false-alarm evidence is the
+full source data, described below the table.
 
 | item | fault | check | injected | detected by that check |
 |---|---|---|---|---|
@@ -92,7 +94,7 @@ Known faults were injected into copies of clean items; the same checks then ran 
 | frame | duplicated bytes | duplicate | 3 | 3 |
 | frame | none (clean copy) | any check | 25 | 0 flagged |
 
-On the untouched source data the checks flagged one item: episode 196, whose wrist-camera video frame
+On the untouched source data (529 KITTI frames and 767 episodes) the checks flagged one item: episode 196, whose wrist-camera video frame
 14199 does not decode (`results/qc/ingest_summary.json`). This matches the defect already listed in
 the source dataset's card. The injected faults are simple and the sample is small (3 per type), so this
 shows the checks work, not a detection rate on real-world faults.
@@ -326,6 +328,7 @@ scripts/             CI-local, Compose/kind runners, DVC demo, summary generator
 ## Docs
 
 - [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+- Extension branches: [`av-label-qa`](https://github.com/polagoni-m/robot-data-qa-pipeline/tree/av-label-qa) (3D-label checks in SQL, scenario tags), [`dataset-shards`](https://github.com/polagoni-m/robot-data-qa-pipeline/tree/dataset-shards) (WebDataset and Parquet shards, integrity checks, schema migration), [`vfm-finetune`](https://github.com/polagoni-m/robot-data-qa-pipeline/tree/vfm-finetune) (DINOv2 and SAM fine-tuning, ONNX serving, C++ ROS 2 node).
 
 ## License
 MIT. KITTI data is under its own license (CC BY-NC-SA 3.0) and is not included in this repository.
