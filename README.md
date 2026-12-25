@@ -74,7 +74,9 @@ flowchart LR
 ## Results
 
 ### Quality checks: injected vs detected (`results/qc/fault_injection_table.csv`)
-Known faults were injected into copies of clean items; the same checks then ran unchanged.
+Known faults were injected into copies of items that had already passed every check; the same checks then ran
+unchanged. The clean-copy rows show that a repeat check gives the same answer. The false-alarm evidence is the
+full source data, described below the table.
 
 | item | fault | check | injected | detected by that check |
 |---|---|---|---|---|
@@ -91,7 +93,7 @@ Known faults were injected into copies of clean items; the same checks then ran 
 | frame | duplicated bytes | duplicate | 3 | 3 |
 | frame | none (clean copy) | any check | 25 | 0 flagged |
 
-On the untouched source data the checks flagged one item: episode 196, whose wrist-camera video frame
+On the untouched source data (529 KITTI frames and 767 episodes) the checks flagged one item: episode 196, whose wrist-camera video frame
 14199 does not decode (`results/qc/ingest_summary.json`). This matches the defect already listed in
 the source dataset's card. The injected faults are simple and the sample is small (3 per type), so this
 shows the checks work, not a detection rate on real-world faults.
@@ -374,7 +376,8 @@ ONNX Runtime call. Benchmark: `scripts/vfm_bench.py`, 8 concurrent HTTP clients 
 Batching does **not** raise GPU throughput here: at 2,403 tokens per image one ViT-S forward already
 keeps the GPU busy (~56 ms, the same as PyTorch fp32 on this GPU), so a batch of 4 takes 4x as long.
 Batch 8 needed more than the 6 GB of GPU memory and was aborted, so the GPU rows stop at 4. On the CPU,
-batching gains 21% throughput (1.22 → 1.48 images/s). With 8 clients the HTTP latency is about
+batching raises throughput by 21% for the model call (1.22 → 1.48 images/s at batch 8) and by 9% through the
+HTTP service (1.22 → 1.33 images/s at max_batch 8). With 8 clients the HTTP latency is about
 8 / throughput (Little's law), so the service rows mostly show queueing. Making batching pay off would need
 fewer tokens (a lower input resolution) or FP16/TensorRT, which were not tried.
 
